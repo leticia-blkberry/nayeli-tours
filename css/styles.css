@@ -1083,3 +1083,25 @@ html.is-day .hero::after {
   background: var(--magic); background-size: 250% auto; -webkit-background-clip: text; background-clip: text;
   color: transparent; animation: shimmer 8s linear infinite;
 }
+
+/* Números del recorrido con forma de hongo (contorno estilo logo) */
+.journey-num {
+  position: relative; width: 64px; height: 64px; border: 0; border-radius: 0; background: none !important;
+  box-shadow: none !important; display: block;
+}
+.jn-shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: filter .35s; }
+.jn-shape path { fill: var(--green-900); stroke: rgba(var(--rgb-cyan), .55); stroke-width: 2; stroke-linejoin: round; transition: fill .35s, stroke .35s; }
+.jn-text { position: absolute; left: 0; right: 0; top: 13px; text-align: center; line-height: 1; font-size: .95rem; color: var(--cyan); transition: color .35s; }
+.journey-stop:hover .jn-shape path { stroke: var(--cyan); }
+.journey-stop.is-done .jn-shape path { fill: var(--green-700); stroke: rgba(var(--rgb-cyan), .8); }
+.journey-stop.is-active .jn-shape path { fill: var(--cyan); stroke: var(--cyan); }
+.journey-stop.is-active .jn-shape { filter: drop-shadow(0 0 12px rgba(var(--rgb-cyan), .55)); }
+.journey-stop.is-active .jn-text { color: var(--green-800); }
+.journey-stop.is-active .journey-num { transform: scale(1.1); }
+.journey-stop:focus-visible .journey-num { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 12px; }
+.journey-line { top: 21px; }
+@media (max-width: 700px) {
+  .journey-num { width: 52px; height: 52px; }
+  .jn-text { top: 10px; font-size: .82rem; }
+  .journey-line { top: 17px; }
+}
