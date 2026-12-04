@@ -1110,3 +1110,9 @@ html.is-day .hero::after {
 .site-header, .site-header.scrolled, body.nav-open .site-header, html.is-day .site-header, html.is-day .site-header.scrolled {
   background: var(--green-950); box-shadow: none;
 }
+
+/* Espaciado más compacto y uniforme entre todas las secciones */
+.section { padding: clamp(44px, 5.5vw, 72px) 0; }
+.section-head { margin-bottom: 2.2rem; }
+.section .container > .note:last-child { margin-bottom: 0; }
+.site-footer { padding-top: clamp(44px, 5.5vw, 72px); }
