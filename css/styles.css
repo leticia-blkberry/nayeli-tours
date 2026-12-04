@@ -1124,3 +1124,37 @@ html.is-day .hero::after {
 .footer-contact h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
 .footer-contact .contact-list { margin: 1rem 0 1.1rem; }
 @media (max-width: 900px) { .footer-main { grid-template-columns: 1fr; } .site-footer .map { justify-self: stretch; max-height: 200px; } }
+
+/* ===== Pie de página compacto (4 columnas + barra inferior) ===== */
+.site-footer { padding: 2.4rem 0 1.2rem; font-size: .9rem; }
+.footer-grid {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 220px);
+  gap: 1.6rem 2.4rem; align-items: start; padding-bottom: 1.6rem; border-bottom: 1px solid var(--glass-line);
+}
+.footer-col-brand { display: flex; gap: .9rem; align-items: flex-start; }
+.footer-col-brand .footer-logo { width: 64px; height: 64px; margin: 0; flex: none; }
+.footer-title { font-size: 1.05rem; letter-spacing: .08em; margin: .2rem 0 .35rem; color: var(--white); }
+.footer-tagline { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.footer-heading { margin: 0 0 .6rem; font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; color: var(--cyan); }
+.footer-col .contact-list { margin: 0; gap: .45rem .8rem; font-size: .88rem; }
+.footer-col .contact-list .dt-icon svg { width: 18px; height: 18px; }
+.footer-services { margin: 0 0 .8rem; color: var(--muted); font-size: .88rem; }
+.footer-col .social { margin: 0; gap: .45rem; }
+.footer-col .social-link { width: 40px; height: 40px; }
+.footer-col .social-link svg { width: 18px; height: 18px; }
+.site-footer .footer-col-map .map { aspect-ratio: 4 / 3; max-height: none; width: 100%; border-radius: 12px; box-shadow: none; }
+.footer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1.6rem; padding-top: 1rem; }
+.footer-bar p { margin: 0; }
+.footer-bar .credit { margin: 0 !important; }
+.footer-top { white-space: nowrap; color: var(--cyan); text-decoration: none; }
+@media (max-width: 1000px) {
+  .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .footer-col-map { grid-column: 1 / -1; }
+  .site-footer .footer-col-map .map { aspect-ratio: auto; height: 160px; }
+}
+@media (max-width: 560px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 1.3rem; }
+  .footer-bar { flex-direction: column; align-items: flex-start; }
+  .site-footer { padding-bottom: 5.5rem; }
+}
+@media (max-width: 560px) { .site-footer .footer-col-map .map { height: 130px; } }
