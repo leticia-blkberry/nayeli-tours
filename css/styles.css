@@ -1116,3 +1116,11 @@ html.is-day .hero::after {
 .section-head { margin-bottom: 2.2rem; }
 .section .container > .note:last-child { margin-bottom: 0; }
 .site-footer { padding-top: clamp(44px, 5.5vw, 72px); }
+
+/* Contacto como parte del pie: mapa compacto y bloque más bajo */
+.footer-main { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 2.5rem; padding-bottom: 2rem; }
+.site-footer .map { aspect-ratio: 16 / 10; max-height: 240px; width: 100%; justify-self: end; border-radius: 14px; box-shadow: none; }
+.footer-contact .footer-logo { width: 60px; height: 60px; }
+.footer-contact h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.footer-contact .contact-list { margin: 1rem 0 1.1rem; }
+@media (max-width: 900px) { .footer-main { grid-template-columns: 1fr; } .site-footer .map { justify-self: stretch; max-height: 200px; } }
