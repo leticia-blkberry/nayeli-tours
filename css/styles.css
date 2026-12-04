@@ -1158,3 +1158,31 @@ html.is-day .hero::after {
   .site-footer { padding-bottom: 5.5rem; }
 }
 @media (max-width: 560px) { .site-footer .footer-col-map .map { height: 130px; } }
+
+/* ===== Secciones en salvia #adb4a6 (paleta invertida: texto verde oscuro) ===== */
+#como-funciona, #opiniones, #galeria, #bienestar, #preguntas, #eventos, #reservar {
+  --white: #0b2d1c; --rgb-white: 11, 45, 28;
+  --cyan: #0b2d1c; --rgb-cyan: 11, 45, 28;
+  --aqua: #144431; --leaf: #1f5a42; --violet: #1f5a42; --rgb-violet: 31, 90, 66;
+  --azure: #1f5a42; --blue: #144431; --indigo: #144431;
+  --muted: #2a4536;
+  --green-950: #f3eee1; --rgb-green-950: 243, 238, 225;
+  --green-900: #e8e6da; --green-800: #f3eee1; --green-700: #7d8a76;
+  --glass-line: rgba(11, 45, 28, .22);
+  --magic: linear-gradient(100deg, #0b2d1c 0%, #1f5a42 30%, #0b2d1c 50%, #144431 75%, #0b2d1c 100%);
+  background: #adb4a6; color: #0b2d1c;
+}
+:is(#como-funciona, #opiniones, #galeria, #bienestar, #preguntas, #eventos, #reservar) * { text-shadow: none !important; }
+:is(#como-funciona, #opiniones, #galeria, #bienestar, #preguntas, #eventos, #reservar) .section h2 em,
+:is(#como-funciona, #opiniones, #galeria, #bienestar, #preguntas, #eventos, #reservar) h2 em { filter: none; }
+/* Sin línea divisoria ni halo entre secciones salvia */
+:is(#como-funciona, #opiniones, #galeria, #bienestar, #preguntas, #eventos, #reservar)::before { display: none; }
+/* Fotos y leyendas conservan texto claro sobre la imagen */
+#galeria .g-item figcaption { color: #f3eee1; background: linear-gradient(transparent, rgba(6, 26, 16, .78)); }
+/* Campos del formulario: fondo claro, borde verde */
+#reservar .field input, #reservar .field select, #reservar .field textarea { background: #f3eee1; color: #0b2d1c; color-scheme: light; }
+#reservar .field select option { background: #f3eee1; color: #0b2d1c; }
+:is(#como-funciona, #opiniones, #galeria, #bienestar, #preguntas, #eventos, #reservar) { --muted: #1d3a2a; }
+#como-funciona .journey-text .journey-more { color: #1d3a2a; }
+#reservar .request-notice { background: #e8e6da; }
+#reservar .request-notice p { color: #1d3a2a; }
