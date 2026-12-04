@@ -679,8 +679,8 @@ p { margin: 0 0 1em; }
 /* Hongos brillantes: nacen desde las esquinas inferiores de la pantalla */
 .hero-grid { position: relative; z-index: 1; }
 .hero-shrooms {
-  position: absolute; bottom: -6px; z-index: 0; pointer-events: none; overflow: visible;
-  width: clamp(120px, 15vw, 230px); height: auto; aspect-ratio: 1;
+  position: absolute; bottom: 0; z-index: 0; pointer-events: none; overflow: visible;
+  width: clamp(102px, 12.75vw, 196px); height: auto; aspect-ratio: 1;
 }
 .hero-shrooms-left { left: 0; }
 .hero-shrooms-right { right: 0; transform: scaleX(-1); }
