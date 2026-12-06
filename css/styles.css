@@ -1186,3 +1186,28 @@ html.is-day .hero::after {
 #como-funciona .journey-text .journey-more { color: #1d3a2a; }
 #reservar .request-notice { background: #e8e6da; }
 #reservar .request-notice p { color: #1d3a2a; }
+
+/* ===== Pie aún más compacto: mapa corto solo en pantallas anchas ===== */
+.site-footer { padding: 2rem 0 1rem; }
+.footer-grid { gap: 1.2rem 2.2rem; padding-bottom: 1.2rem; align-items: center; }
+.site-footer .footer-col-map .map { aspect-ratio: auto; height: 130px; }
+.footer-col .contact-list dd { line-height: 1.45; }
+.footer-bar { padding-top: .8rem; font-size: .82rem; }
+@media (max-width: 1000px) {
+  .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .footer-col-brand { grid-column: 1 / -1; align-items: center; }
+  .footer-col-map { display: none; }
+}
+@media (max-width: 560px) {
+  .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 1.2rem; }
+  .footer-col-brand .footer-logo { width: 48px; height: 48px; }
+  .footer-tagline { font-size: .84rem; }
+  .footer-col .contact-list { grid-template-columns: auto 1fr; gap: .4rem .5rem; font-size: .84rem; }
+  .footer-services { font-size: .84rem; }
+  .footer-bar { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; }
+  .footer-bar .small { flex-basis: 100%; }
+  .site-footer { padding-bottom: 5rem; }
+}
+@media (max-width: 360px) { .footer-grid { grid-template-columns: 1fr; } }
+/* Espacio bajo el pie para los botones flotantes (WhatsApp y pausa) */
+@media (max-width: 1300px) { .site-footer { padding-bottom: 5rem; } }
