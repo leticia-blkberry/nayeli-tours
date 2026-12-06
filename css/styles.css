@@ -1214,8 +1214,8 @@ html.is-day .hero::after {
 
 /* Servicios se funde suavemente en el salvia de "Cómo funciona" */
 #servicios {
-  background: linear-gradient(180deg, transparent 0, transparent calc(100% - 170px), rgba(173, 180, 166, .55) calc(100% - 70px), #adb4a6 100%);
-  padding-bottom: 170px;
+  background: linear-gradient(180deg, transparent 0, transparent calc(100% - 238px), rgba(173, 180, 166, .55) calc(100% - 98px), #adb4a6 100%);
+  padding-bottom: 238px;
 }
 #servicios + .section { padding-top: clamp(28px, 3.5vw, 48px); }
 
