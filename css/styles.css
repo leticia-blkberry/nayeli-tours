@@ -1261,3 +1261,10 @@ html.is-day .hero::after {
 }
 #eventos .event { background: rgba(6, 26, 16, .78); border-color: rgba(243, 238, 225, .28); }
 #eventos .note a, #eventos .inline-link { color: #f3eee1; }
+/* La foto de Preguntas empieza a la altura de la primera pregunta (no del título) */
+@media (min-width: 901px) {
+  .faq-layout > .section-head { grid-row: 1; }
+  .faq-layout > .faq { grid-row: 2; }
+  .faq-layout > .note { grid-row: 3; }
+  .faq-layout > .faq-photo { grid-row: 2 / span 2; }
+}
