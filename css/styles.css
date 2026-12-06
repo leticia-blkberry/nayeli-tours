@@ -1211,3 +1211,10 @@ html.is-day .hero::after {
 @media (max-width: 360px) { .footer-grid { grid-template-columns: 1fr; } }
 /* Espacio bajo el pie para los botones flotantes (WhatsApp y pausa) */
 @media (max-width: 1300px) { .site-footer { padding-bottom: 5rem; } }
+
+/* Servicios se funde suavemente en el salvia de "Cómo funciona" */
+#servicios {
+  background: linear-gradient(180deg, transparent 0, transparent calc(100% - 170px), rgba(173, 180, 166, .55) calc(100% - 70px), #adb4a6 100%);
+  padding-bottom: 170px;
+}
+#servicios + .section { padding-top: clamp(28px, 3.5vw, 48px); }
