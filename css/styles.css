@@ -1268,3 +1268,33 @@ html.is-day .hero::after {
   .faq-layout > .note { grid-row: 3; }
   .faq-layout > .faq-photo { grid-row: 2 / span 2; }
 }
+
+/* ===== Barra superior: dirección, WhatsApp y redes ===== */
+:root { --topbar-h: 36px; }
+.topbar { height: var(--topbar-h); overflow: hidden; background: #041209; transition: height .3s ease; font-size: .82rem; }
+.topbar-inner { height: var(--topbar-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.topbar ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
+.topbar-info { gap: 1.4rem; }
+.topbar-item { display: inline-flex; align-items: center; gap: .4rem; min-height: 32px; color: rgba(243, 238, 225, .85); text-decoration: none; }
+.topbar-item:hover { color: #f3eee1; text-decoration: underline; text-underline-offset: 3px; }
+.topbar-item svg { width: 15px; height: 15px; color: #f3eee1; flex: none; }
+.topbar-socials { gap: .3rem; }
+.topbar-social { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: rgba(243, 238, 225, .85); transition: background .2s, color .2s; }
+.topbar-social:hover { background: #f3eee1; color: #0b2d1c; }
+.topbar-social svg { width: 16px; height: 16px; }
+/* Al bajar (o con el menú abierto) la barra se oculta y queda solo el encabezado */
+.site-header.scrolled .topbar, body.nav-open .topbar { height: 0; }
+/* Compensar la altura de la barra en la portada y la luna/sol */
+.hero-grid { padding-top: calc(218px + var(--topbar-h)); }
+.sky-orb { top: calc(160px + var(--topbar-h)); }
+@media (max-width: 880px) {
+  .hero-grid { padding-top: calc(196px + var(--topbar-h)); }
+  .sky-orb { top: calc(150px + var(--topbar-h)); }
+}
+@media (max-width: 560px) {
+  .topbar-item[href*="maps"] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .topbar-info { gap: .6rem; }
+  .topbar-item svg { width: 16px; height: 16px; }
+}
+@media (max-width: 340px) { .topbar-item.js-whatsapp span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@media print { .topbar { display: none; } }
