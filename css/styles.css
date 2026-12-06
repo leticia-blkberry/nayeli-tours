@@ -1238,3 +1238,26 @@ html.is-day .hero::after {
   .faq-layout > .faq, .faq-layout > .note { order: 2; }
   .faq-photo img { object-position: 50% 70%; }
 }
+
+/* ===== Eventos: fondo con foto del mar de nubes al atardecer ===== */
+#eventos {
+  /* vuelve a la paleta clara-sobre-oscuro para leer sobre la foto */
+  --white: #f3eee1; --rgb-white: 243, 238, 225;
+  --cyan: #f3eee1; --rgb-cyan: 243, 238, 225;
+  --muted: rgba(243, 238, 225, .86);
+  --green-950: #061a10; --rgb-green-950: 6, 26, 16;
+  --green-900: #082317; --green-800: #0b2d1c; --green-700: #144431;
+  --glass-line: rgba(243, 238, 225, .22);
+  --magic: linear-gradient(100deg, #f3eee1 0%, #adb4a6 30%, #f3eee1 50%, #d0d1c3 75%, #f3eee1 100%);
+  color: #f3eee1;
+  background:
+    linear-gradient(180deg, #adb4a6 0, rgba(6, 26, 16, .62) 110px, rgba(6, 26, 16, .62) calc(100% - 110px), #adb4a6 100%),
+    url("../images/eventos-fondo.jpg") center 60% / cover no-repeat;
+}
+@media (max-width: 820px) {
+  #eventos { background:
+    linear-gradient(180deg, #adb4a6 0, rgba(6, 26, 16, .66) 80px, rgba(6, 26, 16, .66) calc(100% - 80px), #adb4a6 100%),
+    url("../images/eventos-fondo-sm.jpg") center 60% / cover no-repeat; }
+}
+#eventos .event { background: rgba(6, 26, 16, .78); border-color: rgba(243, 238, 225, .28); }
+#eventos .note a, #eventos .inline-link { color: #f3eee1; }
