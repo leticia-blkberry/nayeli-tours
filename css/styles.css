@@ -1333,3 +1333,11 @@ html.is-day .hero::after {
 .hero + .section::after { display: none; }
 /* Hongos de la portada al 15% de opacidad */
 .hero-shrooms { opacity: .15; }
+
+/* Servicios: arranca con el mismo verde que el pie de la portada (#0d2d1f)
+   y cambia a salvia con un corte limpio justo antes de las tarjetas */
+#servicios { background: #0d2d1f; }
+#servicios .svc::before { top: -40px; background: #adb4a6; }
+#servicios .section-head { margin-bottom: 3.4rem; }
+#servicios .svc::before { top: -28px; }
+#servicios .container > .note { background: #adb4a6; }
