@@ -94,7 +94,9 @@ main:focus { outline: none; }
 /* Cinta de servicios en movimiento */
 .marquee { position: relative; background: var(--cream); color: var(--ink); overflow: hidden; padding: .9rem 0; }
 .marquee-track { display: flex; gap: 1.4rem; width: max-content; font-family: var(--head); font-size: 1.3rem; font-weight: 600; white-space: nowrap; animation: marquee 32s linear infinite; }
-.marquee .dot { opacity: .5; }
+/* Separador: el hongo del logotipo, en verde (máscara sobre la silueta crema) */
+.marquee-track { align-items: center; }
+.marquee .dot { flex: none; width: 30px; height: 30px; background: var(--ink); -webkit-mask: url("../images/icon-hongo.png") center / contain no-repeat; mask: url("../images/icon-hongo.png") center / contain no-repeat; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ===== Bloques ===== */
