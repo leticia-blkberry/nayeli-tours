@@ -551,3 +551,28 @@ html { scroll-padding-top: 140px; }
 .nav-dd-list { background: var(--stone-2); }
 .nav-links .nav-dd-list a:not(.pill):hover, .nav-links .nav-dd-list a:not(.pill):focus-visible,
 .nav-links .nav-dd-list a:not(.pill):active, .nav-links .nav-dd-list a[aria-current="page"] { background: #9fae9b; }
+
+/* ===== Botones de color: barrido de color sólido al pasar el cursor / foco ===== */
+:where(.pill-light, .pill-dark, .request-submit, .sp-btn) { --wipe: #9fae9b; --wipe-ink: var(--ink); }
+:is(.pill-light, .pill-dark, .request-submit, .sp-btn:not(.sp-btn-ghost)) {
+  background-image: linear-gradient(var(--wipe), var(--wipe));
+  background-repeat: no-repeat; background-position: left center; background-size: 0% 100%;
+  transition: background-size .45s cubic-bezier(.2, .8, .2, 1), color .3s, transform .3s, box-shadow .3s, border-color .3s;
+}
+/* Botones oscuros: se llenan con el verde medio del logo */
+.pill-dark, .request-submit, .sp-btn, .bento-card:nth-child(4) .pill-light { --wipe: var(--ink-3); --wipe-ink: var(--cream); }
+/* Reservar (crema) en la barra de navegación */
+.nav-links .pill-dark { --wipe: #9fae9b; --wipe-ink: var(--ink); }
+:is(.pill-light, .pill-dark, .request-submit, .sp-btn:not(.sp-btn-ghost)):is(:hover, :focus-visible) {
+  background-image: linear-gradient(var(--wipe), var(--wipe)); background-size: 100% 100%;
+  color: var(--wipe-ink); border-color: var(--wipe); transform: translateY(-2px);
+  box-shadow: 0 16px 30px -10px rgba(6, 26, 16, .55);
+}
+.pill-dark:hover { background-color: var(--ink); }
+.nav-links .pill-dark:hover { background-color: var(--cream); }
+:is(.pill, .request-submit, .sp-btn) svg:last-child:not(:first-child) { transition: transform .3s; }
+:is(.pill, .request-submit, .sp-btn):is(:hover, :focus-visible) svg:last-child:not(:first-child) { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) {
+  :is(.pill, .request-submit, .sp-btn) { transition: none; }
+  :is(.pill, .request-submit, .sp-btn):is(:hover, :focus-visible) { transform: none; }
+}

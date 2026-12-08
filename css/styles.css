@@ -1642,3 +1642,27 @@ html.motion-off .stars .star { animation: none !important; }
 @media (max-width: 1180px) { .nav-dd-list { background: #c3c6b5; } }
 .nav .nav-dd-list a:not(.btn):hover, .nav .nav-dd-list a:not(.btn):focus-visible,
 .nav .nav-dd-list a:not(.btn):active, .nav .nav-dd-list a[aria-current="page"] { background: #9fae9b; }
+
+/* ===== Botones de color: barrido de color sólido al pasar el cursor / foco ===== */
+.btn-whatsapp, .sp-btn:not(.sp-btn-ghost), .faq-jump a {
+  --wipe: #9fae9b; --wipe-ink: #0b2d1c;
+  background-image: linear-gradient(var(--wipe), var(--wipe));
+  background-repeat: no-repeat; background-position: left center; background-size: 0% 100%;
+  transition: background-size .45s cubic-bezier(.2, .8, .2, 1), color .3s, transform .3s, box-shadow .3s, border-color .3s;
+}
+#opiniones .note.reviews-cta .btn, .faq-jump a { --wipe: #1f5a42; --wipe-ink: #f3eee1; }
+:is(.btn-whatsapp, .sp-btn:not(.sp-btn-ghost), .faq-jump a):is(:hover, :focus-visible) {
+  background-image: linear-gradient(var(--wipe), var(--wipe)); background-size: 100% 100%;
+  color: var(--wipe-ink); border-color: var(--wipe); transform: translateY(-2px);
+  box-shadow: 0 14px 28px -10px rgba(6, 26, 16, .6); text-shadow: none;
+}
+#opiniones .note.reviews-cta .btn:hover { background-color: #0b2d1c; }
+:is(.btn-whatsapp, .sp-btn) svg:last-child:not(:first-child) { transition: transform .3s; }
+:is(.btn-whatsapp, .sp-btn):is(:hover, :focus-visible) svg:last-child:not(:first-child) { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn-whatsapp, .sp-btn, .faq-jump a) { transition: none; }
+  :is(.btn-whatsapp, .sp-btn, .faq-jump a):is(:hover, :focus-visible) { transform: none; }
+}
+#opiniones .note.reviews-cta .btn { background-image: linear-gradient(#1f5a42, #1f5a42); background-repeat: no-repeat; background-position: left center; background-size: 0% 100%; }
+#opiniones .note.reviews-cta .btn:is(:hover, :focus-visible) { background-size: 100% 100%; background-color: #0b2d1c; border-color: #1f5a42; }
+#opiniones .note.reviews-cta .btn:is(:hover, :focus-visible) { background-image: linear-gradient(#1f5a42, #1f5a42); }
