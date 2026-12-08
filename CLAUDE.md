@@ -64,3 +64,10 @@ Static one-page site (Spanish) for Nadxheelii Tours, a guide in San José del Pa
 - Every focusable control has a visible 2px+ focus outline (FAQ summaries, journey arrows and the footer map included). Inline links inside sentences are exempt from the 24px target size (WCAG 2.5.8 inline exception); standalone links/buttons keep ≥ 44px.
 - No horizontal scrolling at 320px; text ≥ 12px; tap targets ≥ 44px for standalone links and buttons.
 
+
+## Version 2 (`/v2/`)
+
+- A second, separate design of the same site at `v2/` (`v2/index.html`, `v2/styles.css`, `v2/main.js`), live at https://leticia-blkberry.github.io/nayeli-tours/v2/ (`noindex`). It uses the same copy, photos and form as v1, loaded from `../images` and `../videos`.
+- Its style is light and editorial: a stone `#d3d1c1` base, dark `#0b2d1c` blocks and cards, Space Grotesk headings, a floating pill nav, a full-bleed video hero with huge type, a moving services strip, a bento services grid, horizontal photo step cards, a giant 100% review counter and a big typographic footer.
+- It follows the same rules as v1: logo palette only, no underlines, no glassmorphism, request-only WhatsApp form, pause button, reduced motion, axe 0 violations, no overflow at 320px, and the "Design by DigitalBlackBerry" credit.
+- When copy, prices or FAQ answers change in v1, update v2 too, including its FAQ JSON-LD.
