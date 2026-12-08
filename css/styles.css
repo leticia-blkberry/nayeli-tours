@@ -1407,3 +1407,37 @@ a, a:hover, a:focus, .inline-link, .inline-link:hover, .note a, .topbar-item:hov
   #como-funciona .journey-num svg { width: 30px; height: 30px; }
   #como-funciona .journey-line { top: 25px; }
 }
+
+/* ===== Secciones claras en crema del logo + tarjetas verde oscuro ===== */
+:is(#como-funciona, #opiniones, #galeria, #bienestar, #preguntas, #reservar) { background: #f3eee1; }
+#servicios .svc::before { background: #f3eee1; }
+/* Tarjetas: verde oscuro (color principal) con texto crema */
+:is(#como-funciona .journey-panels, #opiniones .review, #bienestar .care-list li, #preguntas .faq-item, #reservar .request-notice, #reservar .request-form) {
+  --white: #f3eee1; --rgb-white: 243, 238, 225;
+  --cyan: #f3eee1; --rgb-cyan: 243, 238, 225;
+  --muted: rgba(243, 238, 225, .84);
+  --aqua: #d0d1c3; --leaf: #adb4a6; --violet: #adb4a6; --rgb-violet: 173, 180, 166;
+  --azure: #8b9788; --blue: #687a6b; --indigo: #455d4d;
+  --green-950: #061a10; --rgb-green-950: 6, 26, 16;
+  --green-900: #082317; --green-800: #0b2d1c; --green-700: #144431;
+  --glass-line: rgba(243, 238, 225, .18);
+  background: #0b2d1c; color: #f3eee1; border-color: rgba(243, 238, 225, .16);
+}
+#como-funciona .journey-panels .journey-more { color: rgba(243, 238, 225, .84); }
+#reservar .request-notice { background: #0b2d1c; }
+#reservar .request-notice p { color: rgba(243, 238, 225, .84); }
+#reservar .request-form .field input, #reservar .request-form .field select, #reservar .request-form .field textarea {
+  background: #061a10; color: #f3eee1; color-scheme: dark; border-color: rgba(243, 238, 225, .4);
+}
+#reservar .request-form .field select option { background: #061a10; color: #f3eee1; }
+/* Paso actual del recorrido: el círculo oscuro destaca sobre crema */
+#como-funciona .journey-stop.is-active .journey-num { box-shadow: 0 0 0 3px #f3eee1, 0 0 0 5px #0b2d1c, 0 8px 22px rgba(11, 45, 28, .35) !important; }
+#como-funciona .journey-line { background: rgba(11, 45, 28, .2); }
+
+/* Viaje consciente: marca de verificación en cada tarjeta */
+#bienestar .care-list li { position: relative; padding: 1.2rem 1.4rem 1.2rem 3.7rem; }
+#bienestar .care-list li::before {
+  content: ""; position: absolute; left: 1.2rem; top: 1.25rem; bottom: auto; width: 26px; height: 26px; border-radius: 50%;
+  background: #f3eee1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230b2d1c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+  box-shadow: none;
+}
