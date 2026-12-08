@@ -5,6 +5,10 @@
    Space Grotesk, bloques grandes y fotografía a sangre.
    ========================================================= */
 :root {
+  /* Sombra suave y difusa para dar profundidad (imágenes, botones, íconos, navegación y tarjetas) */
+  --shadow: 0 2px 6px rgba(6, 26, 16, .12), 0 12px 28px rgba(6, 26, 16, .18);
+  --shadow-hover: 0 4px 10px rgba(6, 26, 16, .16), 0 18px 38px rgba(6, 26, 16, .24);
+  --shadow-ic: drop-shadow(0 2px 2px rgba(6, 26, 16, .18)) drop-shadow(0 6px 8px rgba(6, 26, 16, .16));
   --ink: #0b2d1c;          /* verde del logo */
   --ink-2: #144431;
   --ink-3: #1f5a42;
@@ -94,9 +98,13 @@ main:focus { outline: none; }
 /* Cinta de servicios en movimiento */
 .marquee { position: relative; background: var(--cream); color: var(--ink); overflow: hidden; padding: .9rem 0; }
 .marquee-track { display: flex; gap: 1.4rem; width: max-content; font-family: var(--head); font-size: 1.3rem; font-weight: 600; white-space: nowrap; animation: marquee 32s linear infinite; }
-/* Separador: el hongo del logotipo, en verde (máscara sobre la silueta crema) */
-.marquee-track { align-items: center; }
-.marquee .dot { flex: none; width: 30px; height: 30px; background: var(--ink); -webkit-mask: url("../images/icon-hongo.png") center / contain no-repeat; mask: url("../images/icon-hongo.png") center / contain no-repeat; }
+/* Cada palabra lleva su ícono, en el estilo del logotipo (montaña y hongo del logo, temazcal, cabaña, pinos, sol sobre nubes) */
+.marquee-track { align-items: center; gap: 0; }
+.mq-item { display: inline-flex; align-items: center; gap: .75rem; padding-right: 3rem; } /* padding, not gap, so the -50% loop is seamless */
+.mq-ic { flex: none; display: inline-flex; width: 34px; height: 34px; color: var(--ink); }
+.mq-ic svg { width: 100%; height: 100%; }
+.mq-png { position: relative; }
+.mq-png::before { content: ""; position: absolute; inset: 0; background: var(--ink); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ===== Bloques ===== */
@@ -334,3 +342,37 @@ html.motion-off .hero-stats .star, html.motion-off .qstars span { animation: non
 .step h3 + p { margin: 0 .7rem; font-size: 1.02rem; line-height: 1.5; font-weight: 500; color: var(--cream); }
 .step .muted { margin: 1rem .7rem .7rem; padding-top: .9rem; border-top: 1px solid rgba(243, 238, 225, .18); font-size: .93rem; line-height: 1.55; color: rgba(243, 238, 225, .82); }
 .steps { scroll-padding-inline: max(20px, calc((100vw - 1240px) / 2)); }
+/* Opiniones: estrellas fugaces sólidas (grandes, medianas y chicas) al 15% detrás del contenido */
+#opiniones { position: relative; overflow: hidden; isolation: isolate; }
+#opiniones > .wrap { position: relative; z-index: 1; }
+.shooting-stars { position: absolute; inset: 0; z-index: 0; opacity: .15; pointer-events: none; }
+.shoot { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); opacity: 0; animation: shoot var(--t) linear var(--d) infinite; }
+.shoot::before { content: ""; position: absolute; inset: 0; background: var(--ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.9 7.4.7-5.6 5 1.7 7.4L12 17.6l-6.6 3.9 1.7-7.4-5.6-5 7.4-.7z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.9 7.4.7-5.6 5 1.7 7.4L12 17.6l-6.6 3.9 1.7-7.4-5.6-5 7.4-.7z'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* Estela: sale del centro de la estrella hacia arriba a la derecha (de donde viene) */
+.shoot::after { content: ""; position: absolute; left: 50%; top: 50%; width: calc(var(--s) * 5); height: max(2px, calc(var(--s) / 9)); border-radius: 99px; transform-origin: 0 50%; transform: translateY(-50%) rotate(-32deg); background: linear-gradient(90deg, var(--ink), transparent); z-index: -1; }
+@keyframes shoot {
+  0% { opacity: 0; transform: translate(0, 0); }
+  8% { opacity: 1; }
+  72% { opacity: 1; }
+  86% { opacity: 0; transform: translate(-460px, 288px); }
+  100% { opacity: 0; transform: translate(-460px, 288px); }
+}
+@media (prefers-reduced-motion: reduce) { .shoot { opacity: 1; } .shoot::after { display: none; } }
+html.motion-off .shoot { animation: none; opacity: 1; }
+html.motion-off .shoot::after { display: none; }
+/* Galería → Viaje consciente: mismo fondo, así que menos aire entre ambas */
+#galeria { padding-bottom: clamp(28px, 3vw, 44px); }
+#bienestar { padding-top: clamp(28px, 3vw, 44px); }
+
+/* ===== Profundidad: sombra difusa sutil ===== */
+/* Imágenes (sus marcos redondeados) y tarjetas */
+.bento-card, .step, .step figure, .quote, .g, .split-photo, .faq-side figure, .res-photo, .request-form, .request-notice, .f-logo { box-shadow: var(--shadow); }
+/* Botones */
+.pill, .round, .request-submit, .motion-toggle, .f-social a, .plus, .more-ic { box-shadow: var(--shadow); transition: transform .25s, background .25s, color .25s, box-shadow .25s; }
+.pill:hover, .round:hover, .request-submit:hover, .f-social a:hover { box-shadow: var(--shadow-hover); }
+.wa-float, .menu-btn, .nav-logo img, .nav-links { box-shadow: var(--shadow-hover); }
+/* Íconos: sombra que sigue la silueta */
+.mq-ic, .tick, .hero-stats .star, .bring svg { filter: var(--shadow-ic); }
+/* En fondos verdes la sombra verde no se nota: ahí se usa una más oscura */
+.block-dark .step, .block-dark .round, .block-dark .plus, .block-dark .faq-side figure, .footer .f-logo, .footer .f-social a, .hero .pill { box-shadow: 0 2px 6px rgba(0, 0, 0, .25), 0 12px 28px rgba(0, 0, 0, .3); }
+@media print { * { box-shadow: none !important; filter: none !important; } }
