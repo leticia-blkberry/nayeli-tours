@@ -1213,10 +1213,17 @@ html.is-day .hero::after {
 @media (max-width: 1300px) { .site-footer { padding-bottom: 5rem; } }
 
 /* Servicios se funde suavemente en el salvia de "Cómo funciona" */
-#servicios {
-  background: linear-gradient(180deg, transparent 0, transparent calc(100% - 238px), rgba(173, 180, 166, .55) calc(100% - 98px), #adb4a6 100%);
-  padding-bottom: 238px;
+/* El degradado hacia salvia empieza justo antes de las tarjetas de servicios */
+#servicios { padding-bottom: clamp(44px, 5.5vw, 72px); overflow: hidden; }
+#servicios .svc { position: relative; }
+#servicios .svc::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: -48px; bottom: -2000px; left: 50%; width: 100vw; transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(173, 180, 166, 0) 0, rgba(173, 180, 166, .55) 120px, #adb4a6 260px);
 }
+/* La nota de precios queda sobre salvia: texto oscuro */
+#servicios .container > .note { color: #1d3a2a; }
+#servicios .container > .note a { color: #0b2d1c; }
 #servicios + .section { padding-top: clamp(28px, 3.5vw, 48px); }
 
 /* Foto bajo "Tu bienestar es lo primero" */
