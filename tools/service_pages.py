@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Genera las páginas de cada servicio (v1 y v2) a partir de la portada.
+
+Copia el <head>, el encabezado y el pie de página de index.html (v1) y de
+v2/index.html (v2), ajusta las rutas para una carpeta más abajo y agrega el
+contenido de cada servicio. Vuelve a correrlo después de cambiar el encabezado,
+el pie o los datos de un servicio:
+
+    python3 tools/service_pages.py
+
+Los datos vienen de los mensajes de la clienta (ver CLAUDE.md): no inventes
+precios, horarios ni políticas aquí.
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://leticia-blkberry.github.io/nayeli-tours/"
+ARROW = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" '
+         'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+CHECK = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9" fill="none" '
+         'stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+DEPOSIT = "Para cualquiera de nuestros servicios se requiere un anticipo del 50% para mayor seguridad."
+
+PAGES = [
+    {
+        "slug": "temazcal",
+        "name": "Temazcal",
+        "service": "Temazcal",
+        "title": "Temazcal en San José del Pacífico, Oaxaca · Nadxheelii Tours",
+        "description": "Temazcal privado en San José del Pacífico: limpia energética, baño de vapor con plantas medicinales, miel para exfoliar y té caliente. $500 MXN por persona (a partir de 2).",
+        "kicker": "Temazcal · San José del Pacífico",
+        "h1": "Temazcal en San José del Pacífico",
+        "lead": "Antes de iniciar hacemos una limpia energética. Después, un baño de vapor con plantas medicinales y música relajante, con miel para exfoliar la piel y té caliente durante el temazcal.",
+        "price": "$500", "unit": "MXN por persona", "price_value": "500",
+        "price_note": "Temazcal privado, a partir de 2 personas · Grupos: precio especial.",
+        "img": "images/servicios/temazcal.jpg", "w": 720, "h": 960,
+        "alt": "Temazcal tradicional: horno de adobe redondo con techo de lámina, leña y brasas en la base",
+        "facts": [("Duración", "1 hora"), ("Capacidad", "hasta 6 personas"),
+                  ("Privado", "$500 MXN por persona, a partir de 2"), ("Grupos", "precio especial")],
+        "lists": [("Incluye", ["Limpia energética antes de iniciar", "Baño de vapor con plantas medicinales",
+                               "Miel para exfoliar la piel", "Té caliente durante el temazcal", "Música relajante"]),
+                  ("Qué llevar", ["Toalla", "Traje de baño o shorts", "Ropa abrigadora para la salida"])],
+        "requirements": "No padecer claustrofobia ni presión alta.",
+        "msg": "¡Hola! Quiero información sobre el temazcal con Nadxheelii Tours.",
+    },
+    {
+        "slug": "senderismo",
+        "name": "Senderismo",
+        "service": "Senderismo",
+        "title": "Senderismo en San José del Pacífico, Oaxaca · Nadxheelii Tours",
+        "description": "Caminatas guiadas por el bosque de niebla de San José del Pacífico, con ruta al Cerro La Postema (7 km). Aprox. 3 horas, $250 MXN por persona (a partir de 2).",
+        "kicker": "Senderismo · San José del Pacífico",
+        "h1": "Senderismo en San José del Pacífico",
+        "lead": "Recorridos guiados entre pinos, musgo y neblina. Manejamos diferentes rutas; una de ellas sube al Cerro La Postema.",
+        "price": "$250", "unit": "MXN por persona", "price_value": "250",
+        "price_note": "A partir de 2 personas · Más de 10 personas: precio especial.",
+        "img": "images/galeria/sendero.jpg", "w": 720, "h": 960,
+        "alt": "Tres caminantes avanzan por un sendero cubierto de hojas de pino entre árboles altos",
+        "facts": [("Duración", "aprox. 3 horas (según la ruta)"), ("Ruta Cerro La Postema", "7 km, aprox. 2 h 30 min"),
+                  ("Grupo", "sin límite definido"), ("Más de 10 personas", "precio especial")],
+        "lists": [("Qué llevar", ["Ropa y calzado cómodos", "Agua", "Muchas ganas de explorar"])],
+        "requirements": "No tener alguna enfermedad crónica.",
+        "msg": "¡Hola! Quiero información sobre senderismo con Nadxheelii Tours.",
+    },
+    {
+        "slug": "hospedaje",
+        "name": "Hospedaje",
+        "service": "Hospedaje",
+        "title": "Hospedaje en San José del Pacífico, Oaxaca · Nadxheelii Tours",
+        "description": "Habitaciones sencillas y acogedoras en San José del Pacífico, rodeadas de bosque. $500 MXN la noche para 2 personas, con baño privado, agua caliente, toallas y papel higiénico.",
+        "kicker": "Hospedaje · San José del Pacífico",
+        "h1": "Hospedaje en San José del Pacífico",
+        "lead": "Habitaciones sencillas y acogedoras para descansar rodeado de bosque, con espacios para contemplar, hamacas y vistas al atardecer.",
+        "price": "$500", "unit": "MXN por noche", "price_value": "500",
+        "price_note": "Para 2 personas.",
+        "img": "images/servicios/hospedaje.jpg", "w": 720, "h": 960,
+        "alt": "Habitación de madera con cama matrimonial, cobija tejida de colores y puerta abierta a un balcón con vista al bosque",
+        "facts": [("Precio", "$500 MXN la noche"), ("Capacidad", "2 personas")],
+        "lists": [("Incluye", ["Baño privado", "Agua caliente", "Toallas", "Papel higiénico"])],
+        "requirements": None,
+        "msg": "¡Hola! Quiero información sobre hospedaje con Nadxheelii Tours.",
+    },
+    {
+        "slug": "mushroom-shop",
+        "name": "The Mushroom Shop",
+        "service": None,
+        "title": "The Mushroom Shop · Tiendita de artesanías en San José del Pacífico · Nadxheelii Tours",
+        "description": "The Mushroom Shop, la tiendita de artesanías de Nadxheelii Tours en San José del Pacífico, Oaxaca. Llévate un recuerdo de la montaña.",
+        "kicker": "Tiendita de artesanías · San José del Pacífico",
+        "h1": "The Mushroom Shop",
+        "lead": "Llévate un recuerdo de la montaña: visita nuestra tiendita de artesanías. Pregúntanos por WhatsApp qué tenemos disponible.",
+        "price": None,
+        "img": "images/mushroom-shop.jpg", "w": 600, "h": 800,
+        "alt": "Fachada de The Mushroom Shop de noche: letrero de neón con hongos de colores, foquitos cálidos y gorros tejidos colgados en la ventana",
+        "facts": [], "lists": [], "requirements": None,
+        "msg": "¡Hola! Quiero información sobre The Mushroom Shop.",
+    },
+]
+
+VERSIONS = {
+    "v1": {"src": ROOT / "index.html", "out": ROOT, "assets": "", "wa_class": "js-whatsapp",
+           "wa_href": "../#contacto", "hongos": "../#svc-hongos", "canonical": True},
+    "v2": {"src": ROOT / "v2" / "index.html", "out": ROOT / "v2", "assets": "../", "wa_class": "js-wa",
+           "wa_href": "https://wa.me/529511067789", "hongos": "../#v2-hongos", "canonical": False},
+}
+
+SKIP = re.compile(r"^(#contenido$|https?:|mailto:|tel:|data:|/|javascript:)")
+
+
+def relink(fragment, top="../"):
+    """Rutas de la portada -> rutas una carpeta más abajo.
+
+    `top` is where "#top" goes: the home page for the logo in the header,
+    the top of this same page for "Volver arriba" in the footer."""
+    def fix(m):
+        attr, val = m.group(1), m.group(2)
+        if SKIP.match(val):
+            return m.group(0)
+        if val == "#top":
+            val = top
+        elif val.startswith("#"):
+            val = "../" + val
+        else:
+            val = "../" + val
+        return f'{attr}="{val}"'
+    return re.sub(r'\b(href|src|poster)="([^"]*)"', fix, fragment)
+
+
+def esc(t):
+    return html.escape(t, quote=True)
+
+
+def body(p, v):
+    a = v["assets"]
+    wa = (f'<a class="sp-btn sp-btn-ghost {v["wa_class"]}" href="{v["wa_href"]}" data-msg="{esc(p["msg"])}">'
+          f'Preguntar por WhatsApp</a>')
+    if p["service"]:
+        actions = (f'<a class="sp-btn" href="../?servicio={p["service"]}#reservar" data-service="{p["service"]}">'
+                   f'Solicitar fecha {ARROW}</a>\n          {wa}')
+    else:
+        actions = wa
+    price = ""
+    if p["price"]:
+        price = (f'\n        <p class="sp-price"><span>{p["price"]}</span> {p["unit"]}</p>'
+                 f'\n        <p class="sp-price-note">{p["price_note"]}</p>')
+    blocks = []
+    if p["facts"]:
+        rows = "".join(f'<div><dt>{k}</dt><dd>{val}</dd></div>' for k, val in p["facts"])
+        blocks.append(f'<section class="sp-block" aria-labelledby="sp-datos"><h2 id="sp-datos">Datos</h2>'
+                      f'<dl class="sp-facts">{rows}</dl></section>')
+    for i, (title, items) in enumerate(p["lists"]):
+        lis = "".join(f'<li>{CHECK}{x}</li>' for x in items)
+        blocks.append(f'<section class="sp-block" aria-labelledby="sp-l{i}"><h2 id="sp-l{i}">{title}</h2>'
+                      f'<ul class="sp-list">{lis}</ul></section>')
+    if p["requirements"]:
+        blocks.append(f'<section class="sp-block" aria-labelledby="sp-req"><h2 id="sp-req">Requisito</h2>'
+                      f'<p>{p["requirements"]}</p></section>')
+    details = ""
+    if blocks:
+        details = '\n    <div class="sp-wrap sp-details">\n      ' + "\n      ".join(blocks) + "\n    </div>"
+    note = ""
+    if p["service"]:
+        note = (f'\n    <div class="sp-wrap"><p class="sp-note"><strong>Esto es una solicitud, no una reservación.</strong> '
+                f'Tu fecha queda confirmada únicamente cuando te respondamos por WhatsApp. {DEPOSIT}</p></div>')
+    others = []
+    for o in PAGES:
+        if o["slug"] == p["slug"]:
+            continue
+        others.append((f'../{o["slug"]}/', o["name"], o["kicker"].split(" · ")[0]))
+    others.insert(0, (v["hongos"], "Honguitos con guía", "Medicina · experiencia principal"))
+    cards = "".join(f'<li><a class="sp-card" href="{href}"><span class="sp-card-kicker">{k}</span>'
+                    f'<span class="sp-card-name">{n}</span>{ARROW}</a></li>' for href, n, k in others)
+    return f'''  <main id="contenido" tabindex="-1" class="sp">
+    <nav class="sp-wrap sp-crumbs" aria-label="Ruta de navegación">
+      <ol><li><a href="../">Inicio</a></li><li><a href="../#servicios">Servicios</a></li><li><span aria-current="page">{p["name"]}</span></li></ol>
+    </nav>
+    <section class="sp-wrap sp-hero" aria-labelledby="sp-title">
+      <div class="sp-hero-text">
+        <p class="sp-kicker">{p["kicker"]}</p>
+        <h1 id="sp-title">{p["h1"]}</h1>
+        <p class="sp-lead">{p["lead"]}</p>{price}
+        <div class="sp-actions">
+          {actions}
+        </div>
+      </div>
+      <figure class="sp-photo"><img src="{a}../{p["img"]}" alt="{esc(p["alt"])}" width="{p["w"]}" height="{p["h"]}" decoding="async" fetchpriority="high"></figure>
+    </section>{details}{note}
+    <section class="sp-wrap sp-more" aria-labelledby="sp-otros">
+      <h2 id="sp-otros">Otros servicios</h2>
+      <ul class="sp-cards">{cards}</ul>
+    </section>
+  </main>
+'''
+
+
+def head(src_head, p, v, url):
+    h = relink(src_head)
+    h = re.sub(r"<title>.*?</title>", f"<title>{esc(p['title'])}</title>", h, flags=re.S)
+    h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(p["description"])}">', h)
+    h = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(p["h1"])} · Nadxheelii Tours">', h)
+    h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(p["description"])}">', h)
+    h = re.sub(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{SITE}{p["img"]}">', h)
+    extra = ""
+    if v["canonical"]:
+        extra += f'  <link rel="canonical" href="{url}">\n'
+        if p["service"]:
+            data = {"@context": "https://schema.org", "@type": "Service", "name": p["h1"], "serviceType": p["name"],
+                    "description": p["lead"], "url": url, "image": SITE + p["img"],
+                    "areaServed": "San José del Pacífico, Oaxaca, México",
+                    "provider": {"@type": "LocalBusiness", "name": "Nadxheelii Tours", "telephone": "+52 951 106 7789",
+                                 "address": {"@type": "PostalAddress", "addressLocality": "San José del Pacífico",
+                                             "addressRegion": "Oaxaca", "addressCountry": "MX"}},
+                    "offers": {"@type": "Offer", "price": p["price_value"], "priceCurrency": "MXN",
+                               "description": f'{p["price"]} {p["unit"]}. {p["price_note"]}'}}
+        else:
+            data = {"@context": "https://schema.org", "@type": "Store", "name": p["name"], "description": p["lead"],
+                    "url": url, "image": SITE + p["img"], "telephone": "+52 951 106 7789",
+                    "address": {"@type": "PostalAddress", "addressLocality": "San José del Pacífico",
+                                "addressRegion": "Oaxaca", "addressCountry": "MX"}}
+        extra += '  <script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>\n"
+    return h.replace("</head>", extra + "</head>")
+
+
+def build():
+    written = []
+    for name, v in VERSIONS.items():
+        src = v["src"].read_text()
+        i_head = src.index("</head>") + len("</head>")
+        i_main = src.index('  <main id="contenido"')
+        i_end = src.index("  </main>") + len("  </main>\n")
+        src_head, top, bottom = src[:i_head], src[i_head:i_main], src[i_end:]
+        top, bottom = relink(top), relink(bottom, top="#contenido")
+        # The page's own link in the menu/footer: mark the current page.
+        for p in PAGES:
+            url = SITE + ("v2/" if name == "v2" else "") + p["slug"] + "/"
+            foot = bottom.replace(f'href="../{p["slug"]}/"', f'href="./" aria-current="page"')
+            page = head(src_head, p, v, url) + top + body(p, v) + foot
+            out = v["out"] / p["slug"] / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(page)
+            written.append(str(out.relative_to(ROOT)))
+    # Sitemap (solo v1; v2 es noindex)
+    urls = [SITE] + [SITE + p["slug"] + "/" for p in PAGES]
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    return written
+
+
+if __name__ == "__main__":
+    for w in build():
+        print("wrote", w)

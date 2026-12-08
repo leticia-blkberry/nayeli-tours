@@ -237,3 +237,12 @@ document.querySelectorAll("[data-service]").forEach((a) => a.addEventListener("c
     }
   });
 })();
+
+// ===== ?servicio=… (desde las páginas de cada servicio): preselecciona el servicio =====
+(() => {
+  const want = new URLSearchParams(location.search).get("servicio");
+  const sel = document.getElementById("sol-servicio");
+  if (!want || !sel) return;
+  const opt = [...sel.options].find((o) => o.value === want);
+  if (opt) { sel.value = opt.value; sel.dispatchEvent(new Event("change")); }
+})();
