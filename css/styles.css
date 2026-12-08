@@ -1341,3 +1341,15 @@ html.is-day .hero::after {
 #servicios .section-head { margin-bottom: 3.4rem; }
 #servicios .svc::before { top: -28px; }
 #servicios .container > .note { background: #adb4a6; }
+
+/* ===== Portada: contadores y estrella animada ===== */
+.hero-stats strong { display: flex; align-items: center; gap: .35rem; font-variant-numeric: tabular-nums; }
+.stat-star { width: .9em; height: .9em; fill: #f3eee1; flex: none; transform-origin: 50% 55%;
+  filter: drop-shadow(0 0 6px rgba(243, 238, 225, .55));
+  animation: star-pop .9s cubic-bezier(.2, 1.6, .4, 1) 2.4s both, star-twinkle 3.2s ease-in-out 3.3s infinite; }
+@keyframes star-pop { from { transform: scale(0) rotate(-90deg); opacity: 0; } }
+@keyframes star-twinkle {
+  0%, 100% { transform: scale(1) rotate(0); filter: drop-shadow(0 0 6px rgba(243, 238, 225, .55)); }
+  50% { transform: scale(1.18) rotate(18deg); filter: drop-shadow(0 0 12px rgba(243, 238, 225, .95)); }
+}
+html.motion-off .stat-star { animation: none; }
