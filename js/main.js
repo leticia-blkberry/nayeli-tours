@@ -554,3 +554,27 @@ window.addEventListener("hashchange", () => { if (location.hash.startsWith("#svc
   motionHooks.push(() => update());
   update();
 })();
+
+// ===== Portada: los números cuentan desde 0 (100%, 985+) =====
+(() => {
+  const els = [...document.querySelectorAll(".hero-stats .count")];
+  if (!els.length || reduceMotion) return;
+  let rafId;
+  const finish = () => { cancelAnimationFrame(rafId); els.forEach((el) => { el.textContent = el.dataset.to + (el.dataset.suffix || ""); }); };
+  motionHooks.push((paused) => { if (paused) finish(); });
+  if (motionPaused) return;
+  // lectores de pantalla: siempre el valor final
+  els.forEach((el) => {
+    const final = el.dataset.to + (el.dataset.suffix || "");
+    el.setAttribute("aria-label", final);
+    el.textContent = "0" + (el.dataset.suffix || "");
+  });
+  const start = performance.now() + 2200, dur = 1800;   // empieza cuando aparecen las cifras en la intro
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  const tick = (now) => {
+    const t = Math.min(1, Math.max(0, (now - start) / dur));
+    els.forEach((el) => { el.textContent = Math.round(ease(t) * Number(el.dataset.to)) + (el.dataset.suffix || ""); });
+    if (t < 1) rafId = requestAnimationFrame(tick);
+  };
+  rafId = requestAnimationFrame(tick);
+})();
