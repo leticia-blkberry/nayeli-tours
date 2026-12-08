@@ -49,7 +49,7 @@ def fir(cx, base, h, w):
     return fmt(pts)
 
 
-def tree_row(x0, x1, base_fn, hmin, hmax, gap, width_ratio=0.52, hmul=lambda x: 1.0):
+def tree_row(x0, x1, base_fn, hmin, hmax, gap, width_ratio=0.52, hmul=lambda x: 1.0, with_ground=True):
     paths = []
     x = x0
     while x < x1:
@@ -60,7 +60,8 @@ def tree_row(x0, x1, base_fn, hmin, hmax, gap, width_ratio=0.52, hmul=lambda x: 
     # ground under the row
     xs = range(int(x0) - 60, int(x1) + 80, 40)
     ground = [(xx, base_fn(xx) + 2) for xx in xs] + [(x1 + 80, 900), (x0 - 60, 900)]
-    paths.append(fmt(ground))
+    if with_ground:
+        paths.append(fmt(ground))
     return " ".join(paths)
 
 
@@ -179,7 +180,7 @@ def build():
     row2 = tree_row(-30, 1470, lambda x: 730 + 14 * math.sin(x / 180 + 1), 80, 175, (24, 46),
                     hmul=lambda x: 0.75 + 0.45 * abs(x - 720) / 720)
     row3 = tree_row(-60, 1500, lambda x: 815 + 10 * math.sin(x / 200 + 2), 70, 130, (40, 70),
-                    hmul=lambda x: 1.0 + 2.2 * max(0, abs(x - 720) - 380) / 340)
+                    hmul=lambda x: 1.0 + 2.2 * max(0, abs(x - 720) - 380) / 340, with_ground=False)
     # The four large edge pines were removed at the client's request; they are still
     # generated (and discarded) so the random sequence, and the ground shape, stay the same.
     _giants = " ".join([fir(10, 905, 560, 230), fir(120, 905, 430, 180), fir(1330, 905, 470, 200), fir(1440, 905, 590, 240)])
@@ -207,7 +208,6 @@ def build():
           <rect class="mist mist-b" x="0" y="660" width="1440" height="110" fill="url(#mist)"/>
           <g class="rise rise-5"><path d="{row2}" fill="{c_row2}"/></g>
           <g class="rise rise-6"><path d="{row3}" fill="{c_row3}"/></g>
-          <g class="rise rise-7"><path d="{ground}" fill="{c_front}"/></g>
           </g>
           <use class="land-mirror" href="#land" transform="matrix(-1 0 0 1 0 0)"/>
           <use class="land-mirror" href="#land" transform="matrix(-1 0 0 1 2880 0)"/>
