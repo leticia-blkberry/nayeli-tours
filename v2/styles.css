@@ -376,3 +376,7 @@ html.motion-off .shoot::after { display: none; }
 /* En fondos verdes la sombra verde no se nota: ahí se usa una más oscura */
 .block-dark .step, .block-dark .round, .block-dark .plus, .block-dark .faq-side figure, .footer .f-logo, .footer .f-social a, .hero .pill { box-shadow: 0 2px 6px rgba(0, 0, 0, .25), 0 12px 28px rgba(0, 0, 0, .3); }
 @media print { * { box-shadow: none !important; filter: none !important; } }
+/* Pie: el verde empieza más abajo y el logo queda montado sobre el borde (mitad sobre "Solicita tu fecha", mitad sobre el pie) */
+.footer { position: relative; padding-top: 0; display: flow-root; } /* flow-root: the logo's negative margin must not collapse into the footer */
+.footer .f-logo { position: relative; z-index: 2; width: 100px; height: 100px; margin: -50px auto clamp(28px, 3.5vw, 44px); box-shadow: var(--shadow-hover); }
+#reservar { padding-bottom: calc(clamp(64px, 8vw, 120px) + 40px); } /* room for the footer logo that rises 50px into this section */
