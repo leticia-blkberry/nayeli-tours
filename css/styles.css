@@ -1500,18 +1500,19 @@ html.motion-off .stars .star { animation: none !important; }
 
 /* ===== The Mushroom Shop (tiendita de artesanías) ===== */
 .shop-card {
-  position: relative; margin-top: 1.4rem; display: flex; align-items: center; gap: 1.4rem;
-  padding: 1.5rem 2rem; border-radius: var(--radius);
+  position: relative; margin-top: 1.4rem; display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: center;
+  border-radius: var(--radius); overflow: hidden;
   background: var(--green-900); border: 1px solid var(--glass-line); color: var(--white);
 }
-.shop-icon { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--green-800); border: 1px solid var(--glass-line); }
-.shop-icon img { width: 40px; height: 40px; object-fit: contain; }
-.shop-text { flex: 1; min-width: 0; }
-.shop-text .tour-tag { margin: 0 0 .2rem; }
-.shop-text h3 { margin: 0 0 .3rem; font-size: clamp(1.2rem, 2vw, 1.5rem); }
-.shop-text p:last-child { margin: 0; color: var(--muted); }
-.shop-card .btn { flex: none; min-height: 44px; }
+.shop-photo { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.shop-text { padding: 2rem 2.4rem; }
+.shop-text h3 { margin: 0 0 .35rem; font-size: clamp(1.4rem, 2.4vw, 2rem); }
+.shop-text .tour-tag { margin: 0 0 1rem; }
+.shop-text p:not(.tour-tag) { margin: 0 0 1.4rem; color: var(--muted); max-width: 46ch; }
+.shop-card .btn { min-height: 44px; }
 @media (max-width: 700px) {
-  .shop-card { flex-direction: column; align-items: flex-start; padding: 1.4rem 1.3rem; gap: 1rem; }
+  .shop-card { grid-template-columns: 1fr; }
+  .shop-photo { aspect-ratio: 4 / 3; height: auto; object-position: 50% 45%; }
+  .shop-text { padding: 1.4rem 1.3rem 1.6rem; }
 }
 .contact-list dd a[href^="https://wa.me"] { display: block; width: fit-content; min-height: 24px; padding: 2px 0; margin: 0; }
