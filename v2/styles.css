@@ -406,3 +406,5 @@ html.motion-off .shoot::after { display: none; }
 html { scroll-padding-top: 140px; }
 .faq-side, .res-photo { top: 140px; }
 @media (max-width: 1000px) { html { scroll-padding-top: 116px; } }
+/* Pie: "Solicita tu fecha" como botón */
+.f-cta { margin-top: .2rem; }

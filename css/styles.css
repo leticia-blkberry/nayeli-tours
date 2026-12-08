@@ -1494,3 +1494,6 @@ a, a:hover, a:focus, .inline-link, .inline-link:hover, .note a, .topbar-item:hov
 html.motion-off .stars .star { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .stars .star { animation: none !important; } }
 #opiniones .big .count { font-variant-numeric: tabular-nums; }
+
+/* Pie: "Solicita tu fecha" como botón (mismo estilo que "Ver precios") */
+.footer-cta { margin-top: .7rem; min-height: 44px; }
