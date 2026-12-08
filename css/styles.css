@@ -1319,3 +1319,17 @@ html.is-day .hero::after {
 }
 @media (prefers-reduced-motion: reduce) { #eventos::after { transform: none; } }
 html.motion-off #eventos::after { transform: none; }
+
+/* Portada → Servicios: corte limpio (sin degradado entre secciones) */
+.hero::after { background: linear-gradient(180deg, rgba(var(--rgb-green-950), .35) 0%, rgba(var(--rgb-green-950), 0) 40%); }
+html.is-day .hero::after {
+  background:
+    linear-gradient(180deg, rgba(var(--rgb-green-950), .62) 0, rgba(var(--rgb-green-950), 0) 170px),
+    linear-gradient(90deg, rgba(var(--rgb-green-950), .78) 0%, rgba(var(--rgb-green-950), .55) 40%, rgba(var(--rgb-green-950), 0) 66%);
+}
+@media (max-width: 880px) {
+  html.is-day .hero::after { background: linear-gradient(180deg, rgba(var(--rgb-green-950), .6) 0, rgba(var(--rgb-green-950), .5) 55%, rgba(var(--rgb-green-950), .2) 100%); }
+}
+.hero + .section::after { display: none; }
+/* Hongos de la portada al 15% de opacidad */
+.hero-shrooms { opacity: .15; }
