@@ -1462,3 +1462,25 @@ a, a:hover, a:focus, .inline-link, .inline-link:hover, .note a, .topbar-item:hov
 /* Fondo de las secciones claras: salvia claro #c3c6b5 (menos brillante que la crema) */
 :is(#como-funciona, #opiniones, #galeria, #bienestar, #preguntas, #reservar) { background: #c3c6b5; }
 #servicios .svc::before { background: #c3c6b5; }
+
+/* Estado activo visible sobre el fondo salvia:
+   en lugar de la línea crema, la tarjeta activa se aclara y lleva un anillo verde oscuro separado */
+.svc-tab.is-active {
+  background: #1f5a42; border-color: transparent;
+  box-shadow: 0 0 0 3px #c3c6b5, 0 0 0 5px #0b2d1c, 0 10px 24px rgba(11, 45, 28, .3);
+}
+.svc-tab:hover { border-color: transparent; box-shadow: 0 0 0 3px #c3c6b5, 0 0 0 5px rgba(11, 45, 28, .45); }
+.svc-tab.is-active .svc-tab-icon { box-shadow: 0 0 0 3px #1f5a42, 0 0 0 4.5px #f3eee1; background: #0b2d1c; }
+#preguntas .faq-item[open] {
+  border-color: transparent;
+  box-shadow: 0 0 0 3px #c3c6b5, 0 0 0 5px #0b2d1c;
+}
+
+/* ===== Accesibilidad: foco visible en todos los controles ===== */
+.faq-item summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: -4px; border-radius: 14px; }
+.journey-arrow:focus-visible { outline: 2px solid var(--cyan) !important; outline-offset: 3px; }
+.map iframe:focus-visible, .map:focus-within { outline: 3px solid #f3eee1; outline-offset: 3px; }
+/* Área táctil mínima para "Volver arriba" */
+.footer-top { display: inline-flex; align-items: center; min-height: 44px; }
+
+.map iframe:focus { outline: 3px solid #f3eee1; outline-offset: -3px; }
