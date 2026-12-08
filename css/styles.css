@@ -1516,3 +1516,17 @@ html.motion-off .stars .star { animation: none !important; }
   .shop-text { padding: 1.4rem 1.3rem 1.6rem; }
 }
 .contact-list dd a[href^="https://wa.me"] { display: block; width: fit-content; min-height: 24px; padding: 2px 0; margin: 0; }
+
+/* ===== Reorganización: Viaje consciente dentro de Cómo funciona, FAQ por grupos ===== */
+.care-sub { margin-top: clamp(56px, 7vw, 96px); }
+.care-sub .care-title { font-size: clamp(1.7rem, 3.4vw, 2.4rem); color: var(--white); margin: 0 0 .6rem; }
+.faq .faq-group {
+  margin: 1.4rem 0 .1rem; font-family: var(--serif); font-size: .82rem; font-weight: 600;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--white);
+}
+.faq .faq-group:first-child { margin-top: 0; }
+#eventos:not(:has(.event)) { display: none; }
+/* …y debajo de la etiqueta del primer grupo ("Precios") */
+@media (min-width: 901px) {
+  .faq-layout > .faq-photo { margin-top: calc(.82rem * 1.6 + .6rem); }
+}
