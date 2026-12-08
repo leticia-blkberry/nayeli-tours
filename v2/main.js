@@ -276,3 +276,9 @@ document.querySelectorAll(".nav-dd").forEach((dd) => {
   dd.addEventListener("focusout", (e) => { if (e.relatedTarget && !dd.contains(e.relatedTarget)) set(false); });
   list.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
 });
+
+// ===== Al cambiar entre menú móvil y de escritorio, cerrar el desplegable "Servicios" =====
+matchMedia("(min-width: 1001px)").addEventListener("change", () => {
+  document.querySelectorAll(".nav-dd-btn").forEach((b) => b.setAttribute("aria-expanded", "false"));
+  document.querySelectorAll(".nav-dd-list").forEach((l) => { l.hidden = true; });
+});

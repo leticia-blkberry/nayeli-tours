@@ -61,6 +61,9 @@ Static one-page site (Spanish) for Nadxheelii Tours, a guide in San José del Pa
 - Social links are icon buttons (`ul.social` > `a.social-link`, 44px, aria-label names the network): WhatsApp, Messenger (m.me/nadxeliitours), Facebook (facebook.com/nadxeliitours), TikTok (@nadxeliitours), Instagram (instagram.com/nadxeliitours) — handles as provided by the client. Inline text CTAs to Facebook keep their text with a leading icon.
 - Footer must always include the credit line "Design by DigitalBlackBerry" (`.credit`).
 
+- Hero → Servicios seam: `#servicios` overlaps the hero by 2px (`margin-top: -2px; position: relative; z-index: 1`) with its solid #0d2d1f, hiding the landscape's anti-aliased last pixel row (it showed as a faint line under the mushrooms). Keep it.
+- Resizing: crossing the menu breakpoint closes the phone menu (v1 `closeNav(false)` at ≥1181px, which also removes `body.nav-open` scroll lock) and the Servicios dropdown (v1 1181px, v2 1001px).
+
 ## Accessibility and mobile (keep these working)
 
 - Target WCAG 2.2 AA. Check with axe-core (zero violations) plus keyboard, screen-reader and 320px-wide checks after changes.
@@ -68,7 +71,7 @@ Static one-page site (Spanish) for Nadxheelii Tours, a guide in San José del Pa
 - "Pausar animaciones" button (`.motion-toggle`, WCAG 2.2.2) pauses video, spores, typewriter, journey autoplay and all CSS animations; new animations must register with `motionHooks` in `js/main.js` or be CSS animations. The hero intro must skip to its final state when paused (`html.motion-off` rule).
 - Closed mobile menu is `visibility: hidden` (not tabbable); Escape closes it. Links with `target="_blank"` get a hidden "(se abre en una pestaña nueva)" note automatically.
 - Every focusable control has a visible 2px+ focus outline (FAQ summaries, journey arrows and the footer map included). Inline links inside sentences are exempt from the 24px target size (WCAG 2.5.8 inline exception); standalone links/buttons keep ≥ 44px.
-- No horizontal scrolling at 320px; text ≥ 12px; tap targets ≥ 44px for standalone links and buttons.
+- No horizontal scrolling at 320px; text ≥ 12px (`.svc-badge`, event year `small`, `.footer-heading` are .76rem); icon-only topbar links (location on phones, WhatsApp under 340px) are ≥ 32px wide; tap targets ≥ 44px for standalone links and buttons.
 
 
 ## Version 2 (`/v2/`)

@@ -1666,3 +1666,16 @@ html.motion-off .stars .star { animation: none !important; }
 #opiniones .note.reviews-cta .btn { background-image: linear-gradient(#1f5a42, #1f5a42); background-repeat: no-repeat; background-position: left center; background-size: 0% 100%; }
 #opiniones .note.reviews-cta .btn:is(:hover, :focus-visible) { background-size: 100% 100%; background-color: #0b2d1c; border-color: #1f5a42; }
 #opiniones .note.reviews-cta .btn:is(:hover, :focus-visible) { background-image: linear-gradient(#1f5a42, #1f5a42); }
+
+/* Revisión ADA / responsive (12/2026) */
+/* Texto nunca menor a 12px */
+.svc-badge { font-size: .76rem; }
+.event-date small { font-size: .76rem; }
+.footer-heading { font-size: .76rem; }
+/* Barra superior: sin subrayado; el icono de ubicación (solo icono en teléfonos) mide 32px */
+.topbar-item:hover { text-decoration: none; color: #f3eee1; }
+@media (max-width: 600px) { .topbar-item[href*="maps"] { min-width: 32px; justify-content: center; } }
+/* Portada → Servicios: Servicios cubre los 2px finales de la portada con su mismo verde
+   sólido, así el borde suavizado del paisaje no se ve como una línea */
+#servicios { position: relative; z-index: 1; margin-top: -2px; }
+@media (max-width: 340px) { .topbar-item.js-whatsapp { min-width: 32px; justify-content: center; } }
