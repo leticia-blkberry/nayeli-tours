@@ -533,3 +533,24 @@ window.addEventListener("hashchange", () => { if (location.hash.startsWith("#svc
     if (sec) { sec.classList.remove("is-playing"); requestAnimationFrame(() => requestAnimationFrame(() => sec.classList.add("is-playing"))); }
   });
 })();
+
+// ===== Eventos: parallax del fondo (la foto se mueve más lento que la página) =====
+(() => {
+  const sec = document.getElementById("eventos");
+  if (!sec || reduceMotion) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    if (motionPaused) { sec.style.setProperty("--parallax", "0px"); return; }
+    const r = sec.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    // -1 cuando la sección entra por abajo, +1 cuando sale por arriba
+    const p = ((r.top + r.height / 2) - innerHeight / 2) / ((innerHeight + r.height) / 2);
+    sec.style.setProperty("--parallax", `${(p * r.height * 0.18).toFixed(1)}px`);
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  motionHooks.push(() => update());
+  update();
+})();
