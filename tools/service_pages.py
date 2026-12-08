@@ -102,9 +102,9 @@ PAGES = [
 
 VERSIONS = {
     "v1": {"src": ROOT / "index.html", "out": ROOT, "assets": "", "wa_class": "js-whatsapp",
-           "wa_href": "../#contacto", "hongos": "../#svc-hongos", "canonical": True},
+           "wa_href": "../#contacto", "hongos": "../#svc-hongos", "canonical": True, "link": "inline-link"},
     "v2": {"src": ROOT / "v2" / "index.html", "out": ROOT / "v2", "assets": "../", "wa_class": "js-wa",
-           "wa_href": "https://wa.me/529511067789", "hongos": "../#v2-hongos", "canonical": False},
+           "wa_href": "https://wa.me/529511067789", "hongos": "../#v2-hongos", "canonical": False, "link": "tl"},
 }
 
 SKIP = re.compile(r"^(#contenido$|https?:|mailto:|tel:|data:|/|javascript:)")
@@ -157,14 +157,15 @@ def body(p, v):
                       f'<ul class="sp-list">{lis}</ul></section>')
     if p["requirements"]:
         blocks.append(f'<section class="sp-block" aria-labelledby="sp-req"><h2 id="sp-req">Requisito</h2>'
-                      f'<p>{p["requirements"]}</p></section>')
+                      f'<p>{p["requirements"]}</p><p class="sp-more-link"><a class="{v["link"]}" href="../#faq-salud">Ver requisitos de salud</a></p></section>')
     details = ""
     if blocks:
         details = '\n    <div class="sp-wrap sp-details">\n      ' + "\n      ".join(blocks) + "\n    </div>"
     note = ""
     if p["service"]:
         note = (f'\n    <div class="sp-wrap"><p class="sp-note"><strong>Esto es una solicitud, no una reservación.</strong> '
-                f'Tu fecha queda confirmada únicamente cuando te respondamos por WhatsApp. {DEPOSIT}</p></div>')
+                f'Tu fecha queda confirmada únicamente cuando te respondamos por WhatsApp. {DEPOSIT} '
+                f'<a class="{v["link"]}" href="../#faq-como-reservo">¿Cómo reservo?</a></p></div>')
     others = []
     for o in PAGES:
         if o["slug"] == p["slug"]:
@@ -237,7 +238,8 @@ def build():
         for p in PAGES:
             url = SITE + ("v2/" if name == "v2" else "") + p["slug"] + "/"
             foot = bottom.replace(f'href="../{p["slug"]}/"', f'href="./" aria-current="page"')
-            page = head(src_head, p, v, url) + top + body(p, v) + foot
+            here = top.replace(f'href="../{p["slug"]}/"', f'href="./" aria-current="page"')
+            page = head(src_head, p, v, url) + here + body(p, v) + foot
             out = v["out"] / p["slug"] / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(page)

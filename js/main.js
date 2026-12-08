@@ -617,3 +617,33 @@ window.addEventListener("hashchange", () => { if (location.hash.startsWith("#svc
   const opt = [...sel.options].find((o) => o.value === want);
   if (opt) { sel.value = opt.value; sel.dispatchEvent(new Event("change")); }
 })();
+
+// ===== Atajos a una pregunta (#faq-...): abre esa pregunta al llegar =====
+(() => {
+  const openFrom = (hash) => {
+    if (!hash || hash.length < 2) return;
+    const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (el && el.tagName === "DETAILS") el.open = true;
+  };
+  openFrom(location.hash);
+  window.addEventListener("hashchange", () => openFrom(location.hash));
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#faq-"]');
+    if (a) openFrom(a.getAttribute("href"));
+  });
+})();
+
+// ===== Menú "Servicios" desplegable (páginas de cada servicio) =====
+document.querySelectorAll(".nav-dd").forEach((dd) => {
+  const btn = dd.querySelector(".nav-dd-btn"), list = dd.querySelector(".nav-dd-list");
+  if (!btn || !list) return;
+  const set = (open) => { btn.setAttribute("aria-expanded", String(open)); list.hidden = !open; };
+  set(false);
+  btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("click", (e) => { if (!dd.contains(e.target)) set(false); });
+  dd.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { e.stopPropagation(); set(false); btn.focus(); }
+  });
+  dd.addEventListener("focusout", (e) => { if (e.relatedTarget && !dd.contains(e.relatedTarget)) set(false); });
+  list.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+});
