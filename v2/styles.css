@@ -297,3 +297,40 @@ html.motion-off .hero-stats .star, html.motion-off .qstars span { animation: non
 }
 @media print { .nav-wrap, .floating, .marquee, .hero-video { display: none; } }
 @media (min-width: 821px) { .footer-bar { padding-right: 84px; } }
+/* Fotos verticales del cliente: encuadre en lo importante (horno y brasas / la cama) */
+.bento-img.img-temazcal { object-position: 50% 62%; }
+.bento-img.img-hospedaje { object-position: 50% 62%; }
+/* "Ver más": las tarjetas chicas muestran solo lo esencial; el detalle se despliega */
+.more { margin: .9rem 0 1.2rem; border-top: 1px solid rgba(243, 238, 225, .22); }
+.bento-card:nth-child(4) .more { border-color: var(--line); }
+.more summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 48px; padding: .3rem 0; cursor: pointer; font-weight: 600; font-size: .95rem; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary:hover { opacity: .8; }
+.more-ic { position: relative; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--cream); }
+.bento-card:nth-child(4) .more-ic { background: var(--ink); }
+.more-ic::before, .more-ic::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; background: var(--ink); transform: translate(-50%, -50%); transition: transform .3s; }
+.bento-card:nth-child(4) .more-ic::before, .bento-card:nth-child(4) .more-ic::after { background: var(--cream); }
+.more-ic::after { transform: translate(-50%, -50%) rotate(90deg); }
+.more[open] .more-ic::after { transform: translate(-50%, -50%) rotate(0); }
+.more-close, .more[open] .more-open { display: none; }
+.more[open] .more-close { display: inline; }
+.more-body { padding-top: .4rem; }
+.more-body > :last-child { margin-bottom: 0; }
+.more[open] .more-body { animation: moreIn .35s ease both; }
+@keyframes moreIn { from { opacity: 0; transform: translateY(-6px); } }
+/* Las tarjetas chicas no se estiran a la altura de la más alta del renglón */
+.bento { align-items: start; }
+.bento-feature { align-self: stretch; }
+.bento-card:not(.bento-feature) { min-height: 0; }
+/* Menos aire entre la nota de precios y "Cómo funciona" */
+#servicios { padding-bottom: clamp(32px, 3.5vw, 48px); }
+.foot-note { margin-top: 1.2rem; }
+/* Intro de "Cómo funciona" en 3 renglones en escritorio */
+#como-funciona .head-row .sub { max-width: 700px; }
+/* Cómo funciona: cada etapa es una tarjeta sólida (foto + texto en su propio panel) */
+.step { display: flex; flex-direction: column; padding: 10px; border-radius: var(--r); background: var(--ink-2); border: 1px solid rgba(243, 238, 225, .16); }
+.step figure { margin: 0; border-radius: 20px; aspect-ratio: 5 / 4; }
+.step h3 { font-size: 1.4rem; line-height: 1.15; margin: 1.1rem .7rem .6rem; }
+.step h3 + p { margin: 0 .7rem; font-size: 1.02rem; line-height: 1.5; font-weight: 500; color: var(--cream); }
+.step .muted { margin: 1rem .7rem .7rem; padding-top: .9rem; border-top: 1px solid rgba(243, 238, 225, .18); font-size: .93rem; line-height: 1.55; color: rgba(243, 238, 225, .82); }
+.steps { scroll-padding-inline: max(20px, calc((100vw - 1240px) / 2)); }
