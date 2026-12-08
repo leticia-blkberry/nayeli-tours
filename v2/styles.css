@@ -547,3 +547,7 @@ html { scroll-padding-top: 140px; }
 @media (max-width: 1000px) {
   .nav-dd-list { border: 0; border-radius: 18px; padding: .35rem; margin: .3rem 0 .4rem; }
 }
+/* Panel en el verde salvia del diseño (sin crema/blanco); verde un tono más profundo al pasar / activo */
+.nav-dd-list { background: var(--stone-2); }
+.nav-links .nav-dd-list a:not(.pill):hover, .nav-links .nav-dd-list a:not(.pill):focus-visible,
+.nav-links .nav-dd-list a:not(.pill):active, .nav-links .nav-dd-list a[aria-current="page"] { background: #9fae9b; }
