@@ -41,6 +41,16 @@ if (y) y.textContent = new Date().getFullYear();
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { set(false); btn.focus(); }
   });
+  // Tocar o hacer clic fuera del menú lo cierra
+  document.addEventListener("click", (e) => {
+    if (btn.getAttribute("aria-expanded") === "true" && !nav.contains(e.target)) set(false);
+  });
+  // Si el foco sale del menú con Tab, se cierra
+  nav.addEventListener("focusout", (e) => {
+    if (btn.getAttribute("aria-expanded") === "true" && e.relatedTarget && !nav.contains(e.relatedTarget)) set(false);
+  });
+  // Al pasar a escritorio, reiniciar el estado del menú
+  matchMedia("(min-width: 1001px)").addEventListener("change", (m) => { if (m.matches) set(false); });
 })();
 
 // ===== Contadores =====
