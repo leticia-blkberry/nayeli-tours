@@ -536,3 +536,14 @@ html { scroll-padding-top: 140px; }
 .footer-explore a:hover { opacity: .7; }
 .sp-block .sp-more-link { margin-top: 1rem; }
 .sp-block .sp-more-link a { color: var(--cream); }
+
+/* ===== Menú "Servicios": panel crema de alto contraste, verde claro al pasar / activo ===== */
+.nav-dd-list { background: var(--cream); border: 1px solid var(--ink); }
+.nav-links .nav-dd-list a:not(.pill) { color: var(--ink); }
+.nav-links .nav-dd-list a:not(.pill):hover, .nav-links .nav-dd-list a:not(.pill):focus-visible,
+.nav-links .nav-dd-list a:not(.pill):active, .nav-links .nav-dd-list a[aria-current="page"] { background: #b8c5b5; color: var(--ink); }
+.nav-links .nav-dd-list a[aria-current="page"] { font-weight: 600; box-shadow: inset 3px 0 0 var(--ink); }
+.nav-links .nav-dd-list a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+@media (max-width: 1000px) {
+  .nav-dd-list { border: 0; border-radius: 18px; padding: .35rem; margin: .3rem 0 .4rem; }
+}

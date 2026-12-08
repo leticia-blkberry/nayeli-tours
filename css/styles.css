@@ -1628,3 +1628,12 @@ html.motion-off .stars .star { animation: none !important; }
 .sp-block .sp-more-link { margin-top: 1rem; }
 .sp-block .sp-more-link a, .sp-note a { color: var(--white); font-weight: 600; }
 @media (min-width: 1181px) { .nav-dd-list { min-width: 0; width: max-content; } .nav .nav-dd-list a:not(.btn) { white-space: nowrap; } }
+
+/* ===== Menú "Servicios": panel crema de alto contraste, verde claro al pasar / activo ===== */
+.nav-dd-list, .nav-dd-list:is(*) { background: #f3eee1; border: 1px solid #0b2d1c; box-shadow: 0 18px 40px rgba(0, 0, 0, .4); }
+.nav .nav-dd-list a:not(.btn), .nav .nav-dd-list li:first-child a:not(.btn) { color: #0b2d1c; text-shadow: none; }
+.nav .nav-dd-list a:not(.btn):hover, .nav .nav-dd-list a:not(.btn):focus-visible,
+.nav .nav-dd-list a:not(.btn):active, .nav .nav-dd-list a[aria-current="page"] { background: #b8c5b5; color: #0b2d1c; text-shadow: none; }
+.nav .nav-dd-list a[aria-current="page"] { font-weight: 600; box-shadow: inset 3px 0 0 #0b2d1c; }
+.nav .nav-dd-list a:focus-visible { outline: 2px solid #0b2d1c; outline-offset: -2px; }
+@media (max-width: 1180px) { .nav-dd-list { background: #f3eee1; } }
