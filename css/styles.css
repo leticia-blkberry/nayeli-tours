@@ -1458,3 +1458,7 @@ a, a:hover, a:focus, .inline-link, .inline-link:hover, .note a, .topbar-item:hov
   .res-layout > .section-head { order: 0; }
   .res-layout > .request-notice, .res-layout > .booking { order: 2; }
 }
+
+/* Fondo de las secciones claras: salvia claro #c3c6b5 (menos brillante que la crema) */
+:is(#como-funciona, #opiniones, #galeria, #bienestar, #preguntas, #reservar) { background: #c3c6b5; }
+#servicios .svc::before { background: #c3c6b5; }
