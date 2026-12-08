@@ -578,3 +578,33 @@ window.addEventListener("hashchange", () => { if (location.hash.startsWith("#svc
   };
   rafId = requestAnimationFrame(tick);
 })();
+
+// ===== Contadores al aparecer en pantalla (ej. "100% nos recomienda") y estrellas de reseñas =====
+(() => {
+  const run = (el) => {
+    const to = Number(el.dataset.to), suf = el.dataset.suffix || "";
+    if (reduceMotion || motionPaused) { el.textContent = to + suf; return; }
+    const t0 = performance.now(), dur = 1800, ease = (t) => 1 - Math.pow(1 - t, 3);
+    const tick = (now) => {
+      const t = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(ease(t) * to) + suf;
+      if (t < 1 && !motionPaused) requestAnimationFrame(tick); else el.textContent = Math.round((motionPaused ? 1 : ease(t)) * to) + suf;
+    };
+    requestAnimationFrame(tick);
+  };
+  const counters = [...document.querySelectorAll(".count-on-view")];
+  counters.forEach((el) => {
+    el.setAttribute("aria-label", el.dataset.to + (el.dataset.suffix || ""));
+    if (!reduceMotion) el.textContent = "0" + (el.dataset.suffix || "");
+  });
+  const reviews = [...document.querySelectorAll(".review")];
+  if (!("IntersectionObserver" in window)) { counters.forEach(run); reviews.forEach((r) => r.classList.add("stars-on")); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    if (en.target.classList.contains("count-on-view")) run(en.target);
+    else en.target.classList.add("stars-on");
+    io.unobserve(en.target);
+  }), { threshold: 0.4 });
+  counters.forEach((el) => io.observe(el));
+  reviews.forEach((r) => io.observe(r));
+})();

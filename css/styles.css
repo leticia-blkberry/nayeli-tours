@@ -1484,3 +1484,13 @@ a, a:hover, a:focus, .inline-link, .inline-link:hover, .note a, .topbar-item:hov
 .footer-top { display: inline-flex; align-items: center; min-height: 44px; }
 
 .map iframe:focus { outline: 3px solid #f3eee1; outline-offset: -3px; }
+
+/* ===== Opiniones: estrellas animadas en cada reseña ===== */
+.stars .star { display: inline-block; transform-origin: 50% 60%; }
+.review.stars-on .star {
+  animation: star-pop .7s cubic-bezier(.2, 1.6, .4, 1) calc(var(--i) * .12s) both,
+             star-twinkle 3.2s ease-in-out calc(1s + var(--i) * .35s) infinite;
+}
+html.motion-off .stars .star { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .stars .star { animation: none !important; } }
+#opiniones .big .count { font-variant-numeric: tabular-nums; }
