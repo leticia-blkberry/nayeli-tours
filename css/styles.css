@@ -1441,3 +1441,20 @@ a, a:hover, a:focus, .inline-link, .inline-link:hover, .note a, .topbar-item:hov
   background: #f3eee1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230b2d1c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
   box-shadow: none;
 }
+
+/* ===== Solicita tu fecha: 50/50 con foto ===== */
+.res-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+.res-layout > * { grid-column: 1; }
+.res-layout > .res-photo {
+  grid-column: 2; grid-row: 1 / span 3; align-self: stretch; margin: 0; min-height: 520px;
+  border-radius: var(--radius); overflow: hidden; border: 1.5px solid rgba(11, 45, 28, .25); position: sticky; top: 120px;
+}
+.res-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+.res-layout .request-notice, .res-layout .request-form { max-width: none; }
+.res-layout .booking.has-calendar { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+  .res-layout { grid-template-columns: 1fr; }
+  .res-layout > .res-photo { grid-column: 1; grid-row: auto; position: static; min-height: 0; aspect-ratio: 4 / 3; order: 1; margin-bottom: 1.6rem; }
+  .res-layout > .section-head { order: 0; }
+  .res-layout > .request-notice, .res-layout > .booking { order: 2; }
+}
