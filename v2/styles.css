@@ -51,7 +51,7 @@ main:focus { outline: none; }
 .nav-wrap { position: fixed; top: 14px; left: 0; right: 0; z-index: 100; }
 .nav { width: min(1240px, 100% - 24px); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 8px 8px 8px 10px; border-radius: 999px; background: var(--ink); color: var(--cream); box-shadow: 0 12px 30px rgba(6, 26, 16, .25); }
 .nav-logo { display: flex; align-items: center; gap: .7rem; font-family: var(--head); font-weight: 600; font-size: 1.15rem; letter-spacing: .02em; }
-.nav-logo img { width: 48px; height: 48px; border-radius: 50%; }
+.nav-logo img { width: 55px; height: 55px; border-radius: 50%; }
 .nav-links { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: .3rem; }
 .nav-links a:not(.pill) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 999px; font-weight: 500; font-size: .95rem; }
 .nav-links a:not(.pill):hover { background: rgba(243, 238, 225, .1); }
@@ -254,7 +254,7 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); }
 .footer-big em { font-style: normal; font-weight: 400; color: var(--stone-2); }
 .footer-cols { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 2rem 3rem; padding: 2rem 0; border-top: 1px solid rgba(243, 238, 225, .2); font-size: .95rem; }
 .footer-cols p { color: rgba(243, 238, 225, .85); }
-.f-logo { width: 72px; height: 72px; border-radius: 50%; margin-bottom: 1rem; }
+.f-logo { width: 83px; height: 83px; border-radius: 50%; margin-bottom: 1rem; }
 .f-social { list-style: none; margin: .4rem 0 0; padding: 0; display: flex; gap: .5rem; }
 .f-social a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid rgba(243, 238, 225, .4); transition: background .2s, color .2s; }
 .f-social a:hover { background: var(--cream); color: var(--ink); }
