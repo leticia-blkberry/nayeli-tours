@@ -408,3 +408,8 @@ html { scroll-padding-top: 140px; }
 @media (max-width: 1000px) { html { scroll-padding-top: 116px; } }
 /* Pie: "Solicita tu fecha" como botón */
 .f-cta { margin-top: .2rem; }
+/* Cabecera: más aire alrededor de "Reservar" dentro de la píldora verde */
+@media (min-width: 1001px) {
+  .nav-links { padding: 12px 14px 12px 18px; }
+  .nav-links .pill { padding: .8em 1.7em; margin-left: .5rem; }
+}
