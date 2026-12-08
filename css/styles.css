@@ -1360,3 +1360,18 @@ html.is-day .hero::after {
   -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 300px), transparent calc(100% - 110px));
           mask-image: linear-gradient(180deg, #000 calc(100% - 300px), transparent calc(100% - 110px));
 }
+
+/* Nota de precios al pie de la tarjeta de servicios */
+.svc-panels > .svc-footnote {
+  grid-row: 2; grid-column: 1; margin: 0; padding: 1rem 2.4rem 1.3rem;
+  border-top: 1px solid var(--glass-line); color: var(--muted); font-size: .92rem;
+}
+.svc-panels > .svc-footnote a { color: var(--white); font-weight: 600; }
+.svc:not(.is-ready) .svc-panels > .svc-footnote { grid-row: auto; }
+@media (max-width: 900px) { .svc-panels > .svc-footnote { padding: .9rem 1.3rem 1.1rem; } }
+
+/* ===== Sin subrayados en el texto =====
+   Los enlaces dentro del texto se distinguen por su peso (negrita), no solo por el color (WCAG 1.4.1) */
+a, a:hover, a:focus, .inline-link, .inline-link:hover, .note a, .topbar-item:hover { text-decoration: none !important; }
+.inline-link { font-weight: 600; }
+.inline-link:hover, .note a:hover, .svc-footnote a:hover, .topbar-item:hover { opacity: .8; }
