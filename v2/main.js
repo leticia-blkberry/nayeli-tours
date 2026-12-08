@@ -1,5 +1,5 @@
 // Nadxheelii Tours — Versión 2
-const WHATSAPP_NUMBER = "529511067780";
+const WHATSAPP_NUMBER = "529511067789";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const root = document.documentElement;
 let motionOff = false;

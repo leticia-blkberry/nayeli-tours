@@ -1,7 +1,7 @@
 # Nadxheelii Tours
 
 Sitio web de **Nadxheelii Tours** — senderismo, medicina, temazcal y hospedaje en San José del Pacífico, Oaxaca.
-Contenido tomado de la página de Facebook: https://www.facebook.com/Nayetours
+Contenido tomado de la página de Facebook: https://www.facebook.com/nadxeliitours
 
 Sitio estático (HTML + CSS + JS, sin compilación), listo para GitHub Pages.
 
