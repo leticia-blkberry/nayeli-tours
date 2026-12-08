@@ -1385,3 +1385,25 @@ a, a:hover, a:focus, .inline-link, .inline-link:hover, .note a, .topbar-item:hov
 @media (max-width: 700px) {
   .journey-panels > .journey-controls { position: static; grid-row: 2; grid-column: 1; justify-content: center; padding: 0 1.4rem 1.4rem; }
 }
+
+/* ===== Cómo funciona: íconos de cada paso con el estilo de las tarjetas de Servicios ===== */
+#como-funciona .journey-num {
+  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  color: #f3eee1; background: #0b2d1c !important; transform: none;
+  box-shadow: 0 0 0 3px #0b2d1c, 0 0 0 4.5px rgba(243, 238, 225, .45) !important;
+  transition: box-shadow .3s, transform .3s;
+}
+#como-funciona .journey-num svg { width: 38px; height: 38px; }
+#como-funciona .journey-stop:hover .journey-num { transform: translateY(-3px); }
+#como-funciona .journey-stop.is-done .journey-num { box-shadow: 0 0 0 3px #0b2d1c, 0 0 0 4.5px #f3eee1 !important; }
+#como-funciona .journey-stop.is-active .journey-num {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 3px #0b2d1c, 0 0 0 4.5px #f3eee1, 0 0 22px rgba(11, 45, 28, .55) !important;
+}
+.journey-step-n { font-family: var(--serif); font-size: .74rem; font-weight: 600; letter-spacing: .16em; color: #1d3a2a; margin: .2rem 0 -.5rem; }
+#como-funciona .journey-line { top: 31px; }
+@media (max-width: 700px) {
+  #como-funciona .journey-num { width: 52px; height: 52px; }
+  #como-funciona .journey-num svg { width: 30px; height: 30px; }
+  #como-funciona .journey-line { top: 25px; }
+}
