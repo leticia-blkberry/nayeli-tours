@@ -591,3 +591,8 @@ html.motion-off .sp-list svg path { stroke-dashoffset: 0; animation: none !impor
   .sp-list svg { transform: none !important; opacity: 1 !important; animation: none !important; }
   .sp-list svg path { stroke-dashoffset: 0 !important; animation: none !important; }
 }
+
+/* "Otros servicios": botones en lugar de tarjetas */
+.sp-others { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .8rem; }
+.sp-others .sp-btn { min-height: 48px; }
+@media (max-width: 480px) { .sp-others li { flex: 1 1 100%; } .sp-others .sp-btn { width: 100%; justify-content: space-between; } }

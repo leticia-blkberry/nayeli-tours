@@ -172,8 +172,7 @@ def body(p, v):
             continue
         others.append((f'../{o["slug"]}/', o["name"], o["kicker"].split(" · ")[0]))
     others.insert(0, (v["hongos"], "Honguitos con guía", "Medicina · experiencia principal"))
-    cards = "".join(f'<li><a class="sp-card" href="{href}"><span class="sp-card-kicker">{k}</span>'
-                    f'<span class="sp-card-name">{n}</span>{ARROW}</a></li>' for href, n, k in others)
+    cards = "".join(f'<li><a class="sp-btn sp-other" href="{href}">{n}{ARROW}</a></li>' for href, n, k in others)
     return f'''  <main id="contenido" tabindex="-1" class="sp">
     <nav class="sp-wrap sp-crumbs" aria-label="Ruta de navegación">
       <ol><li><a href="../">Inicio</a></li><li><a href="../#servicios">Servicios</a></li><li><span aria-current="page">{p["name"]}</span></li></ol>
@@ -191,7 +190,7 @@ def body(p, v):
     </section>{details}{note}
     <section class="sp-wrap sp-more" aria-labelledby="sp-otros">
       <h2 id="sp-otros">Otros servicios</h2>
-      <ul class="sp-cards">{cards}</ul>
+      <ul class="sp-others">{cards}</ul>
     </section>
   </main>
 '''

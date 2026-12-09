@@ -1728,3 +1728,8 @@ main.sp .sp-btn-ghost:hover { background: #9fae9b; border-color: #0b2d1c; }
 main.sp :focus-visible { outline-color: #0b2d1c; }
 main.sp :is(.sp-block, .sp-note, .sp-card) :focus-visible, main.sp .sp-card:focus-visible { outline-color: #f3eee1; }
 main.sp .sp-photo { border-color: rgba(11, 45, 28, .25); }
+
+/* "Otros servicios": botones en lugar de tarjetas */
+.sp-others { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .8rem; }
+.sp-others .sp-btn { min-height: 48px; }
+@media (max-width: 480px) { .sp-others li { flex: 1 1 100%; } .sp-others .sp-btn { width: 100%; justify-content: space-between; } }
