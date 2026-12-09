@@ -638,3 +638,14 @@ html.motion-off .sp-list svg path { stroke-dashoffset: 0; animation: none !impor
 /* "Otros servicios": verde claro #9fae9b con barrido a crema al pasar el cursor (colores invertidos) */
 .sp-others .sp-btn { --wipe: var(--cream); --wipe-ink: var(--ink); background-color: #9fae9b; color: var(--ink); border-color: #9fae9b; }
 .sp-others .sp-btn:is(:hover, :focus-visible) { color: var(--ink); border-color: var(--cream); }
+/* Portada de las páginas de servicio 20% más baja (sin ruta de navegación) */
+.sp-top { min-height: min(80svh, 736px); padding-top: 140px; }
+.sp-top .sp-hero-text { padding-top: 0; }
+@media (max-width: 820px) { .sp-top { min-height: min(80svh, 688px); padding-top: 120px; } .sp-top .sp-hero-text { padding-top: 0; } }
+@media (max-width: 560px) {
+  .sp-top { padding: 110px 0 32px; }
+  .sp-top .sp-hero h1 { margin-bottom: 1rem; }
+  .sp-top .sp-lead { margin-bottom: 1rem; }
+  .sp-top .sp-price { padding-top: .9rem; }
+  .sp-top .sp-price-note { margin-bottom: 1.1rem; }
+}

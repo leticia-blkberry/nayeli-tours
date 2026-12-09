@@ -102,7 +102,7 @@ PAGES = [
 
 VERSIONS = {
     "v1": {"src": ROOT / "index.html", "out": ROOT, "assets": "", "wa_class": "js-whatsapp",
-           "wa_href": "../#contacto", "hongos": "../#svc-hongos", "canonical": True, "link": "inline-link", "shrooms": True},
+           "wa_href": "../#contacto", "hongos": "../#svc-hongos", "canonical": True, "link": "inline-link", "shrooms": True, "crumbs": True},
     "v2": {"src": ROOT / "v2" / "index.html", "out": ROOT / "v2", "assets": "../", "wa_class": "js-wa",
            "wa_href": "https://wa.me/529511067789", "hongos": "../#v2-hongos", "canonical": False, "link": "tl"},
 }
@@ -182,11 +182,14 @@ def body(p, v):
                                                   (16, 305, 314, "s2", 263.4, 240.8, 83.1)])
         shrooms = "".join(f'\n    <svg class="sp-shrooms sp-shrooms-{side}" viewBox="0 0 340 340" aria-hidden="true" focusable="false">{g}</svg>'
                           for side in ("left", "right"))
+    # Ruta de navegación (breadcrumb): solo v1; v2 no la usa (pedido de la clienta)
+    crumbs = ""
+    if v.get("crumbs"):
+        crumbs = ('\n    <nav class="sp-wrap sp-crumbs" aria-label="Ruta de navegación">\n'
+                  f'      <ol><li><a href="../">Inicio</a></li><li><a href="../#servicios">Servicios</a></li><li><span aria-current="page">{p["name"]}</span></li></ol>\n'
+                  '    </nav>')
     return f'''  <main id="contenido" tabindex="-1" class="sp">
-   <div class="sp-top">{shrooms}
-    <nav class="sp-wrap sp-crumbs" aria-label="Ruta de navegación">
-      <ol><li><a href="../">Inicio</a></li><li><a href="../#servicios">Servicios</a></li><li><span aria-current="page">{p["name"]}</span></li></ol>
-    </nav>
+   <div class="sp-top">{shrooms}{crumbs}
     <section class="sp-wrap sp-hero" aria-labelledby="sp-title">
       <div class="sp-hero-text">
         <p class="sp-kicker">{p["kicker"]}</p>
