@@ -1694,3 +1694,37 @@ html.motion-off .sp-list svg path { stroke-dashoffset: 0; animation: none !impor
   .sp-list svg { transform: none !important; opacity: 1 !important; animation: none !important; }
   .sp-list svg path { stroke-dashoffset: 0 !important; animation: none !important; }
 }
+
+/* Páginas de servicio (v1): fondo salvia claro #c3c6b5 como Opiniones, texto verde oscuro;
+   las tarjetas siguen verde oscuro con texto crema */
+main.sp {
+  --white: #0b2d1c; --rgb-white: 11, 45, 28;
+  --cyan: #0b2d1c; --rgb-cyan: 11, 45, 28;
+  --aqua: #144431; --leaf: #1f5a42; --violet: #1f5a42; --rgb-violet: 31, 90, 66;
+  --azure: #1f5a42; --blue: #144431; --indigo: #144431;
+  --muted: #1d3a2a;
+  --green-950: #f3eee1; --rgb-green-950: 243, 238, 225;
+  --green-900: #e8e6da; --green-800: #f3eee1; --green-700: #7d8a76;
+  --glass-line: rgba(11, 45, 28, .22);
+  background: #c3c6b5; color: #0b2d1c;
+}
+main.sp * { text-shadow: none !important; }
+main.sp :is(.sp-block, .sp-note, .sp-card) {
+  --white: #f3eee1; --rgb-white: 243, 238, 225;
+  --cyan: #f3eee1; --rgb-cyan: 243, 238, 225;
+  --muted: rgba(243, 238, 225, .84);
+  --aqua: #d0d1c3; --leaf: #adb4a6; --violet: #adb4a6; --rgb-violet: 173, 180, 166;
+  --green-950: #061a10; --rgb-green-950: 6, 26, 16;
+  --green-900: #082317; --green-800: #0b2d1c; --green-700: #144431;
+  --glass-line: rgba(243, 238, 225, .18);
+  background: #0b2d1c; color: #f3eee1; border-color: rgba(243, 238, 225, .16);
+}
+main.sp .sp-note { border-left-color: #f3eee1; }
+main.sp .sp-card:hover { border-color: rgba(243, 238, 225, .5); }
+/* Botón principal oscuro: barrido al verde medio del logo con texto crema */
+main.sp .sp-btn:not(.sp-btn-ghost) { --wipe: #1f5a42; --wipe-ink: #f3eee1; background-color: #0b2d1c; color: #f3eee1; border-color: #0b2d1c; }
+main.sp .sp-btn-ghost { color: #0b2d1c; border-color: #0b2d1c; }
+main.sp .sp-btn-ghost:hover { background: #9fae9b; border-color: #0b2d1c; }
+main.sp :focus-visible { outline-color: #0b2d1c; }
+main.sp :is(.sp-block, .sp-note, .sp-card) :focus-visible, main.sp .sp-card:focus-visible { outline-color: #f3eee1; }
+main.sp .sp-photo { border-color: rgba(11, 45, 28, .25); }
