@@ -635,3 +635,6 @@ html.motion-off .sp-list svg path { stroke-dashoffset: 0; animation: none !impor
 /* "Otros servicios": botones crema con texto verde oscuro (barrido a verde claro) */
 .sp-others .sp-btn { --wipe: #9fae9b; --wipe-ink: var(--ink); background-color: var(--cream); color: var(--ink); border-color: var(--cream); }
 .sp-others .sp-btn:is(:hover, :focus-visible) { color: var(--ink); border-color: #9fae9b; }
+/* "Otros servicios": verde claro #9fae9b con barrido a crema al pasar el cursor (colores invertidos) */
+.sp-others .sp-btn { --wipe: var(--cream); --wipe-ink: var(--ink); background-color: #9fae9b; color: var(--ink); border-color: #9fae9b; }
+.sp-others .sp-btn:is(:hover, :focus-visible) { color: var(--ink); border-color: var(--cream); }
