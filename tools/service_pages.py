@@ -102,7 +102,7 @@ PAGES = [
 
 VERSIONS = {
     "v1": {"src": ROOT / "index.html", "out": ROOT, "assets": "", "wa_class": "js-whatsapp",
-           "wa_href": "../#contacto", "hongos": "../#svc-hongos", "canonical": True, "link": "inline-link"},
+           "wa_href": "../#contacto", "hongos": "../#svc-hongos", "canonical": True, "link": "inline-link", "shrooms": True},
     "v2": {"src": ROOT / "v2" / "index.html", "out": ROOT / "v2", "assets": "../", "wa_class": "js-wa",
            "wa_href": "https://wa.me/529511067789", "hongos": "../#v2-hongos", "canonical": False, "link": "tl"},
 }
@@ -156,7 +156,7 @@ def body(p, v):
         blocks.append(f'<section class="sp-block" aria-labelledby="sp-l{i}"><h2 id="sp-l{i}">{title}</h2>'
                       f'<ul class="sp-list">{lis}</ul></section>')
     if p["requirements"]:
-        blocks.append(f'<section class="sp-block" aria-labelledby="sp-req"><h2 id="sp-req">Requisito</h2>'
+        blocks.append(f'<section class="sp-block" aria-labelledby="sp-req"><h2 id="sp-req">Requisitos</h2>'
                       f'<p>{p["requirements"]}</p><p class="sp-more-link"><a class="{v["link"]}" href="../#faq-salud">Ver requisitos de salud</a></p></section>')
     details = ""
     if blocks:
@@ -173,7 +173,17 @@ def body(p, v):
         others.append((f'../{o["slug"]}/', o["name"], o["kicker"].split(" · ")[0]))
     others.insert(0, (v["hongos"], "Honguitos con guía", "Medicina · experiencia principal"))
     cards = "".join(f'<li><a class="sp-btn sp-other" href="{href}">{n}{ARROW}</a></li>' for href, n, k in others)
+    shrooms = ""
+    if v.get("shrooms"):
+        # Hongos del logo en las esquinas inferiores, como en la portada (decorativos)
+        g = "".join(f'<g transform="rotate({r} {cx} {cy})"><g class="shroom {c}"><image href="{a}../images/icon-hongo.png" x="{x}" y="{y}" width="{w}" height="{w}"/></g></g>'
+                    for r, cx, cy, c, x, y, w in [(6, 150, 274, "s2", 72.1, 136.7, 155.8), (-12, 40, 286, "s3", -27.5, 167.0, 135.1),
+                                                  (-4, 95, 314, "s1", -16.7, 117.1, 223.4), (10, 245, 306, "s3", 182.7, 196.1, 124.7),
+                                                  (16, 305, 314, "s2", 263.4, 240.8, 83.1)])
+        shrooms = "".join(f'\n    <svg class="sp-shrooms sp-shrooms-{side}" viewBox="0 0 340 340" aria-hidden="true" focusable="false">{g}</svg>'
+                          for side in ("left", "right"))
     return f'''  <main id="contenido" tabindex="-1" class="sp">
+   <div class="sp-top">{shrooms}
     <nav class="sp-wrap sp-crumbs" aria-label="Ruta de navegación">
       <ol><li><a href="../">Inicio</a></li><li><a href="../#servicios">Servicios</a></li><li><span aria-current="page">{p["name"]}</span></li></ol>
     </nav>
@@ -187,7 +197,8 @@ def body(p, v):
         </div>
       </div>
       <figure class="sp-photo"><img src="{a}../{p["img"]}" alt="{esc(p["alt"])}" width="{p["w"]}" height="{p["h"]}" decoding="async" fetchpriority="high"></figure>
-    </section>{details}{note}
+    </section>
+   </div>{details}{note}
     <section class="sp-wrap sp-more" aria-labelledby="sp-otros">
       <h2 id="sp-otros">Otros servicios</h2>
       <ul class="sp-others">{cards}</ul>
