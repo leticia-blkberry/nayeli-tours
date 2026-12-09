@@ -1779,3 +1779,5 @@ main.sp .sp-photo { border-color: rgba(243, 238, 225, .25); }
 @media (prefers-reduced-motion: reduce) { .sp-shrooms .shroom { animation: none; } }
 /* Teléfonos y tabletas: la ruta (breadcrumb) empieza debajo del logo centrado (que baja hasta ~205px) */
 @media (max-width: 900px) { main.sp .sp-top { padding-top: calc(var(--topbar-h, 36px) + 180px); } }
+/* Pie: "Explora" queda entre las dos líneas (la de la cuadrícula arriba y la suya abajo) */
+.footer-explore { margin-top: 0; padding: .5rem 0; border-top: 0; border-bottom: 1px solid var(--glass-line); }
