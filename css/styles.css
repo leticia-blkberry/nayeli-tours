@@ -1551,7 +1551,7 @@ html.motion-off .stars .star { animation: none !important; }
 .sp-hero h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); color: var(--white); text-transform: uppercase; letter-spacing: .05em; line-height: 1.1; margin: 0 0 1rem; }
 .sp-lead { font-size: 1.12rem; color: var(--muted); max-width: 56ch; margin: 0 0 1.4rem; }
 .sp-price { margin: 0; color: var(--muted); font-size: .95rem; }
-.sp-price span { font-family: var(--serif); font-size: 2.6rem; font-weight: 600; color: var(--white); margin-right: .25rem; }
+.sp-price span { font-family: var(--serif); font-size: 2.8rem; font-weight: 600; color: var(--white); margin-right: .25rem; }
 .sp-price-note { margin: .2rem 0 1.6rem; color: var(--muted); font-size: .95rem; }
 .sp-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
 .sp-btn { display: inline-flex; align-items: center; gap: .55em; min-height: 48px; padding: .8em 1.5em; border-radius: 999px; font-weight: 600; background: var(--cyan); color: var(--green-800); border: 1.5px solid var(--cyan); transition: transform .25s, background .25s, border-color .25s; }
@@ -1679,3 +1679,18 @@ html.motion-off .stars .star { animation: none !important; }
    sólido, así el borde suavizado del paisaje no se ve como una línea */
 #servicios { position: relative; z-index: 1; margin-top: -2px; }
 @media (max-width: 340px) { .topbar-item.js-whatsapp { min-width: 32px; justify-content: center; } }
+
+/* Páginas de servicio: cada palomita se marca una por una al entrar en pantalla
+   (html.sp-anim lo pone main.js solo con movimiento permitido) */
+html.sp-anim .sp-list svg { transform: scale(0); opacity: 0; }
+html.sp-anim .sp-list svg path { stroke-dasharray: 18; stroke-dashoffset: 18; }
+html.sp-anim .sp-list.in svg { animation: sp-pop .45s cubic-bezier(.3, 1.6, .5, 1) calc(var(--i, 0) * .35s) both; }
+html.sp-anim .sp-list.in svg path { animation: sp-draw .4s ease-out calc(var(--i, 0) * .35s + .25s) both; }
+@keyframes sp-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes sp-draw { from { stroke-dashoffset: 18; } to { stroke-dashoffset: 0; } }
+html.motion-off .sp-list svg { transform: none; opacity: 1; animation: none !important; }
+html.motion-off .sp-list svg path { stroke-dashoffset: 0; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .sp-list svg { transform: none !important; opacity: 1 !important; animation: none !important; }
+  .sp-list svg path { stroke-dashoffset: 0 !important; animation: none !important; }
+}
