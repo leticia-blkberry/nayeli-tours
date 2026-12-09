@@ -282,3 +282,14 @@ matchMedia("(min-width: 1001px)").addEventListener("change", () => {
   document.querySelectorAll(".nav-dd-btn").forEach((b) => b.setAttribute("aria-expanded", "false"));
   document.querySelectorAll(".nav-dd-list").forEach((l) => { l.hidden = true; });
 });
+
+// Páginas de servicio: palomitas de "Incluye" / "Qué llevar" que se marcan una por una
+(() => {
+  const lists = document.querySelectorAll(".sp-list");
+  if (!lists.length || reduceMotion || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("sp-anim");
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.3 });
+  lists.forEach((ul) => { [...ul.children].forEach((li, i) => li.style.setProperty("--i", i)); io.observe(ul); });
+})();
