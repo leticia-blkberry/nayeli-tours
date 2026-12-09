@@ -1733,3 +1733,49 @@ main.sp .sp-photo { border-color: rgba(11, 45, 28, .25); }
 .sp-others { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .8rem; }
 .sp-others .sp-btn { min-height: 48px; }
 @media (max-width: 480px) { .sp-others li { flex: 1 1 100%; } .sp-others .sp-btn { width: 100%; justify-content: space-between; } }
+
+/* Páginas de servicio (v1): la parte superior (ruta + portada) con el estilo de la portada del inicio:
+   verde bosque oscuro, texto crema, eyebrow con brillo, botón crema y hongos del logo en las esquinas */
+main.sp { padding-top: 0; }
+main.sp .sp-top {
+  --white: #f3eee1; --rgb-white: 243, 238, 225;
+  --cyan: #f3eee1; --rgb-cyan: 243, 238, 225;
+  --muted: rgba(243, 238, 225, .8);
+  --aqua: #d0d1c3; --leaf: #adb4a6; --violet: #adb4a6; --rgb-violet: 173, 180, 166;
+  --green-950: #061a10; --rgb-green-950: 6, 26, 16;
+  --green-900: #082317; --green-800: #0b2d1c; --green-700: #144431;
+  --glass-line: rgba(243, 238, 225, .18);
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: calc(var(--topbar-h, 36px) + 118px) 0 clamp(64px, 8vw, 110px);
+  margin-bottom: clamp(40px, 6vw, 72px);
+  color: #f3eee1;
+  background:
+    linear-gradient(180deg, rgba(6, 26, 16, .35) 0%, rgba(6, 26, 16, 0) 45%),
+    linear-gradient(180deg, #061a10 0%, #0b2d1c 55%, #0d2d1f 100%);
+}
+@media (max-width: 820px) { main.sp .sp-top { padding-top: calc(var(--topbar-h, 36px) + 100px); } }
+main.sp .sp-details { margin-top: 0; }
+main.sp .sp-top > .sp-wrap { position: relative; z-index: 1; }
+main.sp .sp-kicker { color: #f3eee1; text-shadow: 0 0 14px rgba(243, 238, 225, .55); }
+main.sp .sp-kicker::before, main.sp .sp-kicker::after { content: " ✦ "; }
+main.sp .sp-hero h1 { color: #f3eee1; font-weight: 600; letter-spacing: .04em; text-shadow: 0 0 40px rgba(173, 180, 166, .35) !important; }
+main.sp .sp-top .sp-kicker { text-shadow: 0 0 14px rgba(243, 238, 225, .55) !important; }
+main.sp .sp-price span { color: #f3eee1; }
+main.sp .sp-crumbs a { color: #f3eee1; }
+/* Botones como en la portada: crema (barrido a verde claro) y contorno crema */
+main.sp .sp-top .sp-btn:not(.sp-btn-ghost) { --wipe: #9fae9b; --wipe-ink: #0b2d1c; background-color: #f3eee1; color: #0b2d1c; border-color: #f3eee1; }
+main.sp .sp-top .sp-btn-ghost { color: #f3eee1; border-color: rgba(243, 238, 225, .55); }
+main.sp .sp-top .sp-btn-ghost:hover { background: rgba(243, 238, 225, .1); border-color: #f3eee1; }
+main.sp .sp-top :focus-visible { outline-color: #f3eee1; }
+main.sp .sp-photo { border-color: rgba(243, 238, 225, .25); }
+/* Hongos del logo en las esquinas (15%, como en la portada) */
+.sp-shrooms { position: absolute; bottom: 0; z-index: 0; pointer-events: none; overflow: visible; opacity: .15;
+  width: clamp(102px, 12.75vw, 196px); height: auto; aspect-ratio: 1; }
+.sp-shrooms-left { left: 0; }
+.sp-shrooms-right { right: 0; transform: scaleX(-1); }
+.sp-shrooms .shroom { transform-box: fill-box; transform-origin: 50% 100%; animation: pulse 4.5s ease-in-out infinite; }
+.sp-shrooms .s2 { animation-delay: -1.5s; animation-duration: 5.5s; }
+.sp-shrooms .s3 { animation-delay: -3s; animation-duration: 3.8s; }
+@media (prefers-reduced-motion: reduce) { .sp-shrooms .shroom { animation: none; } }
+/* Teléfonos y tabletas: la ruta (breadcrumb) empieza debajo del logo centrado (que baja hasta ~205px) */
+@media (max-width: 900px) { main.sp .sp-top { padding-top: calc(var(--topbar-h, 36px) + 180px); } }
