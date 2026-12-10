@@ -649,3 +649,11 @@ html.motion-off .sp-list svg path { stroke-dashoffset: 0; animation: none !impor
   .sp-top .sp-price { padding-top: .9rem; }
   .sp-top .sp-price-note { margin-bottom: 1.1rem; }
 }
+
+/* ===== Página 404 (v2): foto del bosque con niebla bajo la sombra verde y un "404" enorme ===== */
+.nf .sp-top { min-height: min(86svh, 820px); }
+.nf .sp-photo img { object-position: 50% 40%; }
+.nf-code { margin: 0 0 .2rem; font-family: var(--head); font-weight: 600; letter-spacing: -.06em; line-height: .85;
+  font-size: clamp(6rem, 24vw, 16rem); color: transparent; -webkit-text-stroke: 2px var(--cream); }
+@supports not (-webkit-text-stroke: 2px #000) { .nf-code { color: var(--cream); } }
+.nf .nf-more { margin-top: 0; }

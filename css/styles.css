@@ -1783,3 +1783,16 @@ main.sp .sp-photo { border-color: rgba(243, 238, 225, .25); }
 .footer-explore { margin-top: 0; padding: .5rem 0; border-top: 0; border-bottom: 1px solid var(--glass-line); }
 /* Sin ruta de navegación: hasta 1180px el contenido de la portada empieza debajo del logo centrado */
 @media (max-width: 1180px) { main.sp .sp-top { padding-top: calc(var(--topbar-h, 36px) + 180px); } }
+
+/* ===== Página 404 (v1): portada estilo inicio, centrada, con un "404" grande con brillo ===== */
+main.nf .sp-top { min-height: min(86svh, 820px); display: flex; align-items: center; }
+main.nf .sp-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+main.nf .sp-hero-text { max-width: 720px; }
+main.nf .sp-lead { margin-inline: auto; }
+main.nf .sp-actions { justify-content: center; }
+.nf-code { margin: 0 0 .4rem; font-family: var(--serif); font-weight: 600; line-height: .9; letter-spacing: .06em;
+  font-size: clamp(5.5rem, 20vw, 12rem); color: #f3eee1; text-shadow: 0 0 40px rgba(173, 180, 166, .45), 0 0 90px rgba(243, 238, 225, .18) !important; }
+main.nf .nf-more { margin-top: 0; text-align: center; }
+main.nf .nf-more .sp-others { justify-content: center; }
+@media (max-width: 480px) { main.nf .nf-more { text-align: left; } }
+main.nf .sp-top { padding-top: calc(var(--topbar-h, 36px) + 215px); align-items: flex-start; min-height: 0; }
