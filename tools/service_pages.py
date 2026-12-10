@@ -102,7 +102,7 @@ PAGES = [
 
 VERSIONS = {
     "v1": {"src": ROOT / "index.html", "out": ROOT, "assets": "", "wa_class": "js-whatsapp",
-           "wa_href": "../#contacto", "hongos": "../#svc-hongos", "canonical": True, "link": "inline-link", "shrooms": True, "crumbs": True},
+           "wa_href": "../#contacto", "hongos": "../#svc-hongos", "canonical": True, "link": "inline-link", "shrooms": True},
     "v2": {"src": ROOT / "v2" / "index.html", "out": ROOT / "v2", "assets": "../", "wa_class": "js-wa",
            "wa_href": "https://wa.me/529511067789", "hongos": "../#v2-hongos", "canonical": False, "link": "tl"},
 }
