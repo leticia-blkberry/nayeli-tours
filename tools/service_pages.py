@@ -265,6 +265,98 @@ def build():
     return written
 
 
+# ===== Páginas 404 (una por versión) =====
+# GitHub Pages sirve /404.html (raíz) para cualquier ruta que no existe; esa página
+# manda a /v2/404.html cuando la ruta perdida está dentro de /v2/. Como pueden
+# mostrarse en cualquier profundidad de URL, todas sus rutas son absolutas.
+BASE = "/nayeli-tours/"
+
+
+def absolutize(fragment, prefix, top):
+    def fix(m):
+        attr, val = m.group(1), m.group(2)
+        if SKIP.match(val):
+            return m.group(0)
+        if val == "#top":
+            val = top
+        else:
+            val = prefix + val
+        return f'{attr}="{val}"'
+    return re.sub(r'\b(href|src|poster)="([^"]*)"', fix, fragment)
+
+
+NF_LINKS = [("", "Inicio"), ("#servicios", "Servicios y precios"), (None, "Honguitos con guía"),
+            ("senderismo/", "Senderismo"), ("temazcal/", "Temazcal"), ("hospedaje/", "Hospedaje"),
+            ("mushroom-shop/", "The Mushroom Shop"), ("#preguntas", "Preguntas frecuentes"),
+            ("#reservar", "Solicita tu fecha")]
+
+
+def build_404():
+    written = []
+    for name, v in VERSIONS.items():
+        prefix = BASE + ("v2/" if name == "v2" else "")
+        src = v["src"].read_text()
+        i_head = src.index("</head>") + len("</head>")
+        i_main = src.index('  <main id="contenido"')
+        i_end = src.index("  </main>") + len("  </main>\n")
+        src_head, top, bottom = src[:i_head], src[i_head:i_main], src[i_end:]
+        h = absolutize(src_head, prefix, prefix)
+        h = re.sub(r"<title>.*?</title>", "<title>Página no encontrada · Nadxheelii Tours</title>", h, flags=re.S)
+        h = re.sub(r'<meta name="description" content="[^"]*">',
+                   '<meta name="description" content="La página que buscas no existe o cambió de lugar.">', h)
+        h = re.sub(r'\s*<meta name="robots" content="[^"]*">', "", h)
+        extra = '  <meta name="robots" content="noindex">\n'
+        if name == "v1":
+            # Rutas perdidas dentro de /v2/ -> página 404 con el diseño de v2
+            extra = ('  <script>if (/\\/nayeli-tours\\/v2\\//.test(location.pathname)) '
+                     'location.replace("/nayeli-tours/v2/404.html");</script>\n') + extra
+        h = h.replace("<head>", "<head>\n" + extra.rstrip("\n"), 1) if "<head>\n" in h else h.replace("</head>", extra + "</head>")
+        top = absolutize(top, prefix, prefix)
+        bottom = absolutize(bottom, prefix, "#contenido")
+        hongos = "#svc-hongos" if name == "v1" else "#v2-hongos"
+        links = "".join(f'<li><a class="sp-btn sp-other" href="{prefix}{hongos if href is None else href}">{label}{ARROW}</a></li>'
+                        for href, label in NF_LINKS)
+        if name == "v1":
+            g = "".join(f'<g transform="rotate({r} {cx} {cy})"><g class="shroom {c}"><image href="{BASE}images/icon-hongo.png" x="{x}" y="{y}" width="{w}" height="{w}"/></g></g>'
+                        for r, cx, cy, c, x, y, w in [(6, 150, 274, "s2", 72.1, 136.7, 155.8), (-12, 40, 286, "s3", -27.5, 167.0, 135.1),
+                                                      (-4, 95, 314, "s1", -16.7, 117.1, 223.4), (10, 245, 306, "s3", 182.7, 196.1, 124.7),
+                                                      (16, 305, 314, "s2", 263.4, 240.8, 83.1)])
+            media = "".join(f'\n    <svg class="sp-shrooms sp-shrooms-{side}" viewBox="0 0 340 340" aria-hidden="true" focusable="false">{g}</svg>'
+                            for side in ("left", "right"))
+            photo = ""
+            kicker = "Error 404"
+        else:
+            media = ""
+            photo = (f'\n      <figure class="sp-photo"><img src="{BASE}images/galeria/bosque.jpg" alt="" width="1200" height="800" '
+                     'decoding="async" fetchpriority="high"></figure>')
+            kicker = "Error 404"
+        main = f'''  <main id="contenido" tabindex="-1" class="sp nf">
+   <div class="sp-top">{media}
+    <section class="sp-wrap sp-hero" aria-labelledby="nf-title">
+      <div class="sp-hero-text">
+        <p class="nf-code" aria-hidden="true">404</p>
+        <p class="sp-kicker">{kicker}</p>
+        <h1 id="nf-title">Este sendero no existe</h1>
+        <p class="sp-lead">Parece que te desviaste del camino entre la niebla. La página que buscas no está aquí o cambió de lugar.</p>
+        <div class="sp-actions">
+          <a class="sp-btn" href="{prefix}">Volver al inicio {ARROW}</a>
+          <a class="sp-btn sp-btn-ghost" href="{prefix}#servicios">Ver servicios y precios</a>
+        </div>
+      </div>{photo}
+    </section>
+   </div>
+    <section class="sp-wrap sp-more nf-more" aria-labelledby="nf-otros">
+      <h2 id="nf-otros">¿A dónde quieres ir?</h2>
+      <ul class="sp-others">{links}</ul>
+    </section>
+  </main>
+'''
+        out = (ROOT / "404.html") if name == "v1" else (ROOT / "v2" / "404.html")
+        out.write_text(h + top + main + bottom)
+        written.append(str(out.relative_to(ROOT)))
+    return written
+
+
 if __name__ == "__main__":
-    for w in build():
+    for w in build() + build_404():
         print("wrote", w)
