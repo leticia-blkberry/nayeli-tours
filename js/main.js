@@ -598,6 +598,8 @@ window.addEventListener("hashchange", () => { if (location.hash.startsWith("#svc
     if (!reduceMotion) el.textContent = "0" + (el.dataset.suffix || "");
   });
   const reviews = [...document.querySelectorAll(".review")];
+  // Estrellas: empiezan como contorno y se rellenan una por una (solo con animaciones permitidas)
+  if (!reduceMotion && reviews.length) document.documentElement.classList.add("stars-fill");
   if (!("IntersectionObserver" in window)) { counters.forEach(run); reviews.forEach((r) => r.classList.add("stars-on")); return; }
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (!en.isIntersecting) return;
