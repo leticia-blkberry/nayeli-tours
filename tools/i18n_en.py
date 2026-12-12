@@ -463,4 +463,6 @@ EN = {
     "Solo mayores de 18 años. Si tienes alguna condición de salud o tomas medicamentos, platícalo con nosotros antes de reservar.": "Adults 18+ only. If you have a health condition or take medication, talk to us before booking.",
     "Experiencia con hongos mágicos en el bosque de San José del Pacífico, acompañada por tu guía. De 3 a 4 horas, $800 MXN por persona (a partir de 2). Solo mayores de 18 años.": "A magic mushroom experience in the forest of San José del Pacífico, accompanied by your guide. 3 to 4 hours, $800 MXN per person (from 2 people). Adults 18+ only.",
     "Hora local": "Local time",
+    "Lo que más nos preguntan. ¿Tienes otra duda? Escríbenos por": "What people ask us most. Have another question? Message us on",
+    "¡Hola! Tengo una pregunta sobre Nadxheelii Tours.": "Hi! I have a question about Nadxheelii Tours.",
 }

@@ -2005,4 +2005,29 @@ main.sp .sp-block h2 {
 .local-time[hidden] { display: none !important; }
 .topbar .local-time .topbar-item { white-space: nowrap; }
 .topbar .local-time svg { width: 16px; height: 16px; }
-@media (max-width: 760px) { .topbar .local-time { display: none !important; } }
+/* Barra superior compacta para que quepa la hora:
+   ≤1000px solo icono + hora («hora local» queda para lectores de pantalla); ≤860px la ubicación solo como icono;
+   ≤490px solo la hora (la ubicación está en el pie y el botón flotante de WhatsApp siempre está visible) */
+@media (max-width: 1000px) {
+  .topbar .local-time .lt-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .topbar .local-time .topbar-item { gap: .3rem; }
+}
+@media (max-width: 860px) {
+  .topbar-item[href*="maps"] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .topbar-item[href*="maps"] { min-width: 32px; justify-content: center; }
+}
+@media (max-width: 490px) {
+  .topbar-info li:has(.js-whatsapp), .topbar-info li:has(.topbar-item[href*="maps"]) { display: none; }
+}
+@media (max-width: 640px) {
+  .topbar-item.js-whatsapp span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .topbar-item.js-whatsapp { min-width: 32px; justify-content: center; }
+}
+
+/* Viaje Consciente: las tarjetas se alinean con la foto (arriba y abajo) en dos columnas */
+@media (min-width: 821px) {
+  .care.care-sub { grid-template-rows: auto auto auto 1fr; row-gap: 0; align-items: stretch; }
+  .care.care-sub > div { grid-row: 1 / span 4; display: grid; grid-template-rows: subgrid; align-content: start; }
+  .care.care-sub > div > .care-photo { align-self: stretch; }
+  .care.care-sub .care-list { grid-column: 2; grid-row: 4; align-content: space-between; margin-top: 1.4rem; }
+}
