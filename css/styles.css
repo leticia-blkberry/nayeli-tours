@@ -1985,3 +1985,6 @@ main.sp .sp-block h2 {
 
 /* Pie de página: "Cómo llegar" solo cuando el mapa está oculto (≤1000px); en escritorio el mapa ya lo cubre */
 @media (min-width: 1001px) { .btn.footer-directions { display: none; } }
+
+/* Honguitos: nota de lluvias junto al precio (columna izquierda) */
+.svc-panel .svc-main .tour-note { margin: .7rem 0 .3rem; }
