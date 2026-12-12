@@ -360,8 +360,14 @@ def build_404():
                 extra = ('  <script>if (/\\/nayeli-tours\\/v2(\\/|$)/.test(location.pathname)) '
                          'location.replace("/nayeli-tours/");</script>\n') + extra
         h = h.replace("<head>", "<head>\n" + extra.rstrip("\n"), 1) if "<head>\n" in h else h.replace("</head>", extra + "</head>")
+        # Sin encabezado ni pie (pedido de la clienta 12/2026): solo el lienzo de esporas arriba
+        # y los botones flotantes (pausa + WhatsApp) y el script abajo
+        ls = re.search(r'<div class="lang-switch"[^>]*>.*?</div>', top, re.S).group(0)
+        top = top[: top.index("<body>") + len("<body>")] + "\n" + (re.search(r'  <canvas id="magic"[^>]*></canvas>\n', top).group(0) if 'id="magic"' in top else "")
+        bottom = bottom[bottom.index('  <aside class="quick-actions"'):]
         top = absolutize(top, prefix, prefix)
         bottom = absolutize(bottom, prefix, "#contenido")
+        ls = absolutize(ls, prefix, prefix)
         links = "".join(f'<li><a class="sp-btn sp-other" href="{prefix}{href}">{label}{ARROW}</a></li>'
                         for href, label in NF_LINKS)
         if name == "v1":
@@ -378,8 +384,9 @@ def build_404():
             photo = (f'\n      <figure class="sp-photo"><img src="{BASE}images/galeria/bosque.jpg" alt="" width="1200" height="800" '
                      'decoding="async" fetchpriority="high"></figure>')
             kicker = "Error 404"
-        main = f'''  <main id="contenido" tabindex="-1" class="sp nf">
+        main = f'''  <main id="contenido" tabindex="-1" class="sp nf nf-bare">
    <div class="sp-top">{media}
+    <a class="nf-logo" href="{prefix}" aria-label="Nadxheelii Tours, inicio"><img src="{BASE}images/logo-160.jpg" alt="" width="104" height="104"></a>
     <section class="sp-wrap sp-hero" aria-labelledby="nf-title">
       <div class="sp-hero-text">
         <p class="nf-code" aria-hidden="true">404</p>
@@ -396,6 +403,7 @@ def build_404():
     <section class="sp-wrap sp-more nf-more" aria-labelledby="nf-otros">
       <h2 id="nf-otros">¿A dónde quieres ir?</h2>
       <ul class="sp-others">{links}</ul>
+      <div class="nf-lang">{ls}</div>
     </section>
   </main>
 '''

@@ -65,12 +65,12 @@ document.querySelectorAll(".js-whatsapp").forEach((el) => {
 // ===== Menú móvil =====
 const toggle = document.querySelector(".nav-toggle");
 const nav = document.getElementById("nav");
-toggle.addEventListener("click", () => {
+if (toggle && nav) toggle.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
   toggle.setAttribute("aria-expanded", String(open));
   document.body.classList.toggle("nav-open", open);
 });
-nav.querySelectorAll("a").forEach((a) =>
+if (nav) nav.querySelectorAll("a").forEach((a) =>
   a.addEventListener("click", () => {
     nav.classList.remove("open");
     toggle.setAttribute("aria-expanded", "false");
@@ -80,7 +80,7 @@ nav.querySelectorAll("a").forEach((a) =>
 
 // ===== Encabezado al hacer scroll =====
 const header = document.querySelector(".site-header");
-const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 40);
+const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 40);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
@@ -107,7 +107,8 @@ if ("IntersectionObserver" in window) {
     .forEach((el) => { el.classList.add("reveal"); io.observe(el); });
 }
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 // ===== Magia: estrellas, esporas brillantes y destellos del cursor =====
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -351,7 +352,7 @@ document.querySelectorAll('a[target="_blank"]').forEach((a) => {
 
 // ===== Menú móvil: Escape para cerrar y foco ordenado =====
 const closeNav = (returnFocus) => {
-  if (!nav.classList.contains("open")) return;
+  if (!nav || !nav.classList.contains("open")) return;
   nav.classList.remove("open");
   toggle.setAttribute("aria-expanded", "false");
   document.body.classList.remove("nav-open");
@@ -359,8 +360,8 @@ const closeNav = (returnFocus) => {
   if (returnFocus) toggle.focus();
 };
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeNav(true); });
-nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggle.setAttribute("aria-label", T.openMenu)));
-toggle.addEventListener("click", () => {
+if (nav && toggle) nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggle.setAttribute("aria-label", T.openMenu)));
+if (nav && toggle) toggle.addEventListener("click", () => {
   toggle.setAttribute("aria-label", nav.classList.contains("open") ? T.closeMenu : T.openMenu);
   if (nav.classList.contains("open")) setTimeout(() => nav.querySelector("a").focus(), 50);
 });

@@ -2031,3 +2031,23 @@ main.sp .sp-block h2 {
   .care.care-sub > div > .care-photo { align-self: stretch; }
   .care.care-sub .care-list { grid-column: 2; grid-row: 4; align-content: space-between; margin-top: 1.4rem; }
 }
+
+/* Página 404 sin encabezado ni pie (pedido de la clienta 12/2026): logo pequeño arriba como enlace al inicio */
+main.nf-bare .sp-top { padding-top: clamp(32px, 6vw, 64px) !important; }
+.nf-bare .nf-logo { position: relative; z-index: 1; display: block; width: 104px; margin: 0 auto 1.2rem; border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(243, 238, 225, .55), 0 0 28px rgba(243, 238, 225, .18); }
+.nf-bare .nf-logo img { display: block; width: 100%; height: auto; border-radius: 50%; }
+.nf-bare .nf-logo:focus-visible { outline: 3px solid #f3eee1; outline-offset: 4px; }
+.nf-bare .nf-lang { margin-top: 2rem; display: flex; justify-content: center; }
+.nf-bare .nf-more { padding-bottom: clamp(48px, 7vw, 88px); }
+@media (max-width: 560px) { .nf-bare .nf-logo { width: 80px; } }
+/* Selector de idioma de la 404 sobre el fondo salvia claro: colores invertidos */
+.nf-bare .nf-lang .lang-switch { border-color: rgba(11, 45, 28, .45); font-size: .9rem; }
+.nf-bare .nf-lang .lang-switch > * { min-width: 48px; min-height: 44px; }
+.nf-bare .nf-lang .lang-cur { background: #0b2d1c; color: #f3eee1; }
+.nf-bare .nf-lang .lang-alt { color: #0b2d1c; }
+.nf-bare .nf-lang .lang-alt:hover { background: rgba(11, 45, 28, .12); }
+.nf-bare .nf-lang .lang-alt:focus-visible { outline-color: #0b2d1c; }
+main.nf-bare .sp-top { flex-direction: column; justify-content: center; align-items: center; }
+main.nf-bare .sp-top > .sp-wrap { width: min(1160px, 100% - 32px); }
+.nf-bare .nf-logo { flex: none; }
