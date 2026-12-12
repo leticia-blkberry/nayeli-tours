@@ -1992,3 +1992,11 @@ main.sp .sp-block h2 {
 /* Títulos en Title Case (pedido de la clienta 12/2026): sin mayúsculas forzadas, también el nombre en el pie */
 .footer-title { text-transform: none; letter-spacing: .01em; }
 .hero h1, .hero h1 .shimmer, .section h2 em { letter-spacing: .01em; }
+
+/* Etiquetas pequeñas también en Title Case (pedido de la clienta 12/2026): sin mayúsculas forzadas ni espaciado ancho */
+.eyebrow, .tour-tag, .svc-badge, .journey-kicker, .tour p.tour-bring-title, .tour-bring-title, .svc-facts .fact-label,
+.footer-heading, .sp-kicker, .sp-facts dt, .sp-card-kicker, .footer-explore-title, .typed, .event-date, .faq .faq-group {
+  text-transform: none !important; letter-spacing: .02em !important;
+}
+.eyebrow, .sp-kicker, .footer-heading, .footer-explore-title { font-size: .9rem; }
+.typed { letter-spacing: .04em !important; }

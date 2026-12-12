@@ -41,3 +41,21 @@ def headings(html, lang):
             return m.group(0)
         return f"<{m.group(1)}{m.group(2)}>{title(m.group(3), lang)}</{m.group(1)}>"
     return HEAD.sub(sub, html)
+
+
+# Etiquetas pequeñas (también en Title Case, pedido de la clienta 12/2026)
+LABEL_CLASSES = ("eyebrow", "tour-tag", "svc-badge", "fact-label", "footer-heading", "footer-explore-title",
+                 "sp-kicker", "sp-card-kicker", "typed", "event-date", "tour-bring-title", "faq-group")
+LABEL = re.compile(r'<(p|span|div|dt|h3)\b([^>]*\bclass="[^"]*\b(?:' + "|".join(LABEL_CLASSES) + r')\b[^"]*"[^>]*)>(.*?)</\1>', re.S)
+DT = re.compile(r"<dt>(.*?)</dt>", re.S)
+WORDS = re.compile(r'(data-words=")([^"]*)(")')
+
+
+def labels(html, lang):
+    html = LABEL.sub(lambda m: f"<{m.group(1)}{m.group(2)}>{title(m.group(3), lang)}</{m.group(1)}>", html)
+    html = DT.sub(lambda m: f"<dt>{title(m.group(1), lang)}</dt>", html)
+    return WORDS.sub(lambda m: m.group(1) + "|".join(title(w, lang) for w in m.group(2).split("|")) + m.group(3), html)
+
+
+def all_titles(html, lang):
+    return labels(headings(html, lang), lang)

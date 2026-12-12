@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from i18n_en import EN  # noqa: E402
-from titlecase import headings  # noqa: E402
+from titlecase import all_titles  # noqa: E402
 
 # Los títulos en español van en Title Case; el diccionario puede tener la clave en otra capitalización
 _EN_LOWER = {k.lower(): v for k, v in EN.items()}
@@ -210,7 +210,7 @@ def build_page(rel_file):
     if not absolute:
         s = s.replace("</title>", "</title>" + alternates(rel), 1)
     s = s.replace('content="es_MX"', 'content="en_US"')
-    return headings(s, "en")
+    return all_titles(s, "en")
 
 
 def build():
