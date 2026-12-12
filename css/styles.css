@@ -1810,3 +1810,8 @@ main.nf .sp-top { padding-top: calc(var(--topbar-h, 36px) + 215px); align-items:
 .social-pill:focus-visible { outline: 2px solid #0b2d1c; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .social-pill { transition: none; } .social-pill:is(:hover, :focus-visible) { transform: none; } }
 @media (max-width: 480px) { .social-cta ul { width: 100%; } .social-cta li { flex: 1 1 100%; } .social-pill { width: 100%; justify-content: center; } }
+
+/* Foco visible también cuando el foco está en las sub-casillas del selector de fecha */
+.field input[type="date"]:focus-within { outline: 2px solid var(--cyan); outline-offset: 2px; border-color: var(--cyan); }
+/* Enlaces dentro del texto: área de toque de al menos 24px de alto */
+.inline-link:not(.footer-inner .inline-link, .contact-list .inline-link) { padding-block: 4px; }
