@@ -167,7 +167,7 @@ def body(p, v):
     videos = ""
     if p.get("videos"):
         # Clips de la clienta: sin audio; se reproducen solos solo si se permiten animaciones (main.js)
-        figs = "".join(f'<figure class="sp-video-fig"><video class="sp-video" src="{a}../{src}" poster="{a}../{poster}" width="540" height="960" '
+        figs = "".join(f'<figure class="sp-video-fig"><video class="sp-video" src="{a}../{src}" poster="{a}../{poster}" width="960" height="540" '
                        f'muted loop playsinline preload="none" controls aria-label="{esc(cap)}"></video><figcaption>{cap}</figcaption></figure>'
                        for src, poster, cap in p["videos"])
         videos = (f'\n    <section class="sp-wrap sp-videos" aria-labelledby="sp-vid"><h2 id="sp-vid">Así se vive el sendero</h2>'
@@ -382,4 +382,8 @@ def build_404():
 
 if __name__ == "__main__":
     for w in build() + build_404():
+        print("wrote", w)
+    # Versión en inglés (/en/): se regenera a partir de las páginas en español
+    import build_en
+    for w in build_en.build():
         print("wrote", w)

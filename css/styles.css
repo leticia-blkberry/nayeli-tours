@@ -1937,3 +1937,48 @@ html:not(.stars-fill) .review.stars-on .star { animation: none !important; }
   from { background-position: 0 0; filter: none; }
   to   { background-position: 0 100%; filter: drop-shadow(0 0 6px rgba(243, 238, 225, .7)); }
 }
+
+/* ===== Selector de idioma ES | EN (barra superior y pie de página) ===== */
+.topbar-right { display: flex; align-items: center; gap: .9rem; }
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid rgba(243, 238, 225, .35); border-radius: 999px; font-size: .78rem; font-weight: 600; letter-spacing: .06em; line-height: 1; }
+.lang-switch > * { display: inline-grid; place-items: center; min-width: 36px; min-height: 32px; padding: 0 .55em; border-radius: 999px; }
+.lang-switch .lang-cur { background: #f3eee1; color: #0b2d1c; }
+.lang-switch .lang-alt { color: #f3eee1; text-decoration: none; transition: background-color .2s; }
+.lang-switch .lang-alt:hover { background: rgba(243, 238, 225, .14); opacity: 1; }
+.lang-switch .lang-alt:focus-visible { outline: 2px solid #f3eee1; outline-offset: 2px; }
+.footer-bar-end { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.footer-bar-end .lang-switch > * { min-height: 40px; min-width: 44px; }
+@media (max-width: 400px) { .topbar-right { gap: .4rem; } .lang-switch > * { min-width: 32px; padding: 0 .4em; } }
+
+/* Así se vive el sendero: videos horizontales (16:9), dos lado a lado; uno debajo del otro en teléfonos */
+.sp-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; }
+.sp-video { aspect-ratio: 16 / 9; }
+@media (max-width: 700px) { .sp-video-grid { grid-template-columns: 1fr; gap: 18px; } }
+/* Teléfonos muy angostos: barra superior compacta para que quepan idioma + 4 redes */
+@media (max-width: 400px) {
+  .topbar-right { gap: .35rem; }
+  .topbar-social { width: 30px; height: 30px; }
+  .topbar-social svg { width: 18px; height: 18px; }
+  .topbar .lang-switch > * { min-width: 30px; min-height: 28px; padding: 0 .3em; }
+  .topbar-info { gap: .3rem; }
+}
+
+/* Páginas de servicio: títulos de las tarjetas (Datos, Incluye, Qué llevar, Requisitos) más grandes que el texto */
+main.sp .sp-block h2 {
+  font-family: "Montserrat", sans-serif; font-size: clamp(1.2rem, 1.6vw, 1.4rem); font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; color: #f3eee1;
+  margin: 0 0 1.1rem; padding-bottom: .7rem; border-bottom: 1px solid rgba(243, 238, 225, .2);
+}
+/* Con el selector de idioma, en teléfonos el WhatsApp de la barra superior queda solo como icono */
+@media (max-width: 600px) {
+  .topbar-item.js-whatsapp span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .topbar-item.js-whatsapp { min-width: 32px; justify-content: center; }
+}
+.topbar-item { white-space: nowrap; }
+
+/* Pie de página: logo 10% más grande (pedido de la clienta): 74 → 81px; 55 → 61px en pantallas chicas */
+.footer-col-brand .footer-logo { width: 81px; height: 81px; }
+@media (max-width: 560px) { .footer-col-brand .footer-logo { width: 61px; height: 61px; } }
+
+/* Cómo funciona: sin fundido de los pasos con movimiento reducido */
+@media (prefers-reduced-motion: reduce) { .journey.is-ready .journey-panel, .journey.is-ready .journey-panel.is-active { transition: none !important; } }
