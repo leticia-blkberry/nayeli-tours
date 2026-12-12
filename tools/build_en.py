@@ -23,7 +23,7 @@ from i18n_en import EN  # noqa: E402
 
 SITE = "https://leticia-blkberry.github.io/nayeli-tours/"
 BASE = "/nayeli-tours/"
-PAGES = ["index.html", "temazcal/index.html", "senderismo/index.html",
+PAGES = ["index.html", "honguitos/index.html", "temazcal/index.html", "senderismo/index.html",
          "hospedaje/index.html", "mushroom-shop/index.html", "404.html"]
 ASSET = re.compile(r"^(?:\.\./)*(?:css|js|images|videos)/")
 T_ATTRS = ("alt", "aria-label", "title", "placeholder", "data-msg", "data-words", "label")
