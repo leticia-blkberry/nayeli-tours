@@ -657,3 +657,9 @@ html.motion-off .sp-list svg path { stroke-dashoffset: 0; animation: none !impor
   font-size: clamp(6rem, 24vw, 16rem); color: transparent; -webkit-text-stroke: 2px var(--cream); }
 @supports not (-webkit-text-stroke: 2px #000) { .nf-code { color: var(--cream); } }
 .nf .nf-more { margin-top: 0; }
+
+/* Galería: "Ver más fotos y reels en" + botones de Facebook, Instagram y TikTok */
+.social-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.social-cta p { margin: 0; font-weight: 600; }
+.social-cta ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+@media (max-width: 480px) { .social-cta, .social-cta ul { width: 100%; } .social-cta li { flex: 1 1 100%; } .social-cta .pill { width: 100%; justify-content: center; } }
