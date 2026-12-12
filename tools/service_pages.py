@@ -16,6 +16,11 @@ import json
 import re
 from pathlib import Path
 
+sys_path_tools = Path(__file__).resolve().parent
+import sys
+sys.path.insert(0, str(sys_path_tools))
+from titlecase import headings  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://leticia-blkberry.github.io/nayeli-tours/"
 ARROW = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" '
@@ -292,7 +297,7 @@ def build():
             page = head(src_head, p, v, url) + here + body(p, v) + foot
             out = v["out"] / p["slug"] / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(page)
+            out.write_text(headings(page, "es"))
             written.append(str(out.relative_to(ROOT)))
     # Sitemap (solo v1; v2 es noindex)
     urls = [SITE] + [SITE + p["slug"] + "/" for p in PAGES]
@@ -395,7 +400,7 @@ def build_404():
   </main>
 '''
         out = (ROOT / "404.html") if name == "v1" else (ROOT / "v2" / "404.html")
-        out.write_text(h + top + main + bottom)
+        out.write_text(headings(h + top + main + bottom, "es"))
         written.append(str(out.relative_to(ROOT)))
     return written
 
