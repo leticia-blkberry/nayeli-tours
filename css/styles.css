@@ -1825,3 +1825,10 @@ main.sp .sp-videos h2 { margin: 0 0 1.2rem; }
 .sp-video-fig figcaption { margin-top: .6rem; font-size: .9rem; color: #0b2d1c; text-align: center; }
 .sp-video:focus-visible { outline: 3px solid #0b2d1c; outline-offset: 3px; }
 @media (max-width: 480px) { .sp-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .sp-video { border-radius: 12px; } }
+
+/* Barra superior: iconos de redes más grandes (pedido de la clienta) */
+:root { --topbar-h: 44px; }
+.topbar-socials { gap: .35rem; }
+.topbar-social { width: 40px; height: 40px; }
+.topbar-social svg { width: 22px; height: 22px; }
+@media (max-width: 400px) { .topbar-socials { gap: 0; } .topbar-social { width: 36px; height: 36px; } .topbar-social svg { width: 20px; height: 20px; } }
