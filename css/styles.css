@@ -1928,3 +1928,12 @@ html.stars-fill .review.stars-on .star {
 }
 /* Pausa / sin animación: estrellas sólidas */
 html.motion-off.stars-fill .stars .star { background-position: 0 100%; filter: drop-shadow(0 0 6px rgba(243, 238, 225, .7)); }
+
+/* Estrellas de reseñas: sin saltos (pedido de la clienta) — solo el relleno, sin escala ni giro ni parpadeo */
+html.stars-fill .review.stars-on .star { animation: star-fill-calm 1s ease calc(var(--i) * .28s) both !important; transform: none !important; }
+.review.stars-on .star { animation-name: star-fill-calm; }
+html:not(.stars-fill) .review.stars-on .star { animation: none !important; }
+@keyframes star-fill-calm {
+  from { background-position: 0 0; filter: none; }
+  to   { background-position: 0 100%; filter: drop-shadow(0 0 6px rgba(243, 238, 225, .7)); }
+}
