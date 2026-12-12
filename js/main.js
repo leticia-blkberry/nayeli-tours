@@ -9,9 +9,52 @@ const MESSENGER_URL = "https://m.me/Nayetours";
 // En Google Calendar, comparte el calendario como público con "Ver solo libre/ocupado".
 const GOOGLE_CALENDAR = "";
 
+// ===== Idioma de la página (español / inglés) =====
+const LANG = (document.documentElement.lang || "es").toLowerCase().startsWith("en") ? "en" : "es";
+const T = {
+  es: {
+    waDefault: "¡Hola! Quiero información sobre Nadxheelii Tours.",
+    newTab: " (se abre en una pestaña nueva)",
+    openMenu: "Abrir menú", closeMenu: "Cerrar menú",
+    pause: "Pausar animaciones", resume: "Reanudar animaciones",
+    errService: T.errService, errDate: T.errDate,
+    errPast: T.errPast, errTime: T.errTime,
+    errPeople: T.errPeople, errName: T.errName,
+    errAdult: T.errAdult,
+    checkOne: "Revisa el campo marcado.", checkMany: (n) => `Revisa los ${n} campos marcados.`,
+    locale: "es-MX",
+    msgIntro: T.msgIntro,
+    lService: "Servicio", lDate: "Fecha", lTime: "Horario", lPeople: "Personas", lName: "Nombre", lNotes: "Comentarios",
+    msgAdult: "• Todas las personas son mayores de 18 años.",
+    msgEnd: "Quedo pendiente de su confirmación. ¡Gracias!",
+    sent: T.sent,
+    blocked: "Tu navegador bloqueó la ventana. ", openWa: "Abrir WhatsApp con tu solicitud",
+    blockedEnd: ". Tu fecha queda confirmada solo cuando te respondamos.",
+  },
+  en: {
+    waDefault: "Hi! I'd like information about Nadxheelii Tours.",
+    newTab: " (opens in a new tab)",
+    openMenu: "Open menu", closeMenu: "Close menu",
+    pause: "Pause animations", resume: "Resume animations",
+    errService: "Choose the service you're interested in.", errDate: "Choose your preferred date.",
+    errPast: "Choose a date from today onward.", errTime: "Choose a time (or “I'm flexible”).",
+    errPeople: "Enter a number of people between 1 and 30.", errName: "Enter your name.",
+    errAdult: "For the mushroom experience, everyone must be over 18.",
+    checkOne: "Please check the highlighted field.", checkMany: (n) => `Please check the ${n} highlighted fields.`,
+    locale: "en-US",
+    msgIntro: "Hi! I'd like to *request* a date (I understand it isn't confirmed yet):",
+    lService: "Service", lDate: "Date", lTime: "Time", lPeople: "People", lName: "Name", lNotes: "Comments",
+    msgAdult: "• Everyone in the group is over 18.",
+    msgEnd: "I'll wait for your confirmation. Thank you!",
+    sent: "We opened WhatsApp with your request. Send the message so we receive it. Your date is confirmed only once we reply.",
+    blocked: "Your browser blocked the window. ", openWa: "Open WhatsApp with your request",
+    blockedEnd: ". Your date is confirmed only once we reply.",
+  },
+}[LANG];
+
 // ===== Enlaces de WhatsApp =====
 document.querySelectorAll(".js-whatsapp").forEach((el) => {
-  const msg = el.dataset.msg || "¡Hola! Quiero información sobre Nadxheelii Tours.";
+  const msg = el.dataset.msg || T.waDefault;
   el.href = WHATSAPP_NUMBER
     ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
     : MESSENGER_URL;
@@ -281,7 +324,7 @@ if (motionBtn && !reduceMotion) {
     motionPaused = paused;
     document.documentElement.classList.toggle("motion-off", paused);
     motionBtn.setAttribute("aria-pressed", String(paused));
-    const label = paused ? "Reanudar animaciones" : "Pausar animaciones";
+    const label = paused ? T.resume : T.pause;
     motionBtn.setAttribute("aria-label", label);
     motionBtn.title = label;
     motionHooks.forEach((fn) => fn(paused));
@@ -301,9 +344,9 @@ document.querySelectorAll('a[target="_blank"]').forEach((a) => {
   if (a.querySelector(".sr-only")) return;
   const note = document.createElement("span");
   note.className = "sr-only";
-  note.textContent = " (se abre en una pestaña nueva)";
+  note.textContent = T.newTab;
   a.append(note);
-  if (a.hasAttribute("aria-label")) a.setAttribute("aria-label", a.getAttribute("aria-label") + " (se abre en una pestaña nueva)");
+  if (a.hasAttribute("aria-label")) a.setAttribute("aria-label", a.getAttribute("aria-label") + T.newTab);
 });
 
 // ===== Menú móvil: Escape para cerrar y foco ordenado =====
@@ -312,13 +355,13 @@ const closeNav = (returnFocus) => {
   nav.classList.remove("open");
   toggle.setAttribute("aria-expanded", "false");
   document.body.classList.remove("nav-open");
-  toggle.setAttribute("aria-label", "Abrir menú");
+  toggle.setAttribute("aria-label", T.openMenu);
   if (returnFocus) toggle.focus();
 };
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeNav(true); });
-nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggle.setAttribute("aria-label", "Abrir menú")));
+nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggle.setAttribute("aria-label", T.openMenu)));
 toggle.addEventListener("click", () => {
-  toggle.setAttribute("aria-label", nav.classList.contains("open") ? "Cerrar menú" : "Abrir menú");
+  toggle.setAttribute("aria-label", nav.classList.contains("open") ? T.closeMenu : T.openMenu);
   if (nav.classList.contains("open")) setTimeout(() => nav.querySelector("a").focus(), 50);
 });
 
@@ -370,14 +413,14 @@ toggle.addEventListener("click", () => {
   const validate = () => {
     [service, date, time, people, name, adult].forEach(clear);
     const bad = [];
-    if (!service.value) { fail(service, "Elige el servicio que te interesa."); bad.push(service); }
-    if (!date.value) { fail(date, "Elige la fecha que prefieres."); bad.push(date); }
-    else if (date.value < date.min) { fail(date, "Elige una fecha de hoy en adelante."); bad.push(date); }
-    if (!time.value) { fail(time, "Elige un horario (o «Soy flexible»)."); bad.push(time); }
+    if (!service.value) { fail(service, T.errService); bad.push(service); }
+    if (!date.value) { fail(date, T.errDate); bad.push(date); }
+    else if (date.value < date.min) { fail(date, T.errPast); bad.push(date); }
+    if (!time.value) { fail(time, T.errTime); bad.push(time); }
     const n = Number(people.value);
-    if (!Number.isInteger(n) || n < 1 || n > 30) { fail(people, "Escribe un número de personas entre 1 y 30."); bad.push(people); }
-    if (!name.value.trim()) { fail(name, "Escribe tu nombre."); bad.push(name); }
-    if (needsAdult() && !adult.checked) { fail(adult, "Para la experiencia con hongos todas las personas deben ser mayores de 18 años."); bad.push(adult); }
+    if (!Number.isInteger(n) || n < 1 || n > 30) { fail(people, T.errPeople); bad.push(people); }
+    if (!name.value.trim()) { fail(name, T.errName); bad.push(name); }
+    if (needsAdult() && !adult.checked) { fail(adult, T.errAdult); bad.push(adult); }
     return bad;
   };
   // Al corregir un campo, quitar su error
@@ -388,34 +431,34 @@ toggle.addEventListener("click", () => {
     e.preventDefault();
     const bad = validate();
     if (bad.length) {
-      status.textContent = bad.length === 1 ? "Revisa el campo marcado." : `Revisa los ${bad.length} campos marcados.`;
+      status.textContent = bad.length === 1 ? T.checkOne : T.checkMany(bad.length);
       bad[0].focus();
       return;
     }
     const [y, m, d] = date.value.split("-").map(Number);
-    const fecha = new Date(y, m - 1, d).toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    const fecha = new Date(y, m - 1, d).toLocaleDateString(T.locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     const lines = [
-      "¡Hola! Quiero *solicitar* una fecha (entiendo que aún no está confirmada):",
-      `• Servicio: ${service.value}`,
-      `• Fecha: ${fecha}`,
-      `• Horario: ${time.value}`,
-      `• Personas: ${people.value}`,
-      `• Nombre: ${name.value.trim()}`,
+      T.msgIntro,
+      `• ${T.lService}: ${service.options[service.selectedIndex].text}`,
+      `• ${T.lDate}: ${fecha}`,
+      `• ${T.lTime}: ${time.options ? time.options[time.selectedIndex].text : time.value}`,
+      `• ${T.lPeople}: ${people.value}`,
+      `• ${T.lName}: ${name.value.trim()}`,
     ];
-    if (notes.value.trim()) lines.push(`• Comentarios: ${notes.value.trim()}`);
-    if (needsAdult()) lines.push("• Todas las personas son mayores de 18 años.");
-    lines.push("", "Quedo pendiente de su confirmación. ¡Gracias!");
+    if (notes.value.trim()) lines.push(`• ${T.lNotes}: ${notes.value.trim()}`);
+    if (needsAdult()) lines.push(T.msgAdult);
+    lines.push("", T.msgEnd);
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
     const win = window.open(url, "_blank");
     if (win) win.opener = null;
     status.textContent = win
-      ? "Abrimos WhatsApp con tu solicitud. Envía el mensaje para que lo recibamos. Tu fecha queda confirmada solo cuando te respondamos."
+      ? T.sent
       : "";
     if (!win) {
       status.innerHTML = "";
       const a = document.createElement("a");
-      a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Abrir WhatsApp con tu solicitud";
-      status.append("Tu navegador bloqueó la ventana. ", a, ". Tu fecha queda confirmada solo cuando te respondamos.");
+      a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = T.openWa;
+      status.append(T.blocked, a, T.blockedEnd);
     }
   });
 })();
