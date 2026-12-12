@@ -2074,3 +2074,15 @@ body.egg-open { overflow: hidden; }
 .contact-list .btn.footer-directions { margin: .55rem 0 .2rem; padding-block: 0; }
 .footer-cta { white-space: nowrap; }
 .footer-services a { white-space: nowrap; }
+
+/* Menú del teléfono: íconos de redes sociales al final (solo cuando el menú es la versión móvil) */
+.nav-social { display: none; }
+@media (max-width: 1180px) {
+  .nav-social { display: flex; justify-content: center; gap: .9rem; list-style: none; margin: .6rem 0 0; padding: 1.4rem 0 0;
+    border-top: 1px solid rgba(243, 238, 225, .2); width: min(320px, 100%); }
+  .nav .nav-social-link { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    border: 1px solid rgba(243, 238, 225, .45); color: #f3eee1; font-size: 1rem; transition: background-color .2s, border-color .2s; }
+  .nav .nav-social-link:hover { background: rgba(243, 238, 225, .12); border-color: #f3eee1; }
+  .nav .nav-social-link:focus-visible { outline: 2px solid #f3eee1; outline-offset: 3px; }
+  .nav .nav-social-link svg { width: 24px; height: 24px; }
+}
