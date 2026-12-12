@@ -255,6 +255,8 @@ def head(src_head, p, v, url):
 def build():
     written = []
     for name, v in VERSIONS.items():
+        if not v["src"].exists():  # v2 archivada (rama archive-v2): se omite
+            continue
         src = v["src"].read_text()
         i_head = src.index("</head>") + len("</head>")
         i_main = src.index('  <main id="contenido"')
@@ -308,6 +310,8 @@ NF_LINKS = [("", "Inicio"), ("#servicios", "Servicios y precios"), (None, "Hongu
 def build_404():
     written = []
     for name, v in VERSIONS.items():
+        if not v["src"].exists():  # v2 archivada: se omite
+            continue
         prefix = BASE + ("v2/" if name == "v2" else "")
         src = v["src"].read_text()
         i_head = src.index("</head>") + len("</head>")
@@ -322,8 +326,13 @@ def build_404():
         extra = '  <meta name="robots" content="noindex">\n'
         if name == "v1":
             # Rutas perdidas dentro de /v2/ -> página 404 con el diseño de v2
-            extra = ('  <script>if (/\\/nayeli-tours\\/v2\\//.test(location.pathname)) '
-                     'location.replace("/nayeli-tours/v2/404.html");</script>\n') + extra
+            if (ROOT / "v2" / "index.html").exists():
+                extra = ('  <script>if (/\\/nayeli-tours\\/v2\\//.test(location.pathname)) '
+                         'location.replace("/nayeli-tours/v2/404.html");</script>\n') + extra
+            else:
+                # v2 archivada: sus enlaces viejos llevan a la portada de v1
+                extra = ('  <script>if (/\\/nayeli-tours\\/v2(\\/|$)/.test(location.pathname)) '
+                         'location.replace("/nayeli-tours/");</script>\n') + extra
         h = h.replace("<head>", "<head>\n" + extra.rstrip("\n"), 1) if "<head>\n" in h else h.replace("</head>", extra + "</head>")
         top = absolutize(top, prefix, prefix)
         bottom = absolutize(bottom, prefix, "#contenido")
