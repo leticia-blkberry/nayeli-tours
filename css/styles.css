@@ -1796,3 +1796,17 @@ main.nf .nf-more { margin-top: 0; text-align: center; }
 main.nf .nf-more .sp-others { justify-content: center; }
 @media (max-width: 480px) { main.nf .nf-more { text-align: left; } }
 main.nf .sp-top { padding-top: calc(var(--topbar-h, 36px) + 215px); align-items: flex-start; min-height: 0; }
+
+/* Galería: "Ver más fotos y reels en" + botones de Facebook, Instagram y TikTok */
+.social-cta { margin-top: 2.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem 1.2rem; }
+.social-cta p { margin: 0; font-weight: 600; color: #0b2d1c; }
+.social-cta ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+.social-pill { display: inline-flex; align-items: center; gap: .55em; min-height: 48px; padding: .7em 1.35em; border-radius: 999px;
+  font-weight: 600; color: #f3eee1; border: 1.5px solid #0b2d1c; box-shadow: 0 6px 18px rgba(11, 45, 28, .25);
+  background: #0b2d1c linear-gradient(#1f5a42, #1f5a42) no-repeat left center / 0% 100%;
+  transition: background-size .45s cubic-bezier(.2, .8, .2, 1), transform .3s, box-shadow .3s, border-color .3s; }
+.social-pill svg { width: 1.15em; height: 1.15em; flex: none; }
+.social-pill:is(:hover, :focus-visible) { background-size: 100% 100%; border-color: #1f5a42; color: #f3eee1; transform: translateY(-2px); box-shadow: 0 14px 28px -10px rgba(6, 26, 16, .6); opacity: 1; }
+.social-pill:focus-visible { outline: 2px solid #0b2d1c; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .social-pill { transition: none; } .social-pill:is(:hover, :focus-visible) { transform: none; } }
+@media (max-width: 480px) { .social-cta ul { width: 100%; } .social-cta li { flex: 1 1 100%; } .social-pill { width: 100%; justify-content: center; } }
