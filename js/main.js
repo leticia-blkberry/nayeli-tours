@@ -949,6 +949,34 @@ matchMedia("(min-width: 1181px)").addEventListener("change", () => {
     typed = (typed + e.key.toLowerCase()).slice(-10);
     if (words.some((w) => typed.endsWith(w))) { typed = ""; open(); }
   });
+  // Código Konami: ↑ ↑ ↓ ↓ ← → ← → B A
+  const konami = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
+  let kpos = 0;
+  document.addEventListener("keydown", (e) => {
+    if (box && !box.hidden) return;
+    if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+    const k = e.key.toLowerCase();
+    kpos = k === konami[kpos] ? kpos + 1 : (k === konami[0] ? 1 : 0);
+    if (kpos === konami.length) { kpos = 0; open(); }
+  });
+  // Enlace secreto: cualquier página con #juego o #game
+  const fromHash = () => { if (/^#(juego|game)$/i.test(location.hash)) open(); };
+  fromHash();
+  window.addEventListener("hashchange", fromHash);
+  // Tocar 3 veces la luna (o el sol de día) en la portada
+  const orb = document.querySelector(".sky-orb");
+  if (orb) {
+    let otaps = 0, otimer = 0;
+    (orb.closest(".hero") || document.body).addEventListener("click", (e) => {
+      if (e.target.closest("a, button, input, select, textarea, label")) return;
+      const r = orb.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      if (Math.hypot(e.clientX - cx, e.clientY - cy) > r.width * 0.32) return;
+      otaps += 1; clearTimeout(otimer);
+      otimer = setTimeout(() => { otaps = 0; }, 2500);
+      if (otaps >= 3) { otaps = 0; open(); }
+    });
+  }
   const logo = document.querySelector(".footer-logo");
   if (logo) {
     let taps = 0, timer = 0;
