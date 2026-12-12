@@ -10,6 +10,7 @@ const MESSENGER_URL = "https://m.me/Nayetours";
 const GOOGLE_CALENDAR = "";
 
 // ===== Idioma de la página (español / inglés) =====
+const SCRIPT_SRC = (document.currentScript && document.currentScript.src) || location.href;
 const LANG = (document.documentElement.lang || "es").toLowerCase().startsWith("en") ? "en" : "es";
 const T = {
   es: {
@@ -23,6 +24,10 @@ const T = {
     errAdult: "Para la experiencia con hongos todas las personas deben ser mayores de 18 años.",
     checkOne: "Revisa el campo marcado.", checkMany: (n) => `Revisa los ${n} campos marcados.`,
     locale: "es-MX", localLabel: "hora local",
+    egg: { title: "Recolecta Honguitos", intro: "Atrapa los honguitos con la canasta y esquiva las piñas. Tienes 3 vidas.",
+      keys: "Flechas ← → o A / D para moverte. En el teléfono, arrastra o toca a los lados.", play: "Jugar", again: "Jugar otra vez",
+      close: "Cerrar", score: "Honguitos", lives: "Vidas", best: "Récord", over: (n, b) => `¡Fin del juego! Recolectaste ${n} honguitos. Récord: ${b}.`,
+      canvas: "Juego: una canasta en el bosque de noche atrapa honguitos que caen" },
     msgIntro: "¡Hola! Quiero *solicitar* una fecha (entiendo que aún no está confirmada):",
     lService: "Servicio", lDate: "Fecha", lTime: "Horario", lPeople: "Personas", lName: "Nombre", lNotes: "Comentarios",
     msgAdult: "• Todas las personas son mayores de 18 años.",
@@ -42,6 +47,10 @@ const T = {
     errAdult: "For the mushroom experience, everyone must be over 18.",
     checkOne: "Please check the highlighted field.", checkMany: (n) => `Please check the ${n} highlighted fields.`,
     locale: "en-US", localLabel: "local time",
+    egg: { title: "Mushroom Harvest", intro: "Catch the mushrooms with the basket and dodge the pine cones. You have 3 lives.",
+      keys: "Arrow keys ← → or A / D to move. On a phone, drag or tap the sides.", play: "Play", again: "Play again",
+      close: "Close", score: "Mushrooms", lives: "Lives", best: "Best", over: (n, b) => `Game over! You gathered ${n} mushrooms. Best: ${b}.`,
+      canvas: "Game: a basket in the forest at night catches falling mushrooms" },
     msgIntro: "Hi! I'd like to *request* a date (I understand it isn't confirmed yet):",
     lService: "Service", lDate: "Date", lTime: "Time", lPeople: "People", lName: "Name", lNotes: "Comments",
     msgAdult: "• Everyone in the group is over 18.",
@@ -761,4 +770,192 @@ matchMedia("(min-width: 1181px)").addEventListener("change", () => {
   tick();
   document.querySelectorAll(".local-time").forEach((el) => { el.hidden = false; });
   setInterval(tick, 15000);
+})();
+
+// ===== Huevo de pascua: «Recolecta Honguitos» (escribe «hongo» o toca 5 veces el logo del pie) =====
+(() => {
+  const E = T.egg;
+  let box, cv, ctx, hud, msg, playBtn, lastFocus, raf = 0, running = false;
+  let state;
+  const shroom = new Image();
+  shroom.src = new URL("../images/icon-hongo.png", SCRIPT_SRC).href;
+  const keys = { left: false, right: false };
+  const readBest = () => { try { return +localStorage.getItem("nt-egg-best") || 0; } catch (e) { return 0; } };
+  const saveBest = (n) => { try { localStorage.setItem("nt-egg-best", String(n)); } catch (e) { /* sin almacenamiento */ } };
+
+  const build = () => {
+    box = document.createElement("div");
+    box.className = "egg";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-labelledby", "egg-title");
+    box.innerHTML = `<div class="egg-card">
+      <div class="egg-top"><h2 id="egg-title">${E.title}</h2><button type="button" class="egg-close" aria-label="${E.close}">×</button></div>
+      <p class="egg-hud" aria-hidden="true"></p>
+      <canvas width="480" height="360" role="img" aria-label="${E.canvas}"></canvas>
+      <p class="egg-msg" role="status">${E.intro} ${E.keys}</p>
+      <button type="button" class="btn btn-whatsapp egg-play">${E.play}</button>
+    </div>`;
+    document.body.append(box);
+    cv = box.querySelector("canvas"); ctx = cv.getContext("2d");
+    hud = box.querySelector(".egg-hud"); msg = box.querySelector(".egg-msg"); playBtn = box.querySelector(".egg-play");
+    box.querySelector(".egg-close").addEventListener("click", close);
+    playBtn.addEventListener("click", start);
+    box.addEventListener("click", (e) => { if (e.target === box) close(); });
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
+      if (e.key === "Tab") { // foco atrapado dentro del diálogo
+        const f = [...box.querySelectorAll("button")];
+        const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+      const k = e.key.toLowerCase();
+      if (running && (k === "arrowleft" || k === "a")) { keys.left = true; e.preventDefault(); }
+      if (running && (k === "arrowright" || k === "d")) { keys.right = true; e.preventDefault(); }
+    });
+    box.addEventListener("keyup", (e) => {
+      const k = e.key.toLowerCase();
+      if (k === "arrowleft" || k === "a") keys.left = false;
+      if (k === "arrowright" || k === "d") keys.right = false;
+    });
+    const point = (e) => {
+      if (!running) return;
+      const r = cv.getBoundingClientRect();
+      state.target = ((e.clientX - r.left) / r.width) * cv.width;
+    };
+    cv.addEventListener("pointerdown", (e) => { point(e); cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", (e) => { if (e.buttons || e.pointerType === "mouse") point(e); });
+    cv.addEventListener("pointerup", () => { if (state) state.target = null; });
+  };
+
+  const open = () => {
+    if (box && !box.hidden) return;
+    if (!box) build();
+    lastFocus = document.activeElement;
+    box.hidden = false;
+    document.body.classList.add("egg-open");
+    state = null; drawScene(); updateHud(0, 3);
+    msg.textContent = `${E.intro} ${E.keys}`;
+    playBtn.textContent = E.play; playBtn.hidden = false;
+    playBtn.focus();
+  };
+  function close() {
+    running = false; cancelAnimationFrame(raf);
+    box.hidden = true;
+    document.body.classList.remove("egg-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  const updateHud = (score, lives) => { hud.textContent = `${E.score}: ${score} · ${E.lives}: ${"♥".repeat(lives) || "0"} · ${E.best}: ${readBest()}`; };
+
+  function start() {
+    state = { x: cv.width / 2, target: null, items: [], score: 0, lives: 3, t: 0, next: 0, flash: 0 };
+    running = true; playBtn.hidden = true;
+    msg.textContent = "";
+    box.querySelector(".egg-close").focus({ preventScroll: true });
+    cv.focus && cv.setAttribute("tabindex", "-1");
+    let prev = performance.now();
+    const loop = (now) => {
+      if (!running) return;
+      const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+      step(dt); drawScene();
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+  }
+
+  const step = (dt) => {
+    const st = state, W = cv.width, H = cv.height;
+    st.t += dt;
+    const speed = 300;
+    if (keys.left) st.x -= speed * dt;
+    if (keys.right) st.x += speed * dt;
+    if (st.target != null) st.x += Math.max(-speed * dt, Math.min(speed * dt, st.target - st.x));
+    st.x = Math.max(40, Math.min(W - 40, st.x));
+    // aparición: más rápido con el tiempo
+    st.next -= dt;
+    if (st.next <= 0) {
+      const cone = Math.random() < Math.min(0.35, 0.15 + st.t / 200);
+      st.items.push({ x: 20 + Math.random() * (W - 40), y: -24, v: 90 + Math.min(170, st.t * 4) + Math.random() * 50, cone, r: (Math.random() - .5) * .6 });
+      st.next = Math.max(0.35, 1.0 - st.t / 90);
+    }
+    for (const it of st.items) it.y += it.v * dt;
+    const by = H - 34;
+    st.items = st.items.filter((it) => {
+      if (it.y > by - 14 && it.y < by + 14 && Math.abs(it.x - st.x) < 46) {
+        if (it.cone) { st.lives -= 1; st.flash = 0.25; } else { st.score += 1; }
+        updateHud(st.score, Math.max(0, st.lives));
+        return false;
+      }
+      return it.y < H + 30;
+    });
+    st.flash = Math.max(0, st.flash - dt);
+    if (st.lives <= 0) {
+      running = false;
+      const best = Math.max(readBest(), st.score); saveBest(best);
+      updateHud(st.score, 0);
+      msg.textContent = E.over(st.score, best);
+      playBtn.textContent = E.again; playBtn.hidden = false; playBtn.focus();
+    }
+  };
+
+  // Escena: bosque de noche con los colores del logo
+  const drawScene = () => {
+    const W = cv.width, H = cv.height, st = state;
+    ctx.fillStyle = st && st.flash > 0 ? "#1f5a42" : "#0b2d1c";
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(243,238,225,.55)";
+    for (let i = 0; i < 26; i++) { const x = (i * 97) % W, y = (i * 53) % 150; ctx.fillRect(x, y, 2, 2); }
+    ctx.fillStyle = "#061a10";
+    for (let i = 0; i < 9; i++) {
+      const x = i * 62 - 10, h = 90 + ((i * 37) % 60);
+      ctx.beginPath(); ctx.moveTo(x, H - 20); ctx.lineTo(x + 30, H - 20 - h); ctx.lineTo(x + 60, H - 20); ctx.fill();
+    }
+    ctx.fillStyle = "#0d2d1f"; ctx.fillRect(0, H - 20, W, 20);
+    if (!st) { drawItem({ x: W / 2 - 40, y: 120, cone: false, r: -.2 }); drawItem({ x: W / 2 + 40, y: 150, cone: true, r: .2 }); drawBasket(W / 2); return; }
+    st.items.forEach(drawItem);
+    drawBasket(st.x);
+  };
+  const drawItem = (it) => {
+    ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(it.r);
+    if (it.cone) { // piña de pino
+      ctx.fillStyle = "#adb4a6";
+      ctx.beginPath(); ctx.ellipse(0, 0, 11, 17, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#0b2d1c"; ctx.lineWidth = 2;
+      for (let k = -10; k <= 10; k += 6) { ctx.beginPath(); ctx.moveTo(-10, k); ctx.lineTo(0, k + 5); ctx.lineTo(10, k); ctx.stroke(); }
+    } else if (shroom.complete && shroom.naturalWidth) {
+      ctx.drawImage(shroom, -20, -20, 40, 40);
+    } else {
+      ctx.fillStyle = "#f3eee1"; ctx.beginPath(); ctx.arc(0, -4, 14, Math.PI, 0); ctx.fill(); ctx.fillRect(-4, -4, 8, 14);
+    }
+    ctx.restore();
+  };
+  const drawBasket = (x) => {
+    const y = cv.height - 34;
+    ctx.fillStyle = "#f3eee1";
+    ctx.beginPath(); ctx.moveTo(x - 44, y - 10); ctx.lineTo(x + 44, y - 10); ctx.lineTo(x + 34, y + 14); ctx.lineTo(x - 34, y + 14); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#0b2d1c"; ctx.lineWidth = 2;
+    for (let k = -30; k <= 30; k += 12) { ctx.beginPath(); ctx.moveTo(x + k, y - 9); ctx.lineTo(x + k * .8, y + 13); ctx.stroke(); }
+    ctx.strokeStyle = "#f3eee1"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(x, y - 10, 30, Math.PI, 0); ctx.stroke();
+  };
+
+  // Disparadores secretos
+  const words = ["hongo", "mushroom"];
+  let typed = "";
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+    if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+    typed = (typed + e.key.toLowerCase()).slice(-10);
+    if (words.some((w) => typed.endsWith(w))) { typed = ""; open(); }
+  });
+  const logo = document.querySelector(".footer-logo");
+  if (logo) {
+    let taps = 0, timer = 0;
+    logo.addEventListener("click", () => {
+      taps += 1; clearTimeout(timer);
+      timer = setTimeout(() => { taps = 0; }, 2500);
+      if (taps >= 5) { taps = 0; open(); }
+    });
+  }
 })();

@@ -2051,3 +2051,20 @@ main.nf-bare .sp-top { padding-top: clamp(32px, 6vw, 64px) !important; }
 main.nf-bare .sp-top { flex-direction: column; justify-content: center; align-items: center; }
 main.nf-bare .sp-top > .sp-wrap { width: min(1160px, 100% - 32px); }
 .nf-bare .nf-logo { flex: none; }
+
+/* Huevo de pascua: «Recolecta Honguitos» */
+body.egg-open { overflow: hidden; }
+.egg { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: rgba(4, 18, 9, .82); }
+.egg[hidden] { display: none; }
+.egg-card { width: min(540px, 100%); max-height: 100%; overflow: auto; background: #0b2d1c; color: #f3eee1; border: 1px solid rgba(243, 238, 225, .35);
+  border-radius: 20px; padding: 18px; display: grid; gap: .7rem; justify-items: center; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+.egg-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.egg-top h2 { margin: 0; font-size: 1.35rem; color: #f3eee1; }
+.egg-close { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(243, 238, 225, .45); background: transparent; color: #f3eee1;
+  font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.egg-close:hover { background: rgba(243, 238, 225, .1); }
+.egg-close:focus-visible, .egg-play:focus-visible { outline: 3px solid #f3eee1; outline-offset: 3px; }
+.egg-hud { margin: 0; font-size: .9rem; font-weight: 600; }
+.egg canvas { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 14px; border: 1px solid rgba(243, 238, 225, .25); touch-action: none; display: block; }
+.egg-msg { margin: 0; text-align: center; font-size: .92rem; color: rgba(243, 238, 225, .9); }
+.footer-logo { cursor: default; -webkit-tap-highlight-color: transparent; }
