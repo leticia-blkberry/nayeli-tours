@@ -1982,3 +1982,6 @@ main.sp .sp-block h2 {
 
 /* Cómo funciona: sin fundido de los pasos con movimiento reducido */
 @media (prefers-reduced-motion: reduce) { .journey.is-ready .journey-panel, .journey.is-ready .journey-panel.is-active { transition: none !important; } }
+
+/* Pie de página: "Cómo llegar" solo cuando el mapa está oculto (≤1000px); en escritorio el mapa ya lo cubre */
+@media (min-width: 1001px) { .btn.footer-directions { display: none; } }
