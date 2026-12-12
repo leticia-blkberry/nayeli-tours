@@ -22,7 +22,7 @@ const T = {
     errPeople: "Escribe un número de personas entre 1 y 30.", errName: "Escribe tu nombre.",
     errAdult: "Para la experiencia con hongos todas las personas deben ser mayores de 18 años.",
     checkOne: "Revisa el campo marcado.", checkMany: (n) => `Revisa los ${n} campos marcados.`,
-    locale: "es-MX",
+    locale: "es-MX", localTime: (t) => `${t} hora local`,
     msgIntro: "¡Hola! Quiero *solicitar* una fecha (entiendo que aún no está confirmada):",
     lService: "Servicio", lDate: "Fecha", lTime: "Horario", lPeople: "Personas", lName: "Nombre", lNotes: "Comentarios",
     msgAdult: "• Todas las personas son mayores de 18 años.",
@@ -41,7 +41,7 @@ const T = {
     errPeople: "Enter a number of people between 1 and 30.", errName: "Enter your name.",
     errAdult: "For the mushroom experience, everyone must be over 18.",
     checkOne: "Please check the highlighted field.", checkMany: (n) => `Please check the ${n} highlighted fields.`,
-    locale: "en-US",
+    locale: "en-US", localTime: (t) => `${t} local time`,
     msgIntro: "Hi! I'd like to *request* a date (I understand it isn't confirmed yet):",
     lService: "Service", lDate: "Date", lTime: "Time", lPeople: "People", lName: "Name", lNotes: "Comments",
     msgAdult: "• Everyone in the group is over 18.",
@@ -736,4 +736,21 @@ matchMedia("(min-width: 1181px)").addEventListener("change", () => {
   vids.forEach((v) => io.observe(v));
   new MutationObserver(sync).observe(html, { attributes: true, attributeFilter: ["class"] });
   sync();
+})();
+
+// ===== Hora actual en San José del Pacífico (zona del centro de México, sin horario de verano) =====
+(() => {
+  const outs = document.querySelectorAll(".js-localtime");
+  if (!outs.length || !window.Intl) return;
+  let fmt;
+  try {
+    fmt = new Intl.DateTimeFormat(T.locale, { timeZone: "America/Mexico_City", hour: "numeric", minute: "2-digit" });
+  } catch (e) { return; }
+  const tick = () => {
+    const txt = T.localTime(fmt.format(new Date()));
+    outs.forEach((o) => { if (o.textContent !== txt) o.textContent = txt; });
+  };
+  tick();
+  document.querySelectorAll(".local-time").forEach((el) => { el.hidden = false; });
+  setInterval(tick, 15000);
 })();

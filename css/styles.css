@@ -2000,3 +2000,9 @@ main.sp .sp-block h2 {
 }
 .eyebrow, .sp-kicker, .footer-heading, .footer-explore-title { font-size: .9rem; }
 .typed { letter-spacing: .04em !important; }
+
+/* Hora actual en San José del Pacífico: barra superior (oculta en pantallas angostas) y contacto del pie */
+.local-time[hidden] { display: none !important; }
+.topbar .local-time .topbar-item { white-space: nowrap; }
+.topbar .local-time svg { width: 16px; height: 16px; }
+@media (max-width: 760px) { .topbar .local-time { display: none !important; } }
