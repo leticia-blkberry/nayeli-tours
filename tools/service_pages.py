@@ -26,6 +26,28 @@ DEPOSIT = "Para cualquiera de nuestros servicios se requiere un anticipo del 50%
 
 PAGES = [
     {
+        "slug": "honguitos",
+        "name": "Honguitos con guía",
+        "service": "Medicina con hongos",
+        "title": "Honguitos con guía en San José del Pacífico, Oaxaca · Nadxheelii Tours",
+        "description": "Experiencia con hongos mágicos en el bosque de San José del Pacífico, acompañada por tu guía. De 3 a 4 horas, $800 MXN por persona (a partir de 2). Solo mayores de 18 años.",
+        "kicker": "Medicina · Experiencia principal",
+        "h1": "Honguitos con guía en San José del Pacífico",
+        "lead": "Nuestra experiencia principal: exploración consciente con hongos mágicos, acompañada por tu guía en todo momento. La experiencia se realiza en el bosque.",
+        "price": "$800", "unit": "MXN por persona", "price_value": "800",
+        "price_note": "A partir de 2 personas · $1,000 MXN si vienes solo. Si no requieres acompañamiento, también puedes solo adquirirlos; pregúntanos.",
+        "img": "images/recorrido/ceremonia.jpg", "w": 640, "h": 800,
+        "alt": "Un guía recibe a una visitante con humo de copal durante una ceremonia en el bosque",
+        "facts": [("Duración", "de 3 a 4 horas aprox."), ("Lugar", "en el bosque"),
+                  ("Precio", "$800 MXN por persona, a partir de 2"), ("Si vienes solo", "$1,000 MXN"),
+                  ("Temporada de lluvias", "de junio a septiembre el precio puede variar")],
+        "lists": [("Incluye", ["Tu guía en todo momento", "Honguitos medicinales"]),
+                  ("Qué llevar", ["Llegar en ayunas", "Agua y fruta por si se necesita", "Ropa abrigadora y cómoda",
+                                  "Impermeable en temporada de lluvias"])],
+        "requirements": "Solo mayores de 18 años. Si tienes alguna condición de salud o tomas medicamentos, platícalo con nosotros antes de reservar.",
+        "msg": "¡Hola! Quiero información sobre la experiencia de honguitos con guía con Nadxheelii Tours.",
+    },
+    {
         "slug": "temazcal",
         "name": "Temazcal",
         "service": "Temazcal",
@@ -141,7 +163,7 @@ def body(p, v):
     wa = (f'<a class="sp-btn sp-btn-ghost {v["wa_class"]}" href="{v["wa_href"]}" data-msg="{esc(p["msg"])}">'
           f'Preguntar por WhatsApp</a>')
     if p["service"]:
-        actions = (f'<a class="sp-btn" href="../?servicio={p["service"]}#reservar" data-service="{p["service"]}">'
+        actions = (f'<a class="sp-btn" href="../?servicio={p["service"].replace(" ", "%20")}#reservar" data-service="{p["service"]}">'
                    f'Solicitar fecha {ARROW}</a>\n          {wa}')
     else:
         actions = wa
@@ -182,7 +204,6 @@ def body(p, v):
         if o["slug"] == p["slug"]:
             continue
         others.append((f'../{o["slug"]}/', o["name"], o["kicker"].split(" · ")[0]))
-    others.insert(0, (v["hongos"], "Honguitos con guía", "Medicina · experiencia principal"))
     cards = "".join(f'<li><a class="sp-btn sp-other" href="{href}">{n}{ARROW}</a></li>' for href, n, k in others)
     shrooms = ""
     if v.get("shrooms"):
@@ -301,7 +322,7 @@ def absolutize(fragment, prefix, top):
     return re.sub(r'\b(href|src|poster)="([^"]*)"', fix, fragment)
 
 
-NF_LINKS = [("", "Inicio"), ("#servicios", "Servicios y precios"), (None, "Honguitos con guía"),
+NF_LINKS = [("", "Inicio"), ("#servicios", "Servicios y precios"), ("honguitos/", "Honguitos con guía"),
             ("senderismo/", "Senderismo"), ("temazcal/", "Temazcal"), ("hospedaje/", "Hospedaje"),
             ("mushroom-shop/", "The Mushroom Shop"), ("#preguntas", "Preguntas frecuentes"),
             ("#reservar", "Solicita tu fecha")]
@@ -336,8 +357,7 @@ def build_404():
         h = h.replace("<head>", "<head>\n" + extra.rstrip("\n"), 1) if "<head>\n" in h else h.replace("</head>", extra + "</head>")
         top = absolutize(top, prefix, prefix)
         bottom = absolutize(bottom, prefix, "#contenido")
-        hongos = "#svc-hongos" if name == "v1" else "#v2-hongos"
-        links = "".join(f'<li><a class="sp-btn sp-other" href="{prefix}{hongos if href is None else href}">{label}{ARROW}</a></li>'
+        links = "".join(f'<li><a class="sp-btn sp-other" href="{prefix}{href}">{label}{ARROW}</a></li>'
                         for href, label in NF_LINKS)
         if name == "v1":
             g = "".join(f'<g transform="rotate({r} {cx} {cy})"><g class="shroom {c}"><image href="{BASE}images/icon-hongo.png" x="{x}" y="{y}" width="{w}" height="{w}"/></g></g>'
