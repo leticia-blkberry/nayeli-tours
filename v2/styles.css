@@ -666,3 +666,13 @@ html.motion-off .sp-list svg path { stroke-dashoffset: 0; animation: none !impor
 
 /* Foco visible también cuando el foco está en las sub-casillas del selector de fecha */
 .field input[type="date"]:focus-within { outline: 3px solid var(--ink); outline-offset: 1px; }
+
+/* ===== Página de Senderismo: videos de la clienta ===== */
+main.sp .sp-videos { margin-top: clamp(32px, 4vw, 56px); }
+main.sp .sp-videos h2 { margin: 0 0 1.2rem; }
+.sp-video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); gap: clamp(16px, 2.5vw, 28px); }
+.sp-video-fig { margin: 0; }
+.sp-video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; background: var(--ink); box-shadow: var(--shadow); }
+.sp-video-fig figcaption { margin-top: .6rem; font-size: .9rem; color: var(--ink); }
+.sp-video:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 480px) { .sp-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .sp-video { border-radius: 12px; } }

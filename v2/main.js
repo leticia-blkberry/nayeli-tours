@@ -293,3 +293,27 @@ matchMedia("(min-width: 1001px)").addEventListener("change", () => {
   }), { threshold: 0.3 });
   lists.forEach((ul) => { [...ul.children].forEach((li, i) => li.style.setProperty("--i", i)); io.observe(ul); });
 })();
+
+// ===== Videos de las páginas de servicio: se reproducen solos (sin audio) solo con animaciones permitidas =====
+(() => {
+  const vids = [...document.querySelectorAll("video.sp-video")];
+  if (!vids.length) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return; // quedan con controles para reproducirlos a mano
+  const html = document.documentElement;
+  const visible = new Set();
+  const sync = () => vids.forEach((v) => {
+    const auto = !html.classList.contains("motion-off");
+    v.controls = !auto;
+    if (auto && visible.has(v)) v.play().catch(() => {}); else if (auto) v.pause();
+    if (!auto) v.pause();
+  });
+  vids.forEach((v) => { v.preload = "metadata"; });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target); });
+    sync();
+  }, { threshold: 0.25 });
+  vids.forEach((v) => io.observe(v));
+  new MutationObserver(sync).observe(html, { attributes: true, attributeFilter: ["class"] });
+  sync();
+})();
