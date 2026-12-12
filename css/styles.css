@@ -1832,3 +1832,12 @@ main.sp .sp-videos h2 { margin: 0 0 1.2rem; }
 .topbar-social { width: 40px; height: 40px; }
 .topbar-social svg { width: 22px; height: 22px; }
 @media (max-width: 400px) { .topbar-socials { gap: 0; } .topbar-social { width: 36px; height: 36px; } .topbar-social svg { width: 20px; height: 20px; } }
+
+/* Servicios: el panel mide lo que mide su propio contenido (los ocultos no ocupan alto),
+   así Temazcal y Hospedaje no quedan con espacio vacío */
+.svc.is-ready .svc-panels { position: relative; align-items: start; }
+.svc.is-ready .svc-panel:not(.is-active) { position: absolute; top: 0; left: 0; right: 0; }
+.svc-panel { align-content: start; }
+/* "Qué llevar": columnas con aire para que los puntos no choquen con el texto vecino */
+.svc-panel .tour-bring ul { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); column-gap: 2rem; }
+.svc-panel .tour-bring li { padding-left: .15rem; }
