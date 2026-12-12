@@ -663,3 +663,6 @@ html.motion-off .sp-list svg path { stroke-dashoffset: 0; animation: none !impor
 .social-cta p { margin: 0; font-weight: 600; }
 .social-cta ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
 @media (max-width: 480px) { .social-cta, .social-cta ul { width: 100%; } .social-cta li { flex: 1 1 100%; } .social-cta .pill { width: 100%; justify-content: center; } }
+
+/* Foco visible también cuando el foco está en las sub-casillas del selector de fecha */
+.field input[type="date"]:focus-within { outline: 3px solid var(--ink); outline-offset: 1px; }

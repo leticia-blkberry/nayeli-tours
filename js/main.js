@@ -2,7 +2,7 @@
 // Número de WhatsApp con código de país, solo dígitos (ej. México: "5219511234567").
 // Mientras esté vacío, los botones de WhatsApp abren Messenger de la página de Facebook.
 const WHATSAPP_NUMBER = "529511067789";
-const MESSENGER_URL = "https://m.me/nadxeliitours";
+const MESSENGER_URL = "https://m.me/Nayetours";
 // Calendario de disponibilidad (Google Calendar, solo consulta).
 // Pega aquí el ID del calendario (ej. "abc123@group.calendar.google.com") o el enlace
 // completo de "Insertar código". Déjalo vacío para ocultar el calendario.
