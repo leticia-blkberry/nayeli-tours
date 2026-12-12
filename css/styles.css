@@ -403,7 +403,7 @@ p { margin: 0 0 1em; }
 .journey-art svg, .journey-art img { width: 62px; height: 62px; }
 .journey-art img { width: 72px; height: 72px; }
 .journey-kicker { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--cyan); font-weight: 600; margin-bottom: .4rem; }
-.journey-text h3 { font-size: 1.45rem; color: var(--white); margin-bottom: .5rem; text-transform: uppercase; letter-spacing: .05em; }
+.journey-text h3 { font-size: 1.45rem; color: var(--white); margin-bottom: .5rem; letter-spacing: .01em; }
 .journey-text p { color: var(--muted); margin: 0 0 .5rem; max-width: 60ch; }
 .journey-text p.journey-kicker { color: var(--cyan); margin-bottom: .4rem; }
 .journey-text .journey-more { color: rgba(var(--rgb-white), .62); margin: 0; }
@@ -480,7 +480,7 @@ p { margin: 0 0 1em; }
 
 .booking { display: grid; gap: 2rem; align-items: start; }
 .booking.has-calendar { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-.availability-title { font-size: 1.15rem; color: var(--white); text-transform: uppercase; letter-spacing: .06em; }
+.availability-title { font-size: 1.15rem; color: var(--white); letter-spacing: .01em; }
 .availability-help { color: var(--muted); font-size: .95rem; }
 .availability-frame {
   border-radius: var(--radius); overflow: hidden; background: var(--white);
@@ -740,7 +740,7 @@ p { margin: 0 0 1em; }
 /* ===== Tipografía del logo =====
    Títulos en Montserrat, en mayúsculas y con letras espaciadas como
    "NADXHEELII TOURS"; las palabras destacadas van más ligeras, como "TOURS". */
-h1, h2 { text-transform: uppercase; letter-spacing: .05em; font-weight: 600; line-height: 1.12; }
+h1, h2 { text-transform: none; letter-spacing: .01em; font-weight: 600; line-height: 1.12; }
 h3, h4 { letter-spacing: .01em; }
 .hero h1 { font-size: clamp(2.1rem, 5.2vw, 4.1rem); font-weight: 600; letter-spacing: .04em; }
 .hero h1 .shimmer, .section h2 em { font-style: normal; font-weight: 400; letter-spacing: .08em; }
@@ -932,7 +932,7 @@ html.is-day .site-header.scrolled { background: rgba(var(--rgb-green-950), .86);
 .svc.is-ready .svc-panel { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .4s ease, transform .4s ease, visibility 0s linear .4s; }
 .svc.is-ready .svc-panel.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .4s ease .05s, transform .4s ease .05s; }
 .svc:not(.is-ready) .svc-panel + .svc-panel { border-top: 1px solid var(--glass-line); }
-.svc-panel h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); color: var(--white); text-transform: uppercase; letter-spacing: .04em; }
+.svc-panel h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); color: var(--white); letter-spacing: .01em; }
 .svc-desc { color: var(--muted); font-size: 1.05rem; max-width: 52ch; }
 .svc-badge {
   display: inline-block; margin-left: .5rem; padding: .15em .7em; border-radius: 999px; vertical-align: 1px;
@@ -1522,7 +1522,7 @@ html.motion-off .stars .star { animation: none !important; }
 .care-sub .care-title { font-size: clamp(1.7rem, 3.4vw, 2.4rem); color: var(--white); margin: 0 0 .6rem; }
 .faq .faq-group {
   margin: 1.4rem 0 .1rem; font-family: var(--serif); font-size: .82rem; font-weight: 600;
-  letter-spacing: .2em; text-transform: uppercase; color: var(--white);
+  letter-spacing: .02em; color: var(--white); font-size: 1rem;
 }
 .faq .faq-group:first-child { margin-top: 0; }
 #eventos:not(:has(.event)) { display: none; }
@@ -1548,7 +1548,7 @@ html.motion-off .stars .star { animation: none !important; }
 .sp-crumbs a:hover { opacity: .8; }
 .sp-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
 .sp-kicker { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--aqua); margin: 0 0 .9rem; }
-.sp-hero h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); color: var(--white); text-transform: uppercase; letter-spacing: .05em; line-height: 1.1; margin: 0 0 1rem; }
+.sp-hero h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); color: var(--white); letter-spacing: .01em; line-height: 1.1; margin: 0 0 1rem; }
 .sp-lead { font-size: 1.12rem; color: var(--muted); max-width: 56ch; margin: 0 0 1.4rem; }
 .sp-price { margin: 0; color: var(--muted); font-size: .95rem; }
 .sp-price span { font-family: var(--serif); font-size: 2.8rem; font-weight: 600; color: var(--white); margin-right: .25rem; }
@@ -1563,7 +1563,7 @@ html.motion-off .stars .star { animation: none !important; }
 .sp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sp-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: clamp(40px, 6vw, 72px); }
 .sp-block { padding: 1.5rem 1.6rem; border-radius: var(--radius); background: var(--green-900); border: 1px solid var(--glass-line); }
-.sp-block h2 { font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; color: var(--white); margin: 0 0 1rem; }
+.sp-block h2 { font-size: .85rem; letter-spacing: .01em; color: var(--white); margin: 0 0 1rem; }
 .sp-block p { margin: 0; color: var(--muted); }
 .sp-facts { margin: 0; display: grid; gap: .8rem; }
 .sp-facts dt { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--aqua); }
@@ -1966,7 +1966,7 @@ html:not(.stars-fill) .review.stars-on .star { animation: none !important; }
 /* Páginas de servicio: títulos de las tarjetas (Datos, Incluye, Qué llevar, Requisitos) más grandes que el texto */
 main.sp .sp-block h2 {
   font-family: "Montserrat", sans-serif; font-size: clamp(1.2rem, 1.6vw, 1.4rem); font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; color: #f3eee1;
+  letter-spacing: .01em; line-height: 1.2; color: #f3eee1;
   margin: 0 0 1.1rem; padding-bottom: .7rem; border-bottom: 1px solid rgba(243, 238, 225, .2);
 }
 /* Con el selector de idioma, en teléfonos el WhatsApp de la barra superior queda solo como icono */
@@ -1988,3 +1988,7 @@ main.sp .sp-block h2 {
 
 /* Honguitos: nota de lluvias junto al precio (columna izquierda) */
 .svc-panel .svc-main .tour-note { margin: .7rem 0 .3rem; }
+
+/* Títulos en Title Case (pedido de la clienta 12/2026): sin mayúsculas forzadas; el nombre de la marca en el pie sigue en mayúsculas como el logo */
+.footer-title { text-transform: uppercase; letter-spacing: .05em; }
+.hero h1, .hero h1 .shimmer, .section h2 em { letter-spacing: .01em; }

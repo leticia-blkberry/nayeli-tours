@@ -20,6 +20,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from i18n_en import EN  # noqa: E402
+from titlecase import headings  # noqa: E402
+
+# Los títulos en español van en Title Case; el diccionario puede tener la clave en otra capitalización
+_EN_LOWER = {k.lower(): v for k, v in EN.items()}
+
+
+def _lookup(key):
+    if key in EN:
+        return EN[key]
+    return _EN_LOWER.get(key.lower())
 
 SITE = "https://leticia-blkberry.github.io/nayeli-tours/"
 BASE = "/nayeli-tours/"
@@ -39,12 +49,12 @@ def tr(s):
     if not core or not re.search(r"[A-Za-zÁÉÍÓÚáéíóúÑñ]", core):
         return s
     key = H.unescape(core)
-    if key not in EN:
+    if _lookup(key) is None:
         missing.append(key)
         return s
     lead = s[: len(s) - len(s.lstrip())]
     trail = s[len(s.rstrip()):]
-    return lead + H.escape(EN[key], quote=False) + trail
+    return lead + H.escape(_lookup(key), quote=False) + trail
 
 
 def page_url(rel, en):
@@ -98,10 +108,10 @@ def tr_attr(val):
     raw = H.unescape(val).strip()
     if not raw or not re.search(r"[A-Za-zÁÉÍÓÚáéíóúÑñ]", raw):
         return val
-    if raw not in EN:
+    if _lookup(raw) is None:
         missing.append(raw)
         return val
-    return H.escape(EN[raw])
+    return H.escape(_lookup(raw))
 
 
 def tr_json(o):
@@ -200,7 +210,7 @@ def build_page(rel_file):
     if not absolute:
         s = s.replace("</title>", "</title>" + alternates(rel), 1)
     s = s.replace('content="es_MX"', 'content="en_US"')
-    return s
+    return headings(s, "en")
 
 
 def build():
