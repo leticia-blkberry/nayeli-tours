@@ -1989,6 +1989,6 @@ main.sp .sp-block h2 {
 /* Honguitos: nota de lluvias junto al precio (columna izquierda) */
 .svc-panel .svc-main .tour-note { margin: .7rem 0 .3rem; }
 
-/* Títulos en Title Case (pedido de la clienta 12/2026): sin mayúsculas forzadas; el nombre de la marca en el pie sigue en mayúsculas como el logo */
-.footer-title { text-transform: uppercase; letter-spacing: .05em; }
+/* Títulos en Title Case (pedido de la clienta 12/2026): sin mayúsculas forzadas, también el nombre en el pie */
+.footer-title { text-transform: none; letter-spacing: .01em; }
 .hero h1, .hero h1 .shimmer, .section h2 em { letter-spacing: .01em; }
