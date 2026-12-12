@@ -1908,3 +1908,23 @@ main.sp .sp-more-link .btn { min-height: 44px; color: #f3eee1; }
   :is(.btn, .sp-btn, .social-pill, .faq-jump a) { transition: none !important; transform: none !important; }
 }
 html.motion-off :is(.btn, .sp-btn, .social-pill, .faq-jump a) { transform: none !important; }
+
+/* ===== Opiniones: cada estrella pasa de contorno vacío a estrella sólida (se rellena de abajo hacia arriba) ===== */
+html.stars-fill .stars .star {
+  color: transparent; -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.2px #f3eee1; text-shadow: none;
+  background-image: linear-gradient(to top, #f3eee1 50%, transparent 50%);
+  background-size: 100% 200%; background-position: 0 0; background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+}
+html.stars-fill .review.stars-on .star {
+  animation: star-fill 1s cubic-bezier(.4, 0, .2, 1) calc(var(--i) * .28s) both,
+             star-twinkle 3.2s ease-in-out calc(1.8s + var(--i) * .35s) infinite;
+}
+@keyframes star-fill {
+  0%   { background-position: 0 0; transform: scale(.9); filter: none; }
+  70%  { transform: scale(1.15); }
+  100% { background-position: 0 100%; transform: scale(1); filter: drop-shadow(0 0 6px rgba(243, 238, 225, .7)); }
+}
+/* Pausa / sin animación: estrellas sólidas */
+html.motion-off.stars-fill .stars .star { background-position: 0 100%; filter: drop-shadow(0 0 6px rgba(243, 238, 225, .7)); }
