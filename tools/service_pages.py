@@ -105,7 +105,7 @@ PAGES = [
 
 VERSIONS = {
     "v1": {"src": ROOT / "index.html", "out": ROOT, "assets": "", "wa_class": "js-whatsapp",
-           "wa_href": "../#contacto", "hongos": "../#svc-hongos", "canonical": True, "link": "inline-link", "shrooms": True},
+           "wa_href": "../#contacto", "hongos": "../#svc-hongos", "canonical": True, "link": "inline-link", "more_btn": "btn btn-sm btn-ghost", "shrooms": True},
     "v2": {"src": ROOT / "v2" / "index.html", "out": ROOT / "v2", "assets": "../", "wa_class": "js-wa",
            "wa_href": "https://wa.me/529511067789", "hongos": "../#v2-hongos", "canonical": False, "link": "tl", "sizes": "100vw"},
 }
@@ -160,7 +160,7 @@ def body(p, v):
                       f'<ul class="sp-list">{lis}</ul></section>')
     if p["requirements"]:
         blocks.append(f'<section class="sp-block" aria-labelledby="sp-req"><h2 id="sp-req">Requisitos</h2>'
-                      f'<p>{p["requirements"]}</p><p class="sp-more-link"><a class="{v["link"]}" href="../#faq-salud">Ver requisitos de salud</a></p></section>')
+                      f'<p>{p["requirements"]}</p><p class="sp-more-link"><a class="{v.get("more_btn", v["link"])}" href="../#faq-salud">Ver requisitos de salud</a></p></section>')
     details = ""
     if blocks:
         details = '\n    <div class="sp-wrap sp-details">\n      ' + "\n      ".join(blocks) + "\n    </div>"
