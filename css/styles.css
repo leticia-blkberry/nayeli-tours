@@ -1841,3 +1841,70 @@ main.sp .sp-videos h2 { margin: 0 0 1.2rem; }
 /* "Qué llevar": columnas con aire para que los puntos no choquen con el texto vecino */
 .svc-panel .tour-bring ul { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); column-gap: 2rem; }
 .svc-panel .tour-bring li { padding-left: .15rem; }
+
+/* Enlaces sueltos convertidos en botones (pedido de la clienta: solo el texto corrido queda como enlace) */
+.btn.page-link { margin-top: .9rem; min-height: 44px; }
+.btn.page-link:hover { opacity: 1; }
+.shop-actions .btn.page-link { margin-top: 0; }
+.note.note-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem .8rem; }
+.note.note-cta .btn { min-height: 44px; }
+.btn.footer-directions { display: flex; width: max-content; margin-top: .55rem; min-height: 44px; }
+.btn.footer-top { min-height: 44px; }
+main.sp .sp-more-link .btn { min-height: 44px; color: #f3eee1; }
+
+/* =====================================================================
+   Sistema de botones (pedido de la clienta, 12/2026)
+   Principal = como "Reservar" del encabezado: píldora crema, texto verde, brillo suave;
+               al pasar el cursor se llena de verde claro #9fae9b.
+   Secundario = como "Ver precios" de la portada: píldora transparente con borde y texto crema.
+   Sobre las secciones salvia claras, el secundario usa borde y texto verde oscuro (contraste)
+   y el principal suma un borde verde oscuro fino para que no se pierda.
+   ===================================================================== */
+:is(.btn, .sp-btn, .social-pill, .faq-jump a):not(.site-header .btn) {
+  border-radius: 999px !important; font-weight: 600 !important; font-size: .95rem !important;
+  letter-spacing: normal !important; text-transform: none !important;
+  padding: .72em 1.4em !important; min-height: 48px; border-width: 1px !important; border-style: solid !important;
+}
+/* Principal */
+:is(.btn.btn-whatsapp, .sp-btn:not(.sp-btn-ghost):not(.sp-other)) {
+  --wipe: #9fae9b;
+  background-color: #f3eee1 !important; color: #0b2d1c !important; border-color: #f3eee1 !important;
+  box-shadow: 0 0 22px rgba(243, 238, 225, .25) !important;
+  background-image: linear-gradient(var(--wipe), var(--wipe)) !important; background-repeat: no-repeat !important;
+  background-size: 0% 100% !important; background-position: left center !important;
+  transition: background-size .45s ease, transform .25s, box-shadow .25s, border-color .25s !important;
+}
+:is(.btn.btn-whatsapp, .sp-btn:not(.sp-btn-ghost):not(.sp-other)):is(:hover, :focus-visible) {
+  background-size: 100% 100% !important; color: #0b2d1c !important; border-color: #9fae9b !important;
+  box-shadow: 0 0 30px rgba(243, 238, 225, .45) !important; transform: translateY(-2px);
+}
+/* Secundario (fondo oscuro) */
+:is(.btn.btn-ghost, .sp-btn.sp-btn-ghost) {
+  background-color: transparent !important; background-image: none !important; color: #f3eee1 !important;
+  border-color: rgba(243, 238, 225, .35) !important; box-shadow: none !important;
+  transition: transform .25s, box-shadow .25s, border-color .25s, background-color .25s !important;
+}
+:is(.btn.btn-ghost, .sp-btn.sp-btn-ghost):is(:hover, :focus-visible) {
+  border-color: #f3eee1 !important; background-color: rgba(243, 238, 225, .1) !important;
+  box-shadow: 0 0 22px rgba(243, 238, 225, .35), inset 0 0 12px rgba(243, 238, 225, .15) !important; transform: translateY(-2px);
+}
+/* Secundario sobre salvia clara */
+:is(.reviews-cta .btn, .social-cta .social-pill, .faq-jump a, main.sp .sp-more .sp-btn, main.nf .sp-btn.sp-other) {
+  background-color: transparent !important; background-image: none !important; color: #0b2d1c !important;
+  border-color: rgba(11, 45, 28, .55) !important; box-shadow: none !important;
+  transition: transform .25s, box-shadow .25s, border-color .25s, background-color .25s !important;
+}
+:is(.reviews-cta .btn, .social-cta .social-pill, .faq-jump a, main.sp .sp-more .sp-btn, main.nf .sp-btn.sp-other):is(:hover, :focus-visible) {
+  border-color: #0b2d1c !important; background-color: rgba(11, 45, 28, .08) !important;
+  box-shadow: 0 0 18px rgba(11, 45, 28, .18) !important; transform: translateY(-2px);
+}
+:is(.reviews-cta .btn, .social-cta .social-pill, .faq-jump a, main.sp .sp-more .sp-btn, main.nf .sp-btn.sp-other) svg { color: currentColor; }
+/* Principal sobre salvia clara: borde verde fino */
+#preguntas .note-cta .btn.btn-whatsapp { border-color: #0b2d1c !important; box-shadow: none !important; }
+#preguntas .note-cta .btn.btn-whatsapp:is(:hover, :focus-visible) { border-color: #0b2d1c !important; box-shadow: 0 0 18px rgba(11, 45, 28, .18) !important; }
+/* Botones dentro de notas: quitar estilos de enlace heredados */
+.note .btn, .note.note-cta .btn { text-decoration: none !important; opacity: 1 !important; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .sp-btn, .social-pill, .faq-jump a) { transition: none !important; transform: none !important; }
+}
+html.motion-off :is(.btn, .sp-btn, .social-pill, .faq-jump a) { transform: none !important; }
