@@ -2068,3 +2068,9 @@ body.egg-open { overflow: hidden; }
 .egg canvas { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 14px; border: 1px solid rgba(243, 238, 225, .25); touch-action: none; display: block; }
 .egg-msg { margin: 0; text-align: center; font-size: .92rem; color: rgba(243, 238, 225, .9); }
 .footer-logo { cursor: default; -webkit-tap-highlight-color: transparent; }
+
+/* Pie: el botón «Cómo llegar» no debe heredar el margen negativo de los enlaces (tapaba la hora local);
+   «Solicita tu fecha →» en una sola línea */
+.contact-list .btn.footer-directions { margin: .55rem 0 .2rem; padding-block: 0; }
+.footer-cta { white-space: nowrap; }
+.footer-services a { white-space: nowrap; }
