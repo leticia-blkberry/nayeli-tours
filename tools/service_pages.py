@@ -57,8 +57,11 @@ PAGES = [
         "lead": "Recorridos guiados entre pinos, musgo y neblina. Manejamos diferentes rutas; una de ellas sube al Cerro La Postema.",
         "price": "$250", "unit": "MXN por persona", "price_value": "250",
         "price_note": "A partir de 2 personas · Más de 10 personas: precio especial.",
-        "img": "images/galeria/sendero.jpg", "w": 720, "h": 960,
-        "alt": "Tres caminantes avanzan por un sendero cubierto de hojas de pino entre árboles altos",
+        "img": "images/senderismo/bosque-niebla.jpg", "w": 720, "h": 960,
+        "img_lg": "images/senderismo/bosque-niebla-lg.jpg",
+        "alt": "Caminantes entre pinos altos cubiertos de musgo, en el bosque de niebla con el suelo cubierto de hojas de pino",
+        "videos": [("videos/senderismo-1.mp4", "images/senderismo/video-1.jpg", "Caminata por un sendero de tierra entre árboles altos y neblina"),
+                   ("videos/senderismo-2.mp4", "images/senderismo/video-2.jpg", "Rayos de sol atraviesan la niebla del bosque")],
         "facts": [("Duración", "aprox. 3 horas (según la ruta)"), ("Ruta Cerro La Postema", "7 km, aprox. 2 h 30 min"),
                   ("Grupo", "sin límite definido"), ("Más de 10 personas", "precio especial")],
         "lists": [("Qué llevar", ["Ropa y calzado cómodos", "Agua", "Muchas ganas de explorar"])],
@@ -104,7 +107,7 @@ VERSIONS = {
     "v1": {"src": ROOT / "index.html", "out": ROOT, "assets": "", "wa_class": "js-whatsapp",
            "wa_href": "../#contacto", "hongos": "../#svc-hongos", "canonical": True, "link": "inline-link", "shrooms": True},
     "v2": {"src": ROOT / "v2" / "index.html", "out": ROOT / "v2", "assets": "../", "wa_class": "js-wa",
-           "wa_href": "https://wa.me/529511067789", "hongos": "../#v2-hongos", "canonical": False, "link": "tl"},
+           "wa_href": "https://wa.me/529511067789", "hongos": "../#v2-hongos", "canonical": False, "link": "tl", "sizes": "100vw"},
 }
 
 SKIP = re.compile(r"^(#contenido$|https?:|mailto:|tel:|data:|/|javascript:)")
@@ -161,6 +164,14 @@ def body(p, v):
     details = ""
     if blocks:
         details = '\n    <div class="sp-wrap sp-details">\n      ' + "\n      ".join(blocks) + "\n    </div>"
+    videos = ""
+    if p.get("videos"):
+        # Clips de la clienta: sin audio; se reproducen solos solo si se permiten animaciones (main.js)
+        figs = "".join(f'<figure class="sp-video-fig"><video class="sp-video" src="{a}../{src}" poster="{a}../{poster}" width="540" height="960" '
+                       f'muted loop playsinline preload="none" controls aria-label="{esc(cap)}"></video><figcaption>{cap}</figcaption></figure>'
+                       for src, poster, cap in p["videos"])
+        videos = (f'\n    <section class="sp-wrap sp-videos" aria-labelledby="sp-vid"><h2 id="sp-vid">Así se vive el sendero</h2>'
+                  f'<div class="sp-video-grid">{figs}</div></section>')
     note = ""
     if p["service"]:
         note = (f'\n    <div class="sp-wrap"><p class="sp-note"><strong>Esto es una solicitud, no una reservación.</strong> '
@@ -188,6 +199,9 @@ def body(p, v):
         crumbs = ('\n    <nav class="sp-wrap sp-crumbs" aria-label="Ruta de navegación">\n'
                   f'      <ol><li><a href="../">Inicio</a></li><li><a href="../#servicios">Servicios</a></li><li><span aria-current="page">{p["name"]}</span></li></ol>\n'
                   '    </nav>')
+    srcset = ""
+    if p.get("img_lg"):
+        srcset = f' srcset="{a}../{p["img"]} 720w, {a}../{p["img_lg"]} 1200w" sizes="{v.get("sizes", "(min-width: 900px) 45vw, 100vw")}"'
     return f'''  <main id="contenido" tabindex="-1" class="sp">
    <div class="sp-top">{shrooms}{crumbs}
     <section class="sp-wrap sp-hero" aria-labelledby="sp-title">
@@ -199,9 +213,9 @@ def body(p, v):
           {actions}
         </div>
       </div>
-      <figure class="sp-photo"><img src="{a}../{p["img"]}" alt="{esc(p["alt"])}" width="{p["w"]}" height="{p["h"]}" decoding="async" fetchpriority="high"></figure>
+      <figure class="sp-photo"><img src="{a}../{p["img"]}"{srcset} alt="{esc(p["alt"])}" width="{p["w"]}" height="{p["h"]}" decoding="async" fetchpriority="high"></figure>
     </section>
-   </div>{details}{note}
+   </div>{details}{videos}{note}
     <section class="sp-wrap sp-more" aria-labelledby="sp-otros">
       <h2 id="sp-otros">Otros servicios</h2>
       <ul class="sp-others">{cards}</ul>
