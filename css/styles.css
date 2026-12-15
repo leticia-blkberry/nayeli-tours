@@ -2116,3 +2116,6 @@ picture { display: contents; }
   #eventos::after { background-image: linear-gradient(rgba(6, 26, 16, .66), rgba(6, 26, 16, .66)),
     image-set(url("../images/eventos-fondo-sm.webp") type("image/webp"), url("../images/eventos-fondo-sm.jpg") type("image/jpeg")); }
 }
+
+/* Pie: sin la fila «Explora» en teléfonos (pedido de la clienta); se queda en tabletas y escritorio */
+@media (max-width: 767px) { .footer-explore { display: none; } }
