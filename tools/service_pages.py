@@ -368,7 +368,7 @@ def build_404():
         # Sin encabezado ni pie (pedido de la clienta 12/2026): solo el lienzo de esporas arriba
         # y los botones flotantes (pausa + WhatsApp) y el script abajo
         ls = re.search(r'<div class="lang-switch"[^>]*>.*?</div>', top, re.S).group(0)
-        top = top[: top.index("<body>") + len("<body>")] + "\n" + (re.search(r'  <canvas id="magic"[^>]*></canvas>\n', top).group(0) if 'id="magic"' in top else "")
+        top = top[: re.search(r"<body[^>]*>", top).end()] + "\n" + (re.search(r'  <canvas id="magic"[^>]*></canvas>\n', top).group(0) if 'id="magic"' in top else "")
         bottom = bottom[bottom.index('  <aside class="quick-actions"'):]
         top = absolutize(top, prefix, prefix)
         bottom = absolutize(bottom, prefix, "#contenido")

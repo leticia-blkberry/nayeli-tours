@@ -365,6 +365,7 @@ EN = {
     "Nadxheelii Tours · Experiencias solo para mayores de 18 años": "Nadxheelii Tours · Experiences for adults 18+ only",
     "Design by DigitalBlackBerry": "Design by DigitalBlackBerry",
     "Volver arriba ↑": "Back to top ↑",
+    "Volver arriba": "Back to top",
     "Acciones rápidas": "Quick actions",
     "Pausar animaciones": "Pause animations",
 

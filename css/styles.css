@@ -2119,3 +2119,9 @@ picture { display: contents; }
 
 /* Pie: sin la fila «Explora» en teléfonos (pedido de la clienta); se queda en tabletas y escritorio */
 @media (max-width: 767px) { .footer-explore { display: none; } }
+
+/* Pie: «Volver arriba» solo como botón redondo con flecha (sin texto; el nombre queda en aria-label) */
+.btn.btn-sm.footer-top { width: 48px; min-width: 48px; height: 48px; min-height: 48px; padding: 0 !important; justify-content: center; gap: 0; border-radius: 50%; }
+.btn.footer-top svg { width: 20px; height: 20px; flex: none; }
+.btn.footer-top:hover svg, .btn.footer-top:focus-visible svg { transform: translateY(-2px); transition: transform .2s; }
+@media (prefers-reduced-motion: reduce) { .btn.footer-top:hover svg { transform: none; } }
