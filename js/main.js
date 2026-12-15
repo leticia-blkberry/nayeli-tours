@@ -27,7 +27,7 @@ const T = {
     egg: { title: "Recolecta Honguitos", intro: "Atrapa los honguitos con la canasta y esquiva las piñas. Tienes 3 vidas.",
       keys: "Flechas ← → o A / D para moverte. En el teléfono, arrastra o toca a los lados.", play: "Jugar", again: "Jugar otra vez",
       close: "Cerrar", score: "Honguitos", lives: "Vidas", best: "Récord", over: (n, b) => `¡Fin del juego! Recolectaste ${n} honguitos. Récord: ${b}.`,
-      canvas: "Juego: una canasta en el bosque de noche atrapa honguitos que caen" },
+      canvas: "Juego: una canasta en el bosque de noche atrapa honguitos que caen", shroom: "Honguito escondido: abrir el juego" },
     msgIntro: "¡Hola! Quiero *solicitar* una fecha (entiendo que aún no está confirmada):",
     lService: "Servicio", lDate: "Fecha", lTime: "Horario", lPeople: "Personas", lName: "Nombre", lNotes: "Comentarios",
     msgAdult: "• Todas las personas son mayores de 18 años.",
@@ -50,7 +50,7 @@ const T = {
     egg: { title: "Mushroom Harvest", intro: "Catch the mushrooms with the basket and dodge the pine cones. You have 3 lives.",
       keys: "Arrow keys ← → or A / D to move. On a phone, drag or tap the sides.", play: "Play", again: "Play again",
       close: "Close", score: "Mushrooms", lives: "Lives", best: "Best", over: (n, b) => `Game over! You gathered ${n} mushrooms. Best: ${b}.`,
-      canvas: "Game: a basket in the forest at night catches falling mushrooms" },
+      canvas: "Game: a basket in the forest at night catches falling mushrooms", shroom: "Hidden mushroom: open the game" },
     msgIntro: "Hi! I'd like to *request* a date (I understand it isn't confirmed yet):",
     lService: "Service", lDate: "Date", lTime: "Time", lPeople: "People", lName: "Name", lNotes: "Comments",
     msgAdult: "• Everyone in the group is over 18.",
@@ -976,6 +976,47 @@ matchMedia("(min-width: 1181px)").addEventListener("change", () => {
       otimer = setTimeout(() => { otaps = 0; }, 2500);
       if (otaps >= 3) { otaps = 0; open(); }
     });
+  }
+  // Un honguito aparece al azar en el pie (unos 10 s); un toque abre el juego
+  const foot = document.querySelector(".site-footer");
+  if (foot) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "egg-shroom";
+    btn.hidden = true;
+    btn.setAttribute("aria-label", E.shroom);
+    btn.innerHTML = `<img src="${shroom.src}" alt="" width="28" height="28">`;
+    foot.appendChild(btn);
+    let inView = false, showT = 0, hideT = 0, held = false;
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const hide = () => {
+      if (held) { hideT = setTimeout(hide, 1000); return; } // no desaparece bajo el cursor o con foco
+      btn.classList.remove("is-up");
+      hideT = setTimeout(() => { btn.hidden = true; schedule(rand(12000, 30000)); }, 400);
+    };
+    const show = () => {
+      if (!inView || (box && !box.hidden)) { schedule(rand(3000, 8000)); return; }
+      btn.style.left = `${rand(8, 88).toFixed(1)}%`;
+      btn.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => btn.classList.add("is-up")));
+      hideT = setTimeout(hide, 10000);
+    };
+    function schedule(ms) { clearTimeout(showT); showT = setTimeout(show, ms); }
+    ["pointerenter", "focus"].forEach((ev) => btn.addEventListener(ev, () => { held = true; }));
+    ["pointerleave", "blur"].forEach((ev) => btn.addEventListener(ev, () => { held = false; }));
+    btn.addEventListener("click", () => {
+      clearTimeout(hideT); held = false;
+      btn.classList.remove("is-up"); btn.hidden = true;
+      open();
+      schedule(rand(15000, 35000));
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((ents) => {
+        const was = inView; inView = ents[0].isIntersecting;
+        if (inView && !was && btn.hidden) schedule(rand(2000, 7000));
+        if (!inView) clearTimeout(showT);
+      }, { threshold: 0.3 }).observe(foot);
+    }
   }
   const logo = document.querySelector(".footer-logo");
   if (logo) {
