@@ -260,11 +260,24 @@ if (typed && !reduceMotion) {
 }
 
 // ===== Video de la portada: sin reproducción automática con movimiento reducido =====
+// El video (≈0.9 MB) se carga después de la página: primero se ve el póster y el resto del sitio carga antes.
 const heroVideo = document.querySelector(".hero-video");
 if (heroVideo && reduceMotion) {
   heroVideo.removeAttribute("autoplay");
   heroVideo.pause();
   heroVideo.controls = true;
+}
+if (heroVideo && heroVideo.dataset.src) {
+  const loadHeroVideo = () => {
+    heroVideo.src = heroVideo.dataset.src;
+    heroVideo.removeAttribute("data-src");
+    if (!reduceMotion && !document.documentElement.classList.contains("motion-off")) {
+      heroVideo.preload = "auto";
+      heroVideo.play().catch(() => {});
+    }
+  };
+  const later = () => setTimeout(loadHeroVideo, 300);
+  if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
 }
 
 // ===== Recorrido interactivo: Llegada → Caminata → Experiencia → Integración =====
@@ -324,7 +337,7 @@ document.querySelectorAll("[data-journey]").forEach((root) => {
 
 // ===== Video: también se detiene con el botón de pausa =====
 if (heroVideo && !reduceMotion) {
-  motionHooks.push((paused) => { if (paused) heroVideo.pause(); else heroVideo.play().catch(() => {}); });
+  motionHooks.push((paused) => { if (paused) heroVideo.pause(); else if (heroVideo.src) heroVideo.play().catch(() => {}); });
 }
 
 // ===== Botón "Pausar animaciones" (WCAG 2.2.2): detiene video, partículas, texto y animaciones =====

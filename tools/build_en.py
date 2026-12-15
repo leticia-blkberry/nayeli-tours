@@ -88,7 +88,7 @@ def translate_tag(tag, rel, absolute):
         name, val = m.group(1), m.group(2)
         if name in T_ATTRS:
             return f'{name}="{tr_attr(val)}"'
-        if name in ("href", "src", "poster", "action"):
+        if name in ("href", "src", "data-src", "poster", "action"):
             return f'{name}="{fix_url(val, rel, absolute)}"'
         if name == "srcset":
             parts = [p.strip() for p in val.split(",")]

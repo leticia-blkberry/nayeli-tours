@@ -5,6 +5,7 @@ Replaces everything between the moon and the mushroom group with new layers.
 Colors are the logo's forest green and cream, blended into darker greens.
 """
 import math
+import re
 import random
 import sys
 
@@ -21,7 +22,7 @@ WHITE = (255, 255, 255)
 
 
 def fmt(pts):
-    return "M" + " ".join(f"{x:.1f} {y:.1f}" for x, y in pts) + "Z"
+    return "M" + " ".join(f"{x:.0f} {y:.0f}" for x, y in pts) + "Z"
 
 
 # ---------- fir tree ----------
@@ -214,6 +215,20 @@ def build():
 '''
 
 
+def _compact_d(m):
+    d = m.group(1)
+    d = re.sub(r"(\d)\.0(?!\d)", r"\1", d)        # 12.0 -> 12
+    d = re.sub(r"(?<![\d.])0\.(\d)", r".\1", d)    # 0.5 -> .5
+    d = re.sub(r" (?=-)", "", d)                      # "3 -4" -> "3-4"
+    d = re.sub(r"\s*([MLZHVCSQTAmlzhvcsqta])\s*", r"\1", d)
+    return f'd="{d}"'
+
+
+def compact(svg):
+    """Same shapes, fewer bytes: shorter numbers in the path data (faster page load)."""
+    return re.sub(r'd="([^"]*)"', _compact_d, svg)
+
+
 if __name__ == "__main__":
     p = sys.argv[1]
     s = open(p, encoding="utf-8").read()
@@ -224,7 +239,7 @@ if __name__ == "__main__":
     if start == -1:
         start = s.index('          <circle class="moon-glow"')
     end = s.index('          <!-- /paisaje -->')
-    s = s[:start] + build() + s[end:]
+    s = s[:start] + compact(build()) + s[end:]
     # sky: flat green night like the reference, aurora keeps the magic
     a = s.index('<linearGradient id="sky"')
     b = s.index('</linearGradient>', a) + len('</linearGradient>')
