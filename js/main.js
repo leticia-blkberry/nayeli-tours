@@ -1009,11 +1009,48 @@ matchMedia("(min-width: 1181px)").addEventListener("change", () => {
     };
     const show = () => {
       if (!inView || (box && !box.hidden)) { schedule(rand(3000, 8000)); return; }
-      btn.style.left = `${rand(8, 88).toFixed(1)}%`;
+      place();
       btn.hidden = false; firstShown = true;
       requestAnimationFrame(() => requestAnimationFrame(() => btn.classList.add("is-up")));
       hideT = setTimeout(hide, 10000);
     };
+    // Busca un lugar libre en todo el pie (sin tapar texto, enlaces, íconos, el mapa ni los botones flotantes)
+    // y evita repetir el lugar anterior.
+    let lastSpot = null;
+    const obstacles = () => {
+      const out = [];
+      const add = (r) => { if (r.width && r.height) out.push(r); };
+      const walker = document.createTreeWalker(foot, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        if (!n.textContent.trim() || btn.contains(n)) continue;
+        range.selectNodeContents(n); [...range.getClientRects()].forEach(add);
+      }
+      foot.querySelectorAll("a, button, img, svg, iframe, input, .map, .btn").forEach((el) => {
+        if (el !== btn && !btn.contains(el)) add(el.getBoundingClientRect());
+      });
+      document.querySelectorAll(".quick-actions > *").forEach((el) => add(el.getBoundingClientRect()));
+      return out;
+    };
+    const place = () => {
+      const f = foot.getBoundingClientRect(), S = 44, pad = 8;
+      const obs = obstacles();
+      const free = (x, y) => obs.every((r) => x + S + pad <= r.left || x - pad >= r.right || y + S + pad <= r.top || y - pad >= r.bottom);
+      const minX = f.left + 8, maxX = f.right - S - 8;
+      const minY = f.top - 14, maxY = Math.min(f.bottom, innerHeight) - S - 8;
+      let spot = null;
+      for (let i = 0; i < 200 && !spot; i++) {
+        const x = rand(minX, maxX), y = rand(minY, Math.max(minY, maxY));
+        if (y + S < 0 || !free(x, y)) continue;
+        if (lastSpot && Math.hypot(x - f.left - lastSpot[0], y - f.top - lastSpot[1]) < 160 && i < 150) continue;
+        spot = [x - f.left, y - f.top];
+      }
+      if (!spot) spot = [rand(.08, .88) * f.width - S / 2, -14]; // reserva: el borde superior del pie
+      lastSpot = spot;
+      btn.style.left = `${Math.round(spot[0])}px`;
+      btn.style.top = `${Math.round(spot[1])}px`;
+    };
+    window.addEventListener("resize", () => { if (!btn.hidden) { clearTimeout(hideT); held = false; hide(); } });
     function schedule(ms) { clearTimeout(showT); showT = setTimeout(show, ms); }
     ["pointerenter", "focus"].forEach((ev) => btn.addEventListener(ev, () => { held = true; }));
     ["pointerleave", "blur"].forEach((ev) => btn.addEventListener(ev, () => { held = false; }));
