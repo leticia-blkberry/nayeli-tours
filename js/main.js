@@ -987,7 +987,7 @@ matchMedia("(min-width: 1181px)").addEventListener("change", () => {
     btn.setAttribute("aria-label", E.shroom);
     btn.innerHTML = `<img src="${shroom.src}" alt="" width="28" height="28">`;
     foot.appendChild(btn);
-    let inView = false, showT = 0, hideT = 0, held = false;
+    let inView = false, showT = 0, hideT = 0, held = false, firstShown = false;
     const rand = (a, b) => a + Math.random() * (b - a);
     const hide = () => {
       if (held) { hideT = setTimeout(hide, 1000); return; } // no desaparece bajo el cursor o con foco
@@ -997,7 +997,7 @@ matchMedia("(min-width: 1181px)").addEventListener("change", () => {
     const show = () => {
       if (!inView || (box && !box.hidden)) { schedule(rand(3000, 8000)); return; }
       btn.style.left = `${rand(8, 88).toFixed(1)}%`;
-      btn.hidden = false;
+      btn.hidden = false; firstShown = true;
       requestAnimationFrame(() => requestAnimationFrame(() => btn.classList.add("is-up")));
       hideT = setTimeout(hide, 10000);
     };
@@ -1013,9 +1013,9 @@ matchMedia("(min-width: 1181px)").addEventListener("change", () => {
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((ents) => {
         const was = inView; inView = ents[0].isIntersecting;
-        if (inView && !was && btn.hidden) schedule(rand(2000, 7000));
+        if (inView && !was && btn.hidden) schedule(firstShown ? rand(1500, 4000) : 800);
         if (!inView) clearTimeout(showT);
-      }, { threshold: 0.3 }).observe(foot);
+      }, { threshold: 0.15 }).observe(foot);
     }
   }
   const logo = document.querySelector(".footer-logo");
