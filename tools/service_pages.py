@@ -226,6 +226,11 @@ def body(p, v):
                   f'      <ol><li><a href="../">Inicio</a></li><li><a href="../#servicios">Servicios</a></li><li><span aria-current="page">{p["name"]}</span></li></ol>\n'
                   '    </nav>')
     srcset = ""
+    # WebP más ligero cuando existe junto al JPEG (solo las fotos que ganan sin perder calidad)
+    webp = p["img"].rsplit(".", 1)[0] + ".webp"
+    has_webp = (ROOT / webp).exists() and not p.get("img_lg")
+    webp_src = f'<picture><source srcset="{a}../{webp}" type="image/webp">' if has_webp else ""
+    webp_end = "</picture>" if has_webp else ""
     if p.get("img_lg"):
         srcset = f' srcset="{a}../{p["img"]} 720w, {a}../{p["img_lg"]} 1200w" sizes="{v.get("sizes", "(min-width: 900px) 45vw, 100vw")}"'
     return f'''  <main id="contenido" tabindex="-1" class="sp">
@@ -239,7 +244,7 @@ def body(p, v):
           {actions}
         </div>
       </div>
-      <figure class="sp-photo"><img src="{a}../{p["img"]}"{srcset} alt="{esc(p["alt"])}" width="{p["w"]}" height="{p["h"]}" decoding="async" fetchpriority="high"></figure>
+      <figure class="sp-photo">{webp_src}<img src="{a}../{p["img"]}"{srcset} alt="{esc(p["alt"])}" width="{p["w"]}" height="{p["h"]}" decoding="async" fetchpriority="high">{webp_end}</figure>
     </section>
    </div>{details}{videos}{note}
     <section class="sp-wrap sp-more" aria-labelledby="sp-otros">

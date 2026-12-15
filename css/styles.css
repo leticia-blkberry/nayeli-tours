@@ -2106,3 +2106,13 @@ body.egg-open { overflow: hidden; }
 }
 html.motion-off .egg-shroom, html.motion-off .egg-shroom.is-up { transition: none; transform: none; }
 html.motion-off .egg-shroom.is-up img { animation: none; }
+
+
+/* Fotos en WebP (más ligeras); los navegadores que no lo entienden se quedan con el JPEG de arriba */
+picture { display: contents; }
+#eventos::after { background-image: linear-gradient(rgba(6, 26, 16, .62), rgba(6, 26, 16, .62)),
+  image-set(url("../images/eventos-fondo.webp") type("image/webp"), url("../images/eventos-fondo.jpg") type("image/jpeg")); }
+@media (max-width: 820px) {
+  #eventos::after { background-image: linear-gradient(rgba(6, 26, 16, .66), rgba(6, 26, 16, .66)),
+    image-set(url("../images/eventos-fondo-sm.webp") type("image/webp"), url("../images/eventos-fondo-sm.jpg") type("image/jpeg")); }
+}
